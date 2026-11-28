@@ -756,9 +756,9 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;
-float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+uniform vec2 r;uniform float t;uniform vec2 m;uniform float k;uniform sampler2D g;
+float hash(vec2 i){return texture2D(g,(mod(i,64.)+.5)/64.).r;}
+float noise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.02+vec2(17.1,9.2);a*=.5;}return s;}
 vec3 ramp(float h){
@@ -799,7 +799,14 @@ void main(){
     gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
     gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
     const loc=gl.getAttribLocation(pr,"a");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-    ["r","t","m","k"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+    ["r","t","m","k","g"].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+    const px=new Uint8Array(64*64*4);let seed=1013904223;
+    for(let i=0;i<px.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;px[i]=px[i+1]=px[i+2]=seed>>>24;px[i+3]=255;}
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,64,64,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
+    [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(n=>gl.texParameteri(gl.TEXTURE_2D,n,gl.NEAREST));
+    [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(n=>gl.texParameteri(gl.TEXTURE_2D,n,gl.CLAMP_TO_EDGE));
+    gl.uniform1i(U.g,0);
     cv.addEventListener("webglcontextlost",e=>{e.preventDefault();ok=false;stop();cv.classList.remove("on");});
     return true;}
   function size(){const w=innerWidth,h=innerHeight;let f=Math.min(devicePixelRatio||1,1.5);if(w*h*f*f>2.4e6)f=Math.sqrt(2.4e6/(w*h));

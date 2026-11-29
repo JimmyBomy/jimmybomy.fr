@@ -2,7 +2,7 @@ name: Configurer les avis Google
 
 # Lancement manuel : onglet Actions > « Configurer les avis Google » > Run workflow.
 # Prérequis : le secret GOOGLE_PLACES_KEY (clé de l'API Places (New), créée sur console.cloud.google.com).
-# Facultatif : le secret GOOGLE_PLACE_ID ; sinon la fiche est cherchée par son nom.
+# Fiche : ChIJr6xJRuKkKKMRSklfTCt1FFM (tirée du lien d'avis g.page) ; le secret GOOGLE_PLACE_ID peut la remplacer.
 # Range la clé hors du site (/etc/portfolio/google.php) puis vérifie que les avis remontent.
 on:
   workflow_dispatch:
@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           [ -n "$GKEY" ] || { echo "::error::Le secret GOOGLE_PLACES_KEY est vide. Ajoutez-le dans Settings > Secrets and variables > Actions."; exit 1; }
           KEY_B64=$(printf '%s' "$GKEY" | tr -d ' \r\n' | base64 -w0)
-          PLACE_B64=$(printf '%s' "${GPLACE:-}" | tr -d ' \r\n' | base64 -w0)
+          PLACE_B64=$(printf '%s' "${GPLACE:-ChIJr6xJRuKkKKMRSklfTCt1FFM}" | tr -d ' \r\n' | base64 -w0)
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key

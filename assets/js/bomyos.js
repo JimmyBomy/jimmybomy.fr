@@ -352,7 +352,21 @@ function content(app){
     <div class="term-line"><span class="p">jimmy@bomyos</span>:<span class="u">~</span>$&nbsp;<input class="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal"/></div></div>`;
   if(app==="services")return `<div class="h-eyebrow">Pour les commerces & indépendants</div><h2 class="h-title">Un site pro,<br>sans prise de tête.</h2>
     <p class="lede">Votre établissement mérite mieux qu'une page Facebook. Je crée des sites <b>simples, rapides et beaux</b>, et je m'occupe de tout.</p>
-    <button class="btn" data-site="https://jimmybomy.fr/projets/demo-boulangerie/" data-title="Exemple · La Fournée de Sedan" style="margin-top:18px">Voir un exemple de site →</button>
+    <div class="svc-cta"><a class="btn" href="https://wa.me/33788021676?text=${encodeURIComponent(T("Bonjour Jimmy, je voudrais un appel gratuit de 15 minutes pour mon site."))}" target="_blank" rel="noopener">Appel gratuit de 15 min</a>
+      <button class="btn ghost" data-open="contact" data-focus="cf">Écrire un message</button></div>
+    <p class="svc-note">Je réponds vite. Devis gratuit et sans engagement.</p>
+    <div class="divider"></div><div class="h-eyebrow">Déjà en ligne près de chez vous</div>
+    <div class="finder svc-proof">${[["tonybedja","DJ à Sedan"],["fannyspirit","Reiki à Charleville-Mézières"],["amitie","Plateforme d'artisans locaux"]].map(([id,c])=>{const p=PROJECTS[id];return `<button class="fitem" data-open="project:${id}"><span class="fthumb" style="background-image:url('${p.img}');background-size:cover;background-position:top center"></span><span class="fname">${p.name}</span><span class="fmeta">${c}</span></button>`;}).join("")}</div>
+    ${PROJECTS.amitie.quote?`<figure class="pquote"><blockquote><p>${PROJECTS.amitie.quote[0]}</p></blockquote><figcaption>${PROJECTS.amitie.quote[1]}</figcaption></figure>`:""}
+    <div class="divider"></div><div class="h-eyebrow">Mes engagements, par écrit</div>
+    <ul class="svc-eng">
+      <li><b>Un devis gratuit et sur mesure.</b> Vous savez exactement ce que vous payez avant que je commence. Pas de grille toute faite : le prix dépend de votre besoin réel.</li>
+      <li><b>Une maquette avant de vous engager.</b> Vous voyez votre site avant de dire oui.</li>
+      <li><b>Paiement en deux fois.</b> 30 % à la signature du devis, 70 % à la mise en ligne, quand le site vous plaît.</li>
+      <li><b>Le site est à vous.</b> Nom de domaine à votre nom, fichiers et accès remis : vous n'êtes jamais prisonnier.</li>
+      <li><b>Maintenance au mois, si vous voulez.</b> Mises à jour, sauvegardes et petites modifications. C'est une option, pas une obligation.</li>
+      <li><b>Un seul interlocuteur : moi.</b> Du premier appel à la mise en ligne, et après.</li>
+    </ul>
     <div class="divider"></div><div class="h-eyebrow">Ce que je propose</div>
     <div class="chips" style="flex-direction:column;align-items:stretch;gap:10px;margin:14px 0 6px">
       <span class="chip"><b>Création de sites vitrines</b> : présentation, horaires, photos, itinéraire ; réservation ou click & collect en option</span>
@@ -360,18 +374,19 @@ function content(app){
       <span class="chip"><b>Maintenance</b> : mises à jour, sauvegardes, petites modifications : votre site reste à jour et en sécurité</span>
       <span class="chip"><b>Hébergement</b> : mise en ligne et hébergement pris en charge, zéro technique pour vous</span>
     </div>
-    <button class="btn" data-open="contact" data-focus="cf">Demander un devis gratuit</button>
+    <button class="btn ghost" data-site="https://jimmybomy.fr/projets/demo-boulangerie/" data-title="Exemple · La Fournée de Sedan">Voir un exemple de site →</button>
     <div class="divider"></div><div class="h-eyebrow">Comment ça se passe</div>
     <div class="tl" style="margin-top:6px">
       <div class="row"><div class="yr">1</div><div><div class="role">On échange 15 minutes</div><div class="desc">Vous me dites ce qu'il vous faut, par téléphone, WhatsApp ou autour d'un café.</div></div></div>
-      <div class="row"><div class="yr">2</div><div><div class="role">Maquette gratuite</div><div class="desc">Je vous montre à quoi ressemblerait VOTRE site. Sans engagement.</div></div></div>
+      <div class="row"><div class="yr">2</div><div><div class="role">Maquette et devis gratuits</div><div class="desc">Je vous montre à quoi ressemblerait VOTRE site, avec le devis détaillé. Sans engagement.</div></div></div>
       <div class="row"><div class="yr">3</div><div><div class="role">Ajustements & mise en ligne</div><div class="desc">On affine ensemble, puis je mets en ligne. Le nom de domaine est à votre nom : il vous appartient.</div></div></div>
     </div>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn" href="https://wa.me/33788021676" target="_blank" rel="noopener">WhatsApp <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
-      <a class="btn ghost" href="tel:${TEL}">${PHONE}</a></div>`;
+    <div class="svc-cta"><a class="btn" href="https://wa.me/33788021676" target="_blank" rel="noopener">WhatsApp <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg></a>
+      <a class="btn ghost" href="tel:${TEL}">${PHONE}</a>
+      <button class="btn ghost" data-open="contact" data-focus="cf">Demander un devis gratuit</button></div>`;
   if(app==="contact")return `<div class="h-eyebrow">Contact</div><h2 class="h-title">Travaillons<br>ensemble.</h2>
     <p class="lede">Un projet, une question, une demande de devis gratuit ? Je réponds vite.</p>
+    <p class="svc-note">Devis sur mesure, paiement 30 % / 70 %, site à votre nom. <a href="#" data-open="services">Voir mes engagements</a></p>
     <form class="cform" id="cf" data-cform novalidate>
       <label class="cf-l" for="cf-name">Nom</label><input id="cf-name" name="name" class="dv-in" autocomplete="name" maxlength="120" placeholder="Votre nom">
       <label class="cf-l" for="cf-email">E-mail *</label><input id="cf-email" name="email" type="email" class="dv-in" autocomplete="email" maxlength="160" required placeholder="vous@exemple.fr">

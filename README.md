@@ -18,31 +18,30 @@ Un système d'exploitation complet dans le navigateur, **en JavaScript vanilla, 
 
 ## Structure
 
-Un seul fichier : [`index.html`](index.html) — HTML, CSS et JS inclus. Zéro dépendance, zéro build.
+Le site a deux portes d'entrée :
 
-| Fichier | Rôle |
-|---|---|
-| `index.html` | Le site entier |
-| `og.png` | Aperçu des liens (Open Graph, 1200×630) |
-| `apple-touch-icon.png` | Icône iOS |
-| `robots.txt` / `sitemap.xml` | SEO |
-| `CNAME` | Domaine GitHub Pages → jimmybomy.fr |
+| Adresse | Rôle | Source |
+|---|---|---|
+| `/` et `/en/` | Page d'accueil classique qu'on fait défiler : services, réalisations, méthode, contact | **générée** par `node tools/build-vitrine.mjs` (styles `assets/css/vitrine.css`, script `assets/js/vitrine.js`) |
+| `/bomyos/` et `/en/bomyos/` | Le portfolio interactif BomyOS | `bomyos/index.html` + `assets/js/bomyos.js` + `assets/css/bomyos.css` |
 
-## Modifier le contenu
+Les anciens liens vers BomyOS (`jimmybomy.fr/#projet-rois`, `#visite`…) sont renvoyés automatiquement vers `/bomyos/`.
+Les ancres `#services`, `#projets`, `#apropos` et `#contact` restent sur la page d'accueil.
 
-Tout est en haut du `<script>` dans `index.html` :
+## Modifier le contenu de BomyOS
 
-- `PROJECTS` — la vitrine (4 projets principaux)
-- `LABS` — les expériences
-- `XP` — le parcours
-- `EMAIL` / `PHONE` — coordonnées
+En haut de `assets/js/bomyos.js` :
+
+- `PROJECTS` : la vitrine
+- `LABS` : les expériences
+- `XP` : le parcours
 
 ## Version anglaise (/en/)
 
-La même interface BomyOS, traduite. `en/index.html` est **généré** : après une modification de `index.html`,
+La même interface BomyOS, traduite. `en/bomyos/index.html` est **généré** : après une modification de `bomyos/index.html`,
 lancer `node tools/build-en.mjs`. Les textes de l'interface sont traduits par le dictionnaire
 `assets/js/i18n-en.js` (ajouter `"texte français":"English text"` pour chaque nouveau texte) ;
-le contenu SEO anglais est dans `tools/en-seo.html`. Les tests échouent si `en/index.html` n'est pas à jour
+le contenu SEO anglais est dans `tools/en-seo.html`. Les tests échouent si `en/bomyos/index.html` ou la page d'accueil ne sont pas à jour
 ou si un projet n'a pas sa traduction.
 
 ## Tests

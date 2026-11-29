@@ -231,3 +231,21 @@ b{font-weight:600;color:var(--ink)}
 .review-ask{margin:36px auto 0;max-width:860px;display:flex;align-items:center;justify-content:center;gap:14px 20px;flex-wrap:wrap;text-align:center;color:var(--muted)}
 .review-ask p{margin:0}
 .review-ask b{color:var(--ink)}
+/* Avis Google (remplis par vitrine.js depuis api/avis.php) */
+.greviews{margin:40px auto 0;max-width:960px;text-align:center}
+.gsum{display:inline-flex;align-items:center;gap:12px;padding:12px 22px;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line2);backdrop-filter:blur(14px);transition:background .2s}
+.gsum:hover{background:rgba(255,255,255,.08)}
+.gnote{font:800 26px/1 var(--fd)}
+.gstars{display:inline-flex;gap:2px;font-size:18px;line-height:1;color:rgba(255,255,255,.18)}
+.gstars .on{color:#ffc857}
+.gcount{color:var(--muted);font-size:15px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px;text-align:left}
+.gcard{padding:22px;border-radius:var(--r);background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:blur(14px)}
+.gcard-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.gcard-top span:last-child{display:flex;flex-direction:column;line-height:1.3}
+.gcard small{color:var(--dim);font-size:13px}
+.gav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#0b0d10;background:linear-gradient(135deg,var(--lime),var(--sky))}
+.gcard .gstars{font-size:15px}
+.gcard blockquote{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.6}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:560px){.gsum{flex-wrap:wrap;justify-content:center;gap:8px 12px}}

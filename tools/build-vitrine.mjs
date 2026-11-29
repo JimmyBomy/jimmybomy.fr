@@ -5,18 +5,12 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const V = 3; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 4; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
 const ic = {
-  call: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.2-5.5A8.5 8.5 0 1 1 21 11.5z"/></svg>',
   phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg>',
   mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
-  os: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M7 14h4M7 16.5h7"/></svg>',
-  out: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>',
-  arrow: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
-  check: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg>',
-  pin: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>',
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>',
 };
 
@@ -30,7 +24,7 @@ function page(L) {
   const wa = "https://wa.me/33788021676?text=" + encodeURIComponent(t("Bonjour Jimmy, je voudrais un appel gratuit de 15 minutes pour mon site.", "Hi Jimmy, I'd like a free 15-minute call about my website."));
   const frame = (img, host, alt, cls = "") => `<figure class="frame${cls}"><div class="frame-bar"><span class="frame-url">${host}</span></div><img src="${img}" alt="${alt}" width="960" height="600"${cls ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
 
-  const title = t("Jimmy Bomy · Création de sites internet à Sedan, Charleville et Troyes", "Jimmy Bomy · Websites for local businesses · Sedan / Troyes, France");
+  const title = t("Jimmy Bomy, création de sites internet à Sedan, Charleville et Troyes", "Jimmy Bomy, websites for local businesses in Sedan and Troyes, France");
   const desc = t(
     "Jimmy Bomy, développeur web à Sedan. Je crée des sites internet clairs et rapides pour les commerces, artisans et indépendants des Ardennes et de l'Aube. Appel gratuit de 15 min, devis sur mesure.",
     "Jimmy Bomy, web developer in Sedan, France. I build clear, fast websites for shops, craftspeople and independent businesses. Free 15-minute call, tailored quote."
@@ -62,11 +56,10 @@ function page(L) {
       place: t("Plateforme d'artisans locaux", "Platform for local makers"),
       alt: t("Page d'accueil d'Amitié Artisan : le titre « Rejoignez le réseau des artisans et des produits du terroir » à côté d'un paysage de campagne dessiné au trait", "Amitié Artisan home page: the title «Join the network of craftspeople and local produce» next to a line drawing of the countryside"),
       text: t(
-        "J'ai repris ce projet en août 2026, alors qu'il était à l'arrêt. Site, API et applications iOS et Android remis en ligne et sécurisés, puis une nouvelle identité visuelle.",
-        "I took over this project in August 2026, when it had come to a standstill. Website, API and iOS and Android apps brought back online and secured, then a new visual identity."
+        "J'ai repris ce projet en août 2026, alors qu'il était à l'arrêt. J'ai remis en ligne et sécurisé le site, l'API et les applications iOS et Android, puis refait l'identité visuelle. Aujourd'hui, 76 artisans y ont leur fiche et 2 183 produits sont en vente.",
+        "I took over this project in August 2026, when it had come to a standstill. I brought the website, the API and the iOS and Android apps back online and secured them, then redid the visual identity. Today 76 makers have a listing there and 2,183 products are for sale."
       ),
       tags: [t("Reprise de projet", "Project takeover"), t("Web et applis", "Web and apps"), t("3 langues", "3 languages")],
-      metrics: [["76", t("fiches publiées", "published listings")], [t("2 183", "2,183"), t("produits", "products")], ["100", t("SEO mobile", "mobile SEO")]],
     },
   ];
 
@@ -78,8 +71,8 @@ function page(L) {
   ];
 
   const steps = [
-    [t("On s'appelle 15 minutes", "We talk for 15 minutes"), t("Vous me parlez de votre activité et de ce qu'il vous faut. Par téléphone, sur WhatsApp ou autour d'un café. C'est gratuit.", "You tell me about your business and what you need. By phone, on WhatsApp or over a coffee. It's free.")],
-    [t("Maquette et devis", "Mock-up and quote"), t("Je vous montre à quoi ressemblerait votre site, avec un devis détaillé. Vous décidez ensuite, sans pression.", "I show you what your website would look like, with a detailed quote. Then you decide, no pressure.")],
+    [t("On s'appelle 15 minutes", "We talk for 15 minutes"), t("Vous me parlez de votre activité et de ce qu'il vous faut, par téléphone, sur WhatsApp ou autour d'un café. Ça ne coûte rien.", "You tell me about your business and what you need, by phone, on WhatsApp or over a coffee. It costs nothing.")],
+    [t("Maquette et devis", "Mock-up and quote"), t("Je vous montre à quoi ressemblerait votre site, avec un devis détaillé. Ensuite, vous décidez si on continue.", "I show you what your website would look like, with a detailed quote. Then you decide whether we go ahead.")],
     [t("On affine, je mets en ligne", "We fine-tune, I go live"), t("On ajuste ensemble jusqu'à ce que le site vous plaise, puis je le mets en ligne à votre nom.", "We adjust it together until you're happy with it, then I put it online in your name.")],
   ];
 
@@ -101,7 +94,7 @@ function page(L) {
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
-      { "@type": "ProfessionalService", "@id": "https://jimmybomy.fr/#service", name: t("Jimmy Bomy · Création de sites internet", "Jimmy Bomy · Websites"), url: "https://jimmybomy.fr" + home, image: "https://jimmybomy.fr/og.png?v=3", telephone: TEL, email: EMAIL,
+      { "@type": "ProfessionalService", "@id": "https://jimmybomy.fr/#service", name: t("Jimmy Bomy, création de sites internet", "Jimmy Bomy, websites"), url: "https://jimmybomy.fr" + home, image: "https://jimmybomy.fr/og.png?v=3", telephone: TEL, email: EMAIL,
         address: { "@type": "PostalAddress", streetAddress: "38 avenue Anatole France", postalCode: "10000", addressLocality: "Troyes", addressCountry: "FR" },
         areaServed: ["Sedan", "Charleville-Mézières", "Troyes", "Ardennes", "Aube"].map((n) => ({ "@type": "Place", name: n })),
         description: desc, founder: { "@id": "https://jimmybomy.fr/#jimmy" } },
@@ -158,10 +151,10 @@ function page(L) {
       <a href="#methode">${t("Comment je travaille", "How I work")}</a>
       <a href="#apropos">${t("À propos", "About")}</a>
       <a href="#contact">${t("Contact", "Contact")}</a>
-      <a class="nav-os" href="${os}">${ic.os}${t("Ouvrir BomyOS", "Open BomyOS")}</a>
+      <a class="nav-os" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
     </nav>
     <div class="top-r">
-      <a class="b b-glass b-sm hide-s" href="${os}">${ic.os}${t("Ouvrir BomyOS", "Open BomyOS")}</a>
+      <a class="b b-glass b-sm hide-s" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
       <a class="b b-sm hide-s" href="#contact">${t("Me contacter", "Contact me")}</a>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="${t("Ouvrir le menu", "Open the menu")}">${ic.menu}</button>
     </div>
@@ -173,15 +166,14 @@ function page(L) {
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-txt">
-        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>${t("Création de sites internet · Sedan, Charleville, Troyes", "Websites for local businesses · Sedan, Charleville, Troyes")}</p>
         <h1>${t("Un site clair pour votre commerce, fait par quelqu'un que vous pouvez appeler.", "A clear website for your business, made by someone you can actually call.")}</h1>
         <p class="lede">${t(
-          "Je m'appelle Jimmy Bomy, je suis développeur web à Sedan. Je crée des sites simples, rapides et beaux pour les commerces, artisans et indépendants, et je m'occupe de tout, de la maquette à la mise en ligne.",
-          "I'm Jimmy Bomy, a web developer in Sedan, France. I build simple, fast, good-looking websites for shops, craftspeople and independent businesses, and I take care of everything, from the mock-up to going live."
+          "Je m'appelle Jimmy Bomy, je suis développeur web à Sedan. Je fais les sites des commerces, artisans et indépendants du coin, des Ardennes jusqu'à Troyes, et je m'occupe de tout, de la maquette à la mise en ligne.",
+          "I'm Jimmy Bomy, a web developer in Sedan, France. I build websites for local shops, craftspeople and independent businesses, from the Ardennes down to Troyes, and I take care of everything, from the mock-up to going live."
         )}</p>
         <div class="ctas">
-          <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${ic.call}${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
-          <a class="b b-lg b-ghost" href="#projets">${t("Voir mes réalisations", "See my work")}${ic.arrow}</a>
+          <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+          <a class="b b-lg b-ghost" href="#projets">${t("Voir mes réalisations", "See my work")}</a>
         </div>
         <p class="proof">${t("Déjà en ligne : <b>DJ Tony</b> à Sedan, <b>Fanny Spirit</b> à Charleville-Mézières, <b>Amitié Artisan</b>.", "Already live: <b>DJ Tony</b> in Sedan, <b>Fanny Spirit</b> in Charleville-Mézières, <b>Amitié Artisan</b>.")}</p>
       </div>
@@ -195,32 +187,29 @@ function page(L) {
   <section class="sec" id="services" aria-labelledby="h-services">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">${t("Ce que je fais", "What I do")}</p>
         <h2 id="h-services">${t("Votre établissement mérite mieux qu'une page Facebook.", "Your business deserves better than a Facebook page.")}</h2>
         <p class="sub">${t("Un site qui dit clairement qui vous êtes, qui se lit bien sur téléphone et qui sort quand on vous cherche sur Google, près de chez vous.", "A website that clearly says who you are, reads well on a phone and shows up when people nearby look for you on Google.")}</p>
       </div>
-      <ol class="svc">
-        ${services.map(([h, p], i) => `<li><span class="n">0${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
-      </ol>
+      <ul class="svc">
+        ${services.map(([h, p], i) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
+      </ul>
     </div>
   </section>
 
   <section class="sec" id="projets" aria-labelledby="h-projets">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">${t("Réalisations", "Work")}</p>
         <h2 id="h-projets">${t("Déjà en ligne, près de chez vous.", "Already live, close to home.")}</h2>
       </div>
       <div class="cases">
         ${clients.map((c, i) => `<article class="case${i % 2 ? " flip" : ""}">
           <a class="case-img" href="${c.url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">${frame(c.img, c.host, c.alt)}</a>
           <div class="case-txt">
-            <p class="place">${ic.pin}${c.place}</p>
+            <p class="place">${c.place}</p>
             <h3>${c.name}</h3>
             <p>${c.text}</p>
-            ${c.metrics ? `<dl class="metrics">${c.metrics.map(([n, l]) => `<div><dt>${n}</dt><dd>${l}</dd></div>`).join("")}</dl>` : ""}
-            <ul class="tags">${c.tags.map((x) => `<li>${x}</li>`).join("")}</ul>
-            <a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit the site")} ${c.host} ${ic.out}</a>
+            <p class="tags">${c.tags.join(", ")}.</p>
+            <a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit")} ${c.host}</a>
           </div>
         </article>`).join("\n        ")}
       </div>
@@ -234,7 +223,7 @@ function page(L) {
 
       <div class="review-ask">
         <p><b>${t("Vous êtes client ?", "Already a client?")}</b> ${t("Laissez un avis sur Google : ça prend une minute et ça m'aide énormément.", "Leave a Google review: it takes a minute and helps me a lot.")}</p>
-        <a class="b b-ghost" href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">${t("Laisser un avis", "Leave a review")} ${ic.out}</a>
+        <a class="b b-ghost" href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">${t("Laisser un avis", "Leave a review")}</a>
       </div>
 
       <div class="side">
@@ -242,7 +231,7 @@ function page(L) {
         <div class="side-grid">
           ${side.map((s) => `<a class="side-card" href="${s.url}"${s.ext ? ' target="_blank" rel="noopener"' : ""}>
             <img src="${s.img}" alt="${s.alt}" width="960" height="600" loading="lazy" decoding="async">
-            <span class="side-name">${s.name}</span><span class="side-kind">${s.kind}</span><span class="side-cta">${s.cta} ${s.ext ? ic.out : ic.arrow}</span>
+            <span class="side-name">${s.name}</span><span class="side-kind">${s.kind}</span><span class="side-cta">${s.cta}</span>
           </a>`).join("\n          ")}
         </div>
       </div>
@@ -252,16 +241,15 @@ function page(L) {
   <section class="sec sec-alt" id="methode" aria-labelledby="h-methode">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker">${t("Comment je travaille", "How I work")}</p>
-        <h2 id="h-methode">${t("Trois étapes, et vous savez toujours où vous en êtes.", "Three steps, and you always know where things stand.")}</h2>
+        <h2 id="h-methode">${t("Comment ça se passe", "How it goes")}</h2>
       </div>
       <ol class="steps">
-        ${steps.map(([h, p], i) => `<li><span class="n">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
+        ${steps.map(([h, p]) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
       </ol>
       <div class="promise">
         <h3>${t("Mes engagements, par écrit", "My commitments, in writing")}</h3>
         <ul>
-          ${promises.map(([b, p]) => `<li>${ic.check}<p><b>${b}</b> ${p}</p></li>`).join("\n          ")}
+          ${promises.map(([b, p]) => `<li><b>${b}</b> ${p}</li>`).join("\n          ")}
         </ul>
         <p class="promise-note">${t("Je n'affiche pas de prix : chaque projet est différent, et je préfère vous faire un devis juste après notre appel.", "I don't list prices: every project is different, and I'd rather give you a fair quote after our call.")}</p>
       </div>
@@ -272,7 +260,6 @@ function page(L) {
     <div class="wrap about">
       <img class="about-photo" src="/assets/jimmy.jpg?v=2" alt="${t("Portrait de Jimmy Bomy, en extérieur devant des arbres", "Portrait of Jimmy Bomy, outdoors in front of trees")}" width="560" height="747" loading="lazy" decoding="async">
       <div class="about-txt">
-        <p class="kicker">${t("À propos", "About")}</p>
         <h2 id="h-apropos">${t("Salut, moi c'est Jimmy.", "Hi, I'm Jimmy.")}</h2>
         <p>${t(
           "J'ai créé ma micro-entreprise en novembre 2026, à côté de ma deuxième année de BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Troyes. Je vis à Sedan, et je code depuis bien avant la fac.",
@@ -283,8 +270,8 @@ function page(L) {
           "What I love is seeing a shop owner proudly show their website to customers. I do everything myself, from design to code to hosting on my own server, so you always talk to the person doing the work."
         )}</p>
         <ul class="facts">
-          <li>${ic.pin}${t("Sedan et Troyes, déplacements dans les Ardennes et l'Aube, à distance partout en France", "Sedan and Troyes, I travel around the Ardennes and the Aube, and work remotely anywhere in France")}</li>
-          <li>${ic.check}${t("Entrepreneur individuel, SIRET 133 309 369 00014", "Registered sole trader, SIRET 133 309 369 00014")}</li>
+          <li>${t("Sedan et Troyes, déplacements dans les Ardennes et l'Aube, à distance partout en France", "Sedan and Troyes, I travel around the Ardennes and the Aube, and work remotely anywhere in France")}</li>
+          <li>${t("Entrepreneur individuel, SIRET 133 309 369 00014", "Registered sole trader, SIRET 133 309 369 00014")}</li>
         </ul>
       </div>
     </div>
@@ -292,10 +279,9 @@ function page(L) {
       <a class="os-band" href="${os}">
         <span class="os-shot"><img src="/assets/shots/bomyos-bureau.jpg" alt="${t("BomyOS : un bureau d'ordinateur dans le navigateur, avec ses icônes, son dock et la fenêtre Projets ouverte sur le fond Méandres", "BomyOS: a computer desktop in the browser, with its icons, dock and the Projects window open on the Méandres wallpaper")}" width="960" height="600" loading="lazy" decoding="async"></span>
         <span class="os-txt">
-          <span class="kicker">${t("Mon portfolio, version créative", "My portfolio, the creative version")}</span>
           <span class="os-h">${t("BomyOS : mon site, comme un ordinateur.", "BomyOS: my website, as a computer.")}</span>
           <span class="os-p">${t("Fenêtres, dock, terminal et tous mes projets d'école, jeux et outils. C'est là que je m'amuse. Pour les curieux, les profs et les recruteurs.", "Windows, a dock, a terminal and all my school projects, games and tools. That's where I have fun. For the curious, teachers and recruiters.")}</span>
-          <span class="b b-glass">${ic.os}${t("Ouvrir BomyOS", "Open BomyOS")}</span>
+          <span class="b b-glass">${t("Ouvrir BomyOS", "Open BomyOS")}</span>
         </span>
       </a>
     </div>
@@ -304,11 +290,10 @@ function page(L) {
   <section class="sec contact" id="contact" aria-labelledby="h-contact">
     <div class="wrap contact-in">
       <div class="contact-txt">
-        <p class="kicker">${t("Contact", "Contact")}</p>
         <h2 id="h-contact">${t("Parlons de votre site.", "Let's talk about your website.")}</h2>
-        <p class="sub">${t("Le plus simple : un appel de 15 minutes, gratuit et sans engagement. Vous m'expliquez votre activité, je vous dis ce que je ferais.", "The easiest way: a 15-minute call, free and with no strings attached. You tell me about your business, I tell you what I'd do.")}</p>
+        <p class="sub">${t("Le mieux, c'est un appel de 15 minutes. C'est gratuit et ça ne vous engage à rien : vous m'expliquez votre activité, je vous dis ce que je ferais à votre place.", "The best way is a 15-minute call. It's free and commits you to nothing: you tell me about your business, I tell you what I'd do in your place.")}</p>
         <div class="direct">
-          <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${ic.call}${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+          <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
           <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
           <!--email_off--><a class="line" href="mailto:${EMAIL}">${ic.mail}<span>${EMAIL}</span></a><!--/email_off-->
         </div>
@@ -323,7 +308,7 @@ function page(L) {
         <textarea id="cf-msg" name="message" rows="5" maxlength="2000" required placeholder="${t("Votre activité, ce dont vous avez besoin, pour quand…", "Your business, what you need, by when…")}"></textarea>
         <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <p class="fine">${t("En envoyant ce formulaire, vous acceptez que j'utilise ces informations uniquement pour vous répondre.", "By sending this form, you agree that I use this information only to reply to you.")} <a href="${privacy}">${t("Politique de confidentialité", "Privacy policy")}</a></p>
-        <button class="b" type="submit">${t("Envoyer le message", "Send the message")}${ic.arrow}</button>
+        <button class="b" type="submit">${t("Envoyer le message", "Send the message")}</button>
         <p class="status" role="status"></p>
       </form>
     </div>
@@ -335,7 +320,7 @@ function page(L) {
     <div>
       <p class="foot-name">Jimmy Bomy</p>
       <p>${t("Création de sites internet à Sedan, Charleville-Mézières et Troyes.", "Websites for local businesses in Sedan, Charleville-Mézières and Troyes, France.")}</p>
-      <p>${t("Jimmy Bomy, Entrepreneur individuel (EI) · SIRET 133 309 369 00014", "Jimmy Bomy, sole trader (EI) · SIRET 133 309 369 00014")}</p>
+      <p>${t("Jimmy Bomy, Entrepreneur individuel (EI), SIRET 133 309 369 00014", "Jimmy Bomy, sole trader (EI), SIRET 133 309 369 00014")}</p>
     </div>
     <nav aria-label="${t("Liens du pied de page", "Footer links")}">
       <a href="${os}">BomyOS</a>
@@ -348,7 +333,7 @@ function page(L) {
   <p class="wrap copy">© 2026 Jimmy Bomy</p>
 </footer>
 
-<a class="fab" href="${wa}" target="_blank" rel="noopener" data-track="call" aria-label="${t("Appel gratuit de 15 min sur WhatsApp", "Free 15-minute call on WhatsApp")}">${ic.call}<span>${t("Appel gratuit", "Free call")}</span></a>
+<a class="fab" href="${wa}" target="_blank" rel="noopener" data-track="call" aria-label="${t("Appel gratuit de 15 min sur WhatsApp", "Free 15-minute call on WhatsApp")}"><span>${t("Appel gratuit", "Free call")}</span></a>
 
 <script src="/assets/js/vitrine.js?v=${V}"></script>
 </body>

@@ -32,10 +32,8 @@ export function buildEn() {
   h = h.replace(/<meta name="twitter:description" content="[^"]*" \/>/, '<meta name="twitter:description" content="An interactive portfolio that works like an OS · Sedan / Troyes." />');
   rep('"jobTitle": "Développeur web créatif"', '"jobTitle": "Creative web developer"');
 
-  // 3. Lien de langue : EN → FR
-  rep('<a href="/en/bomyos/" hreflang="en" lang="en" class="icb" title="English version" aria-label="English version"', '<a href="/bomyos/" hreflang="fr" lang="fr" class="icb" title="Version française" aria-label="Version française"');
-  h = h.replace(/(class="icb" title="Version française"[^>]*>)EN</, "$1FR<");
-  rep('<a href="/en/bomyos/" hreflang="en" lang="en">English</a>', '<a href="/bomyos/" hreflang="fr" lang="fr">Français</a>');
+  // 3. Liens vers le site
+  // (plus de bouton de langue : la langue suit celle du navigateur, voir tools/langue-auto.js)
   rep('<a href="/" class="icb mb-site"', '<a href="/en/" class="icb mb-site"');
   rep('<a href="/">Revenir au site</a>', '<a href="/en/">Revenir au site</a>');
 

@@ -1,0 +1,46 @@
+name: Configurer l'e-mail du site
+
+# Lancement manuel : onglet Actions > « Configurer l'e-mail du site » > Run workflow.
+# Prérequis : le secret ICLOUD_MAIL_PASSWORD (mot de passe pour app créé sur account.apple.com).
+# Range l'identifiant hors du site (/etc/portfolio/mail.php) puis envoie un e-mail de test.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Configurer et tester l'envoi sur le VPS
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          MAIL_PASS: ${{ secrets.ICLOUD_MAIL_PASSWORD }}
+          MAIL_USER: ${{ secrets.ICLOUD_MAIL_USER }}
+        run: |
+          set -euo pipefail
+          [ -n "$MAIL_PASS" ] || { echo "::error::Le secret ICLOUD_MAIL_PASSWORD est vide. Ajoutez-le dans Settings > Secrets and variables > Actions."; exit 1; }
+          USER_B64=$(printf '%s' "${MAIL_USER:-jimmybomy@icloud.com}" | tr -d ' \r\n' | base64 -w0)
+          PASS_B64=$(printf '%s' "$MAIL_PASS" | tr -d ' \r\n' | base64 -w0)
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes "root@$VPS_HOST" 'bash -s' <<SCRIPT
+          set -euo pipefail
+          cat > /etc/portfolio/mail.php <<'PHP'
+          <?php
+          return ['host' => 'smtp.mail.me.com', 'port' => 587, 'user' => base64_decode('$USER_B64'), 'pass' => base64_decode('$PASS_B64')];
+          PHP
+          sed -i 's/^          //' /etc/portfolio/mail.php
+          chown --reference=/etc/portfolio/config.php /etc/portfolio/mail.php
+          chmod --reference=/etc/portfolio/config.php /etc/portfolio/mail.php
+          cd /var/www/jimmybomy.fr && git pull --ff-only -q || true
+          php -r 'require "/var/www/jimmybomy.fr/lib/mail.php"; ini_set("log_errors","1"); ini_set("error_log","php://stderr"); exit(send_to_jimmy("Test : les messages du site arrivent bien", "Si tu lis ceci, le formulaire de jimmybomy.fr t’envoie bien ses messages.\n\nhttps://jimmybomy.fr/admin/") ? 0 : 1);' \
+            && echo "E-mail de test envoyé à jimmybomy@icloud.com" \
+            || { echo "::error::Envoi refusé : vérifier le mot de passe pour app (voir les lignes smtp: ci-dessus)"; exit 1; }
+          SCRIPT

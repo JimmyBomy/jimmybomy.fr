@@ -5,7 +5,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const V = 1; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 2; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
 const ic = {
@@ -229,6 +229,11 @@ function page(L) {
         <blockquote><p>${t("« Les commerçants à qui je l'ai montrée ont adoré. C'est du bon travail, Amitié Artisan reprend vie. »", "“The shopkeepers I showed it to loved it. It's good work, Amitié Artisan is coming back to life.”")}</p></blockquote>
         <figcaption><b>Christophe</b>, ${t("président d'Amitié Artisan", "chairman of Amitié Artisan")}</figcaption>
       </figure>
+
+      <div class="review-ask">
+        <p><b>${t("Vous êtes client ?", "Already a client?")}</b> ${t("Laissez un avis sur Google : ça prend une minute et ça m'aide énormément.", "Leave a Google review: it takes a minute and helps me a lot.")}</p>
+        <a class="b b-ghost" href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">${t("Laisser un avis", "Leave a review")} ${ic.out}</a>
+      </div>
 
       <div class="side">
         <h3 class="side-h">${t("Et à côté, ce que je crée pour moi", "And on the side, what I build for myself")}</h3>

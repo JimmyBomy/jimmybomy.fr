@@ -227,3 +227,7 @@ b{font-weight:600;color:var(--ink)}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+/* Demande d'avis Google, sous la citation client */
+.review-ask{margin:36px auto 0;max-width:860px;display:flex;align-items:center;justify-content:center;gap:14px 20px;flex-wrap:wrap;text-align:center;color:var(--muted)}
+.review-ask p{margin:0}
+.review-ask b{color:var(--ink)}

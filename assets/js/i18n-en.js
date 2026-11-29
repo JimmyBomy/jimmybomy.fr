@@ -1,10 +1,11 @@
 /* ==== BomyOS : version anglaise ====
-   Chargé uniquement par /en/ (avant bomyos.js). Même interface que le site français :
+   Chargé uniquement par /en/bomyos/ (avant bomyos.js). Même interface que le site français :
    chaque texte affiché est traduit à la volée via le dictionnaire ci-dessous.
    Pour traduire un nouveau texte : ajouter "texte français":"English text" dans BOMY_EN. */
 window.BOMY_LANG = "en";
 window.BOMY_EN = {
   /* ---- Barre de menus, dock, menus ---- */
+  "‹ Site":"‹ Website","Revenir au site":"Back to the website",
   "Fichier":"File","Projets":"Projects","Aide":"Help","Labs":"Labs","Services":"Services","Devis express":"Quick quote","Devis":"Quote",
   "Messages":"Messages","Photos":"Photos","Contact":"Contact","CV":"CV","Réglages":"Settings","Terminal":"Terminal","Calculette":"Calculator",
   "Plans":"Maps","Aide · raccourcis":"Help · shortcuts","À propos.txt":"About.txt","À propos":"About","Parcours.doc":"Background.doc","Parcours":"Background",

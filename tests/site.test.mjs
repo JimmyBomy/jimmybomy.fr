@@ -9,7 +9,7 @@ const read = (p) => readFileSync(new URL(p, root), "utf8");
 const exists = (p) => existsSync(new URL(p.replace(/^\//, "").split("?")[0], root));
 
 const js = read("assets/js/bomyos.js");
-const html = read("index.html");
+const html = read("bomyos/index.html");
 
 // Extrait un objet/tableau de données (PROJECTS, LABS, XP) du script sans exécuter le reste
 function data(name) {
@@ -71,7 +71,7 @@ test("chaque projet vitrine est aussi dans le HTML lu par Google et les lecteurs
   }
 });
 
-test("les fichiers locaux référencés par index.html existent", () => {
+test("les fichiers locaux référencés par BomyOS existent", () => {
   const refs = [...html.matchAll(/(?:src|href)="(?!https?:|mailto:|tel:|data:|#)([^"]+)"/g)].map((m) => m[1]);
   for (const r of refs) {
     if (r.endsWith("/") || r.startsWith("/#")) continue; // pages servies par Apache
@@ -112,13 +112,13 @@ test("le sitemap ne contient que des adresses jimmybomy.fr en HTTPS", () => {
   for (const l of locs) assert.match(l, /^https:\/\/jimmybomy\.fr\//);
 });
 
-test("la version anglaise est la même interface BomyOS, à jour avec index.html", async () => {
+test("la version anglaise est la même interface BomyOS, à jour avec bomyos/index.html", async () => {
   const { buildEn } = await import("../tools/build-en.mjs");
-  assert.equal(read("en/index.html"), buildEn(), "en/index.html n'est pas à jour : lancer node tools/build-en.mjs");
-  const en = read("en/index.html");
+  assert.equal(read("en/bomyos/index.html"), buildEn(), "en/bomyos/index.html n'est pas à jour : lancer node tools/build-en.mjs");
+  const en = read("en/bomyos/index.html");
   assert.match(en, /<html lang="en">/);
-  assert.match(en, /hreflang="fr" href="https:\/\/jimmybomy\.fr\/"/);
-  assert.match(html, /hreflang="en" href="https:\/\/jimmybomy\.fr\/en\/"/);
+  assert.match(en, /hreflang="fr" href="https:\/\/jimmybomy\.fr\/bomyos\/"/);
+  assert.match(html, /hreflang="en" href="https:\/\/jimmybomy\.fr\/en\/bomyos\/"/);
   assert.match(en, /<script src="\/assets\/js\/i18n-en\.js[^"]*"><\/script>\s*<script src="\/assets\/js\/bomyos\.js/);
   for (const m of en.matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) assert.ok(exists(m[1]), `fichier manquant : ${m[1]}`);
 });
@@ -200,5 +200,20 @@ test("les jeux jouables ont leur fichier, leurs captures avec texte alternatif e
     assert.match(page, /allow="fullscreen; autoplay"|"allow","fullscreen; autoplay"/);
     for (const img of page.match(/<img\b[^>]*>/g) || []) assert.match(img, /\salt="[^"]+"/, `${id} : image sans alt`);
     for (const m of page.matchAll(/src="(\/assets\/[^"]+)"/g)) assert.ok(exists(m[1]), `${id} : fichier manquant ${m[1]}`);
+  }
+});
+
+test("la page d'accueil (FR et EN) est à jour, sans tiret long, et mène à BomyOS", async () => {
+  const { buildVitrine } = await import("../tools/build-vitrine.mjs");
+  for (const [lang, file] of [["fr", "index.html"], ["en", "en/index.html"]]) {
+    const h = read(file);
+    assert.equal(h, buildVitrine(lang), `${file} n'est pas à jour : lancer node tools/build-vitrine.mjs`);
+    assert.match(h, new RegExp(`<html lang="${lang}">`));
+    assert.ok(!/[\u2014\u2013]/.test(h), `${file} : pas de tiret long`);
+    assert.ok(h.includes(lang === "en" ? 'href="/en/bomyos/"' : 'href="/bomyos/"'), `${file} : lien vers BomyOS manquant`);
+    for (const img of h.match(/<img\b[^>]*>/g) || []) assert.match(img, /\salt="[^"]+"/, `${file} : image sans alt`);
+    for (const m of h.matchAll(/(?:src|href)="(\/(?:assets|projets)\/[^"#]+)"/g)) if (!m[1].endsWith("/")) assert.ok(exists(m[1]), `${file} : fichier manquant ${m[1]}`);
+    for (const id of ["services", "projets", "methode", "apropos", "contact"]) assert.ok(h.includes(`id="${id}"`), `${file} : section #${id} manquante`);
+    assert.ok(!/\d+\s?€/.test(h), `${file} : aucun prix affiché`);
   }
 });

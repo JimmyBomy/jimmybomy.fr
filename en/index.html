@@ -27,7 +27,7 @@
 <meta name="twitter:image" content="https://jimmybomy.fr/og.png?v=3" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>(function(){var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(h&&!/^(services|projets|methode|apropos|contact)$/.test(h))location.replace("/en/bomyos/"+location.hash);})();</script>
+<script>(function(){var p=location.pathname,h=location.hash,en=p.indexOf("/en/")===0,w=(navigator.languages&&navigator.languages[0])||navigator.language||"fr",fr=/^fr/i.test(w);if(/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit/i.test(navigator.userAgent))fr=!en;var t=fr?(en?p.slice(3):p):(en?p:"/en"+p),s=decodeURIComponent(h.slice(1)).toLowerCase();if(/^\/(en\/)?$/.test(p)&&s&&!/^(services|projets|methode|apropos|contact)$/.test(s))t=(fr?"/":"/en/")+"bomyos/";if(t!==p)location.replace(t+location.search+h);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfessionalService","@id":"https://jimmybomy.fr/#service","name":"Jimmy Bomy · Websites","url":"https://jimmybomy.fr/en/","image":"https://jimmybomy.fr/og.png?v=3","telephone":"+33788021676","email":"jimmybomy@icloud.com","address":{"@type":"PostalAddress","streetAddress":"38 avenue Anatole France","postalCode":"10000","addressLocality":"Troyes","addressCountry":"FR"},"areaServed":[{"@type":"Place","name":"Sedan"},{"@type":"Place","name":"Charleville-Mézières"},{"@type":"Place","name":"Troyes"},{"@type":"Place","name":"Ardennes"},{"@type":"Place","name":"Aube"}],"description":"Jimmy Bomy, web developer in Sedan, France. I build clear, fast websites for shops, craftspeople and independent businesses. Free 15-minute call, tailored quote.","founder":{"@id":"https://jimmybomy.fr/#jimmy"}},{"@type":"Person","@id":"https://jimmybomy.fr/#jimmy","name":"Jimmy Bomy","jobTitle":"Web developer","url":"https://jimmybomy.fr/","sameAs":["https://github.com/JimmyBomy","https://www.linkedin.com/in/jimmy-bomy-1037453a8/","https://www.twitch.tv/jimmyxetv"]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,7 +49,6 @@
       <a class="nav-os" href="/en/bomyos/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M7 14h4M7 16.5h7"/></svg>Open BomyOS</a>
     </nav>
     <div class="top-r">
-      <a class="lang" href="/" hreflang="fr" lang="fr" title="Version française">FR</a>
       <a class="b b-glass b-sm hide-s" href="/en/bomyos/"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18"/><path d="M7 14h4M7 16.5h7"/></svg>Open BomyOS</a>
       <a class="b b-sm hide-s" href="#contact">Contact me</a>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Open the menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -256,7 +255,6 @@
       <a href="/en/privacy/">Privacy</a>
       <a href="https://www.linkedin.com/in/jimmy-bomy-1037453a8/" rel="noopener">LinkedIn</a>
       <a href="https://github.com/JimmyBomy" rel="noopener">GitHub</a>
-      <a href="/" hreflang="fr" lang="fr">Français</a>
     </nav>
   </div>
   <p class="wrap copy">© 2026 Jimmy Bomy</p>

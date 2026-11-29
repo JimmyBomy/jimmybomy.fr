@@ -2,7 +2,7 @@
 // Usage : node tools/build-vitrine.mjs   (à relancer après chaque modification de ce fichier).
 // Les deux langues sont écrites côte à côte : t("texte français", "English text").
 // Le portfolio interactif BomyOS, lui, vit dans bomyos/ (voir tools/build-en.mjs).
-import { writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
 const V = 1; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
@@ -139,7 +139,7 @@ function page(L) {
 <meta name="twitter:image" content="https://jimmybomy.fr/og.png?v=3" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>(function(){var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(h&&!/^(services|projets|methode|apropos|contact)$/.test(h))location.replace("${os}"+location.hash);})();</script>
+<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,7 +161,6 @@ function page(L) {
       <a class="nav-os" href="${os}">${ic.os}${t("Ouvrir BomyOS", "Open BomyOS")}</a>
     </nav>
     <div class="top-r">
-      <a class="lang" href="${en ? "/" : "/en/"}" hreflang="${en ? "fr" : "en"}" lang="${en ? "fr" : "en"}" title="${en ? "Version française" : "English version"}">${en ? "FR" : "EN"}</a>
       <a class="b b-glass b-sm hide-s" href="${os}">${ic.os}${t("Ouvrir BomyOS", "Open BomyOS")}</a>
       <a class="b b-sm hide-s" href="#contact">${t("Me contacter", "Contact me")}</a>
       <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="${t("Ouvrir le menu", "Open the menu")}">${ic.menu}</button>
@@ -337,7 +336,6 @@ function page(L) {
       <a href="${privacy}">${t("Confidentialité", "Privacy")}</a>
       <a href="https://www.linkedin.com/in/jimmy-bomy-1037453a8/" rel="noopener">LinkedIn</a>
       <a href="https://github.com/JimmyBomy" rel="noopener">GitHub</a>
-      <a href="${en ? "/" : "/en/"}" hreflang="${en ? "fr" : "en"}" lang="${en ? "fr" : "en"}">${en ? "Français" : "English"}</a>
     </nav>
   </div>
   <p class="wrap copy">© 2026 Jimmy Bomy</p>

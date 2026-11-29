@@ -217,3 +217,19 @@ test("la page d'accueil (FR et EN) est à jour, sans tiret long, et mène à Bom
     assert.ok(!/\d+\s?€/.test(h), `${file} : aucun prix affiché`);
   }
 });
+
+test("la langue suit celle du navigateur, sans bouton de langue", () => {
+  const js = read("tools/langue-auto.js").trim();
+  for (const f of ["index.html", "en/index.html", "bomyos/index.html", "en/bomyos/index.html"]) {
+    const h = read(f);
+    assert.ok(h.includes(`<script>${js}</script>`), `${f} : redirection de langue manquante ou pas à jour`);
+    assert.ok(!/>(EN|FR|English|Français)<\/a>/.test(h), `${f} : il reste un bouton de langue`);
+  }
+});
+
+test("chaque message du site est aussi envoyé par e-mail", () => {
+  const api = read("api/devis.php");
+  assert.match(api, /require __DIR__ \. '\/\.\.\/lib\/mail\.php';/);
+  assert.match(api, /send_to_jimmy\(/);
+  assert.match(read("lib/mail.php"), /const LEAD_TO = 'jimmybomy@icloud\.com';/);
+});

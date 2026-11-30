@@ -10,7 +10,7 @@ window.BOMY_EN = {
   "Messages":"Messages","Photos":"Photos","Contact":"Contact","CV":"CV","Réglages":"Settings","Terminal":"Terminal","Calculette":"Calculator",
   "Plans":"Maps","Aide · raccourcis":"Help · shortcuts","À propos.txt":"About.txt","À propos":"About","Parcours.doc":"Background.doc","Parcours":"Background",
   "CV.pdf":"CV.pdf","Mentions légales.txt":"Legal notice.txt","Confidentialité.txt":"Privacy.txt","Mentions légales":"Legal notice",
-  "Confidentialité":"Privacy","Politique de confidentialité":"Privacy policy","Informations légales":"Legal information",
+  "Confidentialité":"Privacy","Accessibilité":"Accessibility","Politique de confidentialité":"Privacy policy","Informations légales":"Legal information",
   "Nouveau devis express":"New quick quote","Rechercher…  (Ctrl+K)":"Search…  (Ctrl+K)","Rechercher… (Ctrl+K)":"Search… (Ctrl+K)","Imprimer le CV":"Print the CV","Tout fermer":"Close all",
   "BomyOS (ce site)":"BomyOS (this site)","Dossier Labs":"Labs folder","Photothèque":"Photo library","Raccourcis & astuces":"Shortcuts & tips",
   "Me contacter":"Contact me","Centre de contrôle":"Control centre","Activer l'effet CRT":"Turn on the CRT effect","Effet CRT":"CRT effect","Couper le son":"Mute",

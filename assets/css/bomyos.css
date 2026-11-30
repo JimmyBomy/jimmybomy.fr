@@ -409,7 +409,7 @@ textarea.dv-in{resize:vertical;min-height:96px;line-height:1.5}
 .legalbar a{color:var(--muted);text-decoration:none}.legalbar a:hover{color:var(--ink);text-decoration:underline}
 @media(max-width:1100px){.legalbar{bottom:92px}}
 .mlegal{display:none}
-@media(max-width:720px),(max-height:500px) and (max-width:960px) and (pointer:coarse){.legalbar{display:none}.mlegal{display:block;text-align:center;font-size:12.5px;color:rgba(255,255,255,.55);margin-top:26px;text-shadow:0 1px 4px rgba(0,0,0,.6)}.mlegal a{display:inline-block;padding:8px 4px;color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}}
+@media(max-width:720px),(max-height:500px) and (max-width:960px) and (pointer:coarse){.legalbar{display:none}.mlegal{display:block;text-align:center;font-size:12.5px;color:rgba(255,255,255,.55);margin-top:26px;text-shadow:0 1px 4px rgba(0,0,0,.6)}.mlegal a,.mlegal .mlegal-ax{display:inline-block;padding:8px 4px;color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}.mlegal .mlegal-ax{font:inherit;background:none;border:0;cursor:pointer}}
 /* contenu chargé depuis /mentions-legales/ et /confidentialite/ */
 .legal-doc .h-eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:600}
 .legal-doc h1{font-family:var(--fd);font-weight:800;letter-spacing:-.03em;font-size:clamp(26px,3.4vw,38px);line-height:1;margin:10px 0 14px}

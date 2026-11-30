@@ -138,6 +138,7 @@ function page(L) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
+<script src="/assets/js/acces.js?v=1"></script>
 </head>
 <body>
 <a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>

@@ -145,43 +145,52 @@ LIGNE = re.compile(r'^\S+ \S+ \S+ \[([^\]]+)\] "(\S+) ([^ "]*)[^"]*" (\d{3}) (\d
 STATIQUE = re.compile(r"\.(css|js|mjs|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|map|mp4|webm|json|xml|txt)(\?|$)", re.I)
 ROBOT = re.compile(r"bot|crawl|spider|slurp|curl|wget|python|go-http|scan|headless|monitor|uptime|facebookexternalhit|preview", re.I)
 limite = datetime.now(timezone.utc) - timedelta(days=7)
-trafic = {}
+# Depuis l'ajout du format « parsite », chaque ligne finit par « nom-du-site temps » :
+# on range alors par nom de site ; sinon (anciennes lignes) par fichier de journal.
+FIN = re.compile(r"^\s+(\S+)\s+(\d+\.\d{3})\s*$")
+stats = defaultdict(lambda: {"n": 0, "pages": 0, "robots": 0, "e5": 0, "e4": 0, "octets": 0,
+                             "jours": Counter(), "minutes": Counter(), "temps": []})
 for site, fs in fichiers.items():
-    n = pages = robots = e5 = e4 = octets = 0
-    jours = Counter(); minutes = Counter(); temps = []
     for f in fs:
         try:
             op = gzip.open if f.endswith(".gz") else open
             with op(f, "rt", errors="replace") as h:
                 for l in h:
-                    m = LIGNE.match(l)
+                    m = LIGNE.match(l.rstrip("\n"))
                     if not m: continue
                     try: dt = datetime.strptime(m.group(1), "%d/%b/%Y:%H:%M:%S %z")
                     except ValueError: continue
                     if dt < limite: continue
-                    n += 1
+                    fin = FIN.match(m.group(7) or "")
+                    cle = site if not site.endswith(".log") else "tous sites (avant le tri par site)"
+                    if fin:
+                        hote = fin.group(1).lower().split(":")[0]
+                        cle = hote[4:] if hote.startswith("www.") else hote
+                        if not re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", cle): cle = "autre (IP ou nom inconnu)"
+                    x = stats[cle]
+                    x["n"] += 1
                     code = int(m.group(4)); ua = m.group(6) or ""
-                    octets += int(m.group(5)) if m.group(5).isdigit() else 0
-                    if code >= 500: e5 += 1
-                    elif code >= 400: e4 += 1
-                    if ROBOT.search(ua): robots += 1
+                    x["octets"] += int(m.group(5)) if m.group(5).isdigit() else 0
+                    if code >= 500: x["e5"] += 1
+                    elif code >= 400: x["e4"] += 1
+                    if ROBOT.search(ua): x["robots"] += 1
                     elif m.group(2) == "GET" and code < 400 and not STATIQUE.search(m.group(3)) and "/socket.io/" not in m.group(3):
-                        pages += 1
-                    jours[dt.strftime("%m-%d")] += 1
-                    minutes[dt.strftime("%m-%d %H:%M")] += 1
-                    rt = re.search(r"(?:^|\s)(\d+\.\d{3})(?:\s|$)", m.group(7) or "")
-                    if rt: temps.append(float(rt.group(1)))
+                        x["pages"] += 1
+                    x["jours"][dt.strftime("%m-%d")] += 1
+                    x["minutes"][dt.strftime("%m-%d %H:%M")] += 1
+                    if fin: x["temps"].append(float(fin.group(2)))
         except Exception:
             continue
-    if not n: continue
-    pic = minutes.most_common(1)[0]
-    x = {"requetes_7j": n, "pages_vues_humaines_7j": pages, "robots_7j": robots,
-         "erreurs_5xx": e5, "erreurs_4xx": e4, "mo_envoyes": round(octets / 1e6, 1),
-         "par_jour": dict(sorted(jours.items())), "pic_par_minute": pic[1], "pic_quand": pic[0] + " UTC"}
-    if temps:
-        temps.sort()
-        x["temps_serveur_s"] = {"median": temps[len(temps) // 2], "p95": temps[int(len(temps) * .95)], "max": temps[-1]}
-    trafic[site] = x
+trafic = {}
+for cle, x in stats.items():
+    pic = x["minutes"].most_common(1)[0]
+    y = {"requetes_7j": x["n"], "pages_vues_humaines_7j": x["pages"], "robots_7j": x["robots"],
+         "erreurs_5xx": x["e5"], "erreurs_4xx": x["e4"], "mo_envoyes": round(x["octets"] / 1e6, 1),
+         "par_jour": dict(sorted(x["jours"].items())), "pic_par_minute": pic[1], "pic_quand": pic[0] + " UTC"}
+    t = sorted(x["temps"])
+    if t:
+        y["temps_serveur_s"] = {"median": t[len(t) // 2], "p95": t[int(len(t) * .95)], "max": t[-1]}
+    trafic[cle] = y
 R["trafic_7j"] = dict(sorted(trafic.items(), key=lambda kv: -kv[1]["requetes_7j"]))
 
 print(json.dumps(R, ensure_ascii=False, indent=1))

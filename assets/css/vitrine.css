@@ -208,6 +208,32 @@ b{font-weight:600;color:var(--ink)}
   .fab.hide{opacity:0;transform:translateY(20px);pointer-events:none}
   .foot{padding-bottom:96px}
 }
+/* liens sous une réalisation */
+.case-txt .more{margin:0 24px 12px 0}
+
+/* étude de cas (realisations/…) */
+.study-top{padding-top:calc(var(--toph) + 56px)}
+.crumb{margin-bottom:22px;font-size:15px}
+.crumb a{color:var(--muted);border-bottom:1px solid var(--line2)}
+.crumb a:hover{color:var(--ink)}
+.study h1{font-size:clamp(34px,4.4vw,56px);max-width:16em;margin-bottom:22px}
+.study-hero{margin-top:44px}
+.study-body{max-width:820px;padding-top:72px;padding-bottom:40px}
+.study-body h2{font-size:clamp(26px,3vw,36px);margin:64px 0 18px}
+.study-body h2:first-child{margin-top:0}
+.study-body p{color:#c9cbd9;font-size:17.5px;margin-bottom:16px}
+.study-pic{margin:32px 0 0}
+.study-split{display:grid;grid-template-columns:1fr 220px;gap:48px;align-items:start}
+.study-phone{border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px -20px rgba(0,0,0,.7)}
+.study-quote{margin:40px 0 32px}
+.study .contact .sub{max-width:34em}
+@media (max-width:760px){
+  .study-top{padding-top:calc(var(--toph) + 32px)}
+  .study-body{padding-top:48px}
+  .study-split{grid-template-columns:1fr}
+  .study-phone{max-width:220px}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *{transition:none!important}

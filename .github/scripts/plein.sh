@@ -244,8 +244,7 @@ copie_acces() {
   install -o root -g root -m 755 "$APP/deploy/sauvegarde-acces.sh" "$ACCES_COPIE"
   # .ssh et authorized_keys à root : plein (le site) ne peut ni changer ni ajouter de clé.
   install -d -o root -g root -m 755 /home/plein/.ssh
-  printf 'restrict,command="%s" %s
-' "$ACCES_COPIE" "$CLE_COPIE" > /home/plein/.ssh/authorized_keys
+  printf 'restrict,command="%s" %s\n' "$ACCES_COPIE" "$CLE_COPIE" > /home/plein/.ssh/authorized_keys
   chown root:root /home/plein/.ssh/authorized_keys; chmod 644 /home/plein/.ssh/authorized_keys
   ls -la /home/plein/.ssh
   echo "=== sshd (restrictions d'utilisateurs) ==="

@@ -96,7 +96,8 @@ b{font-weight:600;color:var(--ink)}
 
 .side{margin-top:110px;padding-top:44px;border-top:1px solid var(--line)}
 .side-h{font-size:22px;margin-bottom:24px}
-.side-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.side-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media (max-width:1100px){.side-grid{grid-template-columns:repeat(2,1fr)}}
 .side-card{display:flex;flex-direction:column}
 .side-card img{aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;box-shadow:0 0 0 1px var(--line)}
 .side-name{font:800 19px/1.2 var(--fd);padding:16px 0 4px}

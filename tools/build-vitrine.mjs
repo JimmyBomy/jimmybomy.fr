@@ -4,9 +4,10 @@
 // Les deux langues sont écrites côte à côte : t("texte français", "English text").
 // Le portfolio interactif BomyOS, lui, vit dans bomyos/ (voir tools/build-en.mjs).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 6; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 7; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
@@ -144,10 +145,29 @@ function page(L) {
   ];
 
   const side = [
-    { name: "Mandibules", url: "/projets/mandibules/", img: "/assets/shots/mandibules.jpg", kind: t("Jeu de stratégie 3D, jouable dans le navigateur", "3D strategy game, playable in the browser"), alt: t("Mandibules : des fourmilières numérotées reliées par des chemins sur un plateau en papier découpé", "Mandibules: numbered anthills linked by paths on a paper cut-out board"), cta: t("Jouer", "Play") },
-    { name: "Où part mon plein ?", url: "https://oupartmonplein.fr", img: "/assets/shots/oupartmonplein.jpg", kind: t("Le prix du plein décomposé, et les stations les moins chères", "The price of a full tank broken down, and the cheapest stations"), alt: t("Où part mon plein : un plein décomposé en taxes, carburant, transport et station", "Où part mon plein: a full tank broken down into taxes, fuel, transport and the station's share"), cta: t("Voir le site", "Visit the site"), ext: true },
-    { name: "claude-jauge", url: "https://github.com/JimmyBomy/claude-jauge", img: "/assets/shots/claudejauge.jpg", kind: t("Widget Windows open source", "Open-source Windows widget"), alt: t("Le widget claude-jauge : deux jauges de limites et l'heure prévue du blocage", "The claude-jauge widget: two limit gauges and the predicted time of the block"), cta: "GitHub", ext: true },
-    { name: "La Fournée de Sedan", url: "/projets/demo-boulangerie/", img: "/assets/shots/boulangerie.jpg?v=2", kind: t("Démo : le site d'une boulangerie", "Demo: a bakery's website"), alt: t("Démo La Fournée de Sedan : la vitrine d'une boulangerie avec sa carte et le click & collect", "La Fournée de Sedan demo: a bakery's shop front with its menu and click & collect"), cta: t("Voir la démo", "See the demo") },
+    { id: "mandibules", name: "Mandibules", url: "/projets/mandibules/", img: "/assets/shots/mandibules.jpg", kind: t("Jeu de stratégie 3D, jouable dans le navigateur", "3D strategy game, playable in the browser"), alt: t("Mandibules : des fourmilières numérotées reliées par des chemins sur un plateau en papier découpé", "Mandibules: numbered anthills linked by paths on a paper cut-out board"), cta: t("Jouer", "Play") },
+    { id: "oupartmonplein", name: "Où part mon plein ?", url: "https://oupartmonplein.fr", img: "/assets/shots/oupartmonplein.jpg", kind: t("Le prix du plein décomposé, et les stations les moins chères", "The price of a full tank broken down, and the cheapest stations"), alt: t("Où part mon plein : un plein décomposé en taxes, carburant, transport et station", "Où part mon plein: a full tank broken down into taxes, fuel, transport and the station's share"), cta: t("Voir le site", "Visit the site"), ext: true },
+    { id: "caboche", name: "Caboche", url: "https://caboche.jimmybomy.fr", img: "/assets/shots/caboche.webp", kind: t("Quiz de culture générale en direct, entre potes", "Live general knowledge quiz, with friends"), alt: t("Une partie de Caboche : une question du thème Marques et logos et le classement de quatre joueurs", "A Caboche game: a question from the Brands and logos theme and the scoreboard of four players"), cta: t("Jouer", "Play"), ext: true },
+    { id: "boulangerie", name: "La Fournée de Sedan", url: "/projets/demo-boulangerie/", img: "/assets/shots/boulangerie.jpg?v=2", kind: t("Démo : le site d'une boulangerie", "Demo: a bakery's website"), alt: t("Démo La Fournée de Sedan : la vitrine d'une boulangerie avec sa carte et le click & collect", "La Fournée de Sedan demo: a bakery's shop front with its menu and click & collect"), cta: t("Voir la démo", "See the demo") },
+  ];
+
+  // Tous les autres projets de BomyOS (même source que BomyOS, voir tools/projets.mjs).
+  const { PROJECTS, LABS, en: tr } = loadProjets();
+  const all = { ...PROJECTS, ...LABS };
+  const shown = new Set([...clients, ...side].map((x) => x.id));
+  for (const id of shown) if (!all[id]) throw new Error(`projet ${id} absent de bomyos.js`);
+  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const tx = (s) => (en ? tr(s) : s);
+  const others = Object.entries(all).filter(([id]) => !shown.has(id)).map(([id, p]) => {
+    let href = id === "bomyos" ? os : p.link ? p.link.replace(/^https:\/\/jimmybomy\.fr/, "") : `${os}#projet-${id}`;
+    if (id === "bomyos") href = os;
+    return { id, name: tx(p.name), what: tx(p.cat).replace(/ · /g, ", "), year: p.year, href, ext: /^https?:/.test(href),
+      school: /BUT MMI|^TP |Turbofilm/.test(p.client || "") };
+  });
+  const byYear = (a, b) => b.year - a.year;
+  const groups = [
+    [t("Pour moi", "For myself"), others.filter((o) => !o.school).sort(byYear)],
+    [t("À l'IUT de Troyes (BUT MMI)", "At university (BUT MMI, Troyes)"), others.filter((o) => o.school).sort(byYear)],
   ];
 
   const ld = {
@@ -277,6 +297,19 @@ ${head}
             <img src="${s.img}" alt="${s.alt}" width="960" height="600" loading="lazy" decoding="async">
             <span class="side-name">${s.name}</span><span class="side-kind">${s.kind}</span><span class="side-cta">${s.cta}</span>
           </a>`).join("\n          ")}
+        </div>
+      </div>
+
+      <div class="all" id="tous-les-projets">
+        <h3 class="side-h">${t("Tous mes autres projets", "All my other projects")}</h3>
+        <p class="all-intro">${t("Chacun a sa fiche détaillée dans", "Each one has a detailed page in")} <a href="${os}">BomyOS</a>.</p>
+        <div class="all-cols">
+          ${groups.map(([h, list]) => `<div class="all-col">
+            <h4>${h}</h4>
+            <ul>
+              ${list.map((o) => `<li><a href="${esc(o.href)}"${o.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(o.name)}</a><span class="all-what">${esc(o.what)}</span><span class="all-year">${o.year}</span></li>`).join("\n              ")}
+            </ul>
+          </div>`).join("\n          ")}
         </div>
       </div>
     </div>

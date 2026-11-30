@@ -218,6 +218,18 @@ test("la page d'accueil (FR et EN) est à jour, sans tiret long, et mène à Bom
   }
 });
 
+test("l'accueil (FR et EN) montre tous les projets de BomyOS, sans liste à tenir à jour en double", async () => {
+  const { loadProjets } = await import("../tools/projets.mjs");
+  const { en } = loadProjets();
+  for (const [lang, file] of [["fr", "index.html"], ["en", "en/index.html"]]) {
+    const h = read(file).replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+    for (const p of Object.values({ ...PROJECTS, ...LABS })) {
+      const name = lang === "en" ? en(p.name) : p.name;
+      assert.ok(h.includes(`>${name}<`), `${file} : le projet « ${name} » manque sur l'accueil`);
+    }
+  }
+});
+
 test("la langue suit celle du navigateur, sans bouton de langue", () => {
   const js = read("tools/langue-auto.js").trim();
   for (const f of ["index.html", "en/index.html", "bomyos/index.html", "en/bomyos/index.html"]) {

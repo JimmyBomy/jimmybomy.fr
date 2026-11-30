@@ -233,3 +233,18 @@ test("chaque message du site est aussi envoyé par e-mail", () => {
   assert.match(api, /send_to_jimmy\(/);
   assert.match(read("lib/mail.php"), /const LEAD_TO = 'jimmybomy@icloud\.com';/);
 });
+
+test("l'étude de cas Amitié Artisan est à jour et dans le sitemap", async () => {
+  const { buildAmitie } = await import("../tools/build-vitrine.mjs");
+  assert.equal(read("realisations/amitie-artisan/index.html"), buildAmitie("fr"), "étude de cas pas à jour : lancer node tools/build-vitrine.mjs");
+  assert.equal(read("en/realisations/amitie-artisan/index.html"), buildAmitie("en"), "étude de cas (en) pas à jour : lancer node tools/build-vitrine.mjs");
+  for (const m of read("realisations/amitie-artisan/index.html").matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) assert.ok(exists(m[1]), `fichier manquant : ${m[1]}`);
+  assert.match(read("sitemap.xml"), /realisations\/amitie-artisan\//);
+});
+
+test("aucune page du sitemap n'est en noindex, et les démos le sont", () => {
+  for (const [, loc] of read("sitemap.xml").matchAll(/<loc>https:\/\/jimmybomy\.fr\/([^<]*)<\/loc>/g)) {
+    assert.doesNotMatch(read((loc || "") + "index.html"), /noindex/, `${loc} est dans le sitemap mais en noindex`);
+  }
+  for (const f of ["projets/demo-boulangerie/index.html", "jeux/mandibules/index.html"]) assert.match(read(f), /noindex/);
+});

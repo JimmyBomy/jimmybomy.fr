@@ -1,11 +1,13 @@
 // Génère la page d'accueil du site (index.html) et sa version anglaise (en/index.html).
+// Génère aussi l'étude de cas Amitié Artisan (realisations/amitie-artisan/ et sa version anglaise).
 // Usage : node tools/build-vitrine.mjs   (à relancer après chaque modification de ce fichier).
 // Les deux langues sont écrites côte à côte : t("texte français", "English text").
 // Le portfolio interactif BomyOS, lui, vit dans bomyos/ (voir tools/build-en.mjs).
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const V = 4; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 5; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
 const ic = {
@@ -14,6 +16,61 @@ const ic = {
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>',
 };
 
+// En-tête, pied de page et bouton d'appel, communs à l'accueil et aux études de cas.
+// p = préfixe des ancres ("" sur l'accueil, "/" ou "/en/" ailleurs).
+function chrome(L, p) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const home = en ? "/en/" : "/";
+  const os = en ? "/en/bomyos/" : "/bomyos/";
+  const legal = en ? "/en/legal-notice/" : "/mentions-legales/";
+  const privacy = en ? "/en/privacy/" : "/confidentialite/";
+  const wa = waLink(L);
+  return {
+    head: `<header class="top" id="top">
+  <div class="top-in">
+    <a class="brand" href="${home}" aria-label="${t("Jimmy Bomy, accueil", "Jimmy Bomy, home")}"><span class="brand-mark" aria-hidden="true">JB</span><span>Jimmy Bomy</span></a>
+    <nav class="nav" id="nav" aria-label="${t("Navigation principale", "Main navigation")}">
+      <a href="${p}#services">${t("Services", "Services")}</a>
+      <a href="${p}#projets">${t("Réalisations", "Work")}</a>
+      <a href="${p}#methode">${t("Comment je travaille", "How I work")}</a>
+      <a href="${p}#apropos">${t("À propos", "About")}</a>
+      <a href="${p}#contact">${t("Contact", "Contact")}</a>
+      <a class="nav-os" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
+    </nav>
+    <div class="top-r">
+      <a class="b b-glass b-sm hide-s" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
+      <a class="b b-sm hide-s" href="${p}#contact">${t("Me contacter", "Contact me")}</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="${t("Ouvrir le menu", "Open the menu")}">${ic.menu}</button>
+    </div>
+  </div>
+</header>`,
+    foot: `<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-name">Jimmy Bomy</p>
+      <p>${t("Création de sites internet à Sedan, Charleville-Mézières et Troyes.", "Websites for local businesses in Sedan, Charleville-Mézières and Troyes, France.")}</p>
+      <p>${t("Jimmy Bomy, Entrepreneur individuel (EI), SIRET 133 309 369 00014", "Jimmy Bomy, sole trader (EI), SIRET 133 309 369 00014")}</p>
+    </div>
+    <nav aria-label="${t("Liens du pied de page", "Footer links")}">
+      <a href="${os}">BomyOS</a>
+      <a href="${legal}">${t("Mentions légales", "Legal notice")}</a>
+      <a href="${privacy}">${t("Confidentialité", "Privacy")}</a>
+      <a href="https://www.linkedin.com/in/jimmy-bomy-1037453a8/" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/JimmyBomy" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+  <p class="wrap copy">© 2026 Jimmy Bomy</p>
+</footer>
+
+<a class="fab" href="${wa}" target="_blank" rel="noopener" data-track="call" aria-label="${t("Appel gratuit de 15 min sur WhatsApp", "Free 15-minute call on WhatsApp")}"><span>${t("Appel gratuit", "Free call")}</span></a>`,
+  };
+}
+
+function waLink(L) {
+  return "https://wa.me/33788021676?text=" + encodeURIComponent(L === "en" ? "Hi Jimmy, I'd like a free 15-minute call about my website." : "Bonjour Jimmy, je voudrais un appel gratuit de 15 minutes pour mon site.");
+}
+
 function page(L) {
   const en = L === "en";
   const t = (fr, e) => (en ? e : fr);
@@ -21,7 +78,8 @@ function page(L) {
   const os = en ? "/en/bomyos/" : "/bomyos/";
   const legal = en ? "/en/legal-notice/" : "/mentions-legales/";
   const privacy = en ? "/en/privacy/" : "/confidentialite/";
-  const wa = "https://wa.me/33788021676?text=" + encodeURIComponent(t("Bonjour Jimmy, je voudrais un appel gratuit de 15 minutes pour mon site.", "Hi Jimmy, I'd like a free 15-minute call about my website."));
+  const wa = waLink(L);
+  const { head, foot } = chrome(L, "");
   const frame = (img, host, alt, cls = "") => `<figure class="frame${cls}"><div class="frame-bar"><span class="frame-url">${host}</span></div><img src="${img}" alt="${alt}" width="960" height="600"${cls ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
 
   const title = t("Jimmy Bomy, création de sites internet à Sedan, Charleville et Troyes", "Jimmy Bomy, websites for local businesses in Sedan and Troyes, France");
@@ -52,7 +110,7 @@ function page(L) {
       tags: [t("Site vitrine", "Showcase website"), t("Prise de rendez-vous", "Appointments"), t("Chèque cadeau", "Gift vouchers")],
     },
     {
-      id: "amitie", name: "Amitié Artisan", host: "amitie-artisan.fr", url: "https://www.amitie-artisan.fr", img: "/assets/shots/amitie.jpg",
+      id: "amitie", name: "Amitié Artisan", host: "amitie-artisan.fr", url: "https://www.amitie-artisan.fr", img: "/assets/shots/amitie.jpg", study: t("/realisations/amitie-artisan/", "/en/realisations/amitie-artisan/"),
       place: t("Plateforme d'artisans locaux", "Platform for local makers"),
       alt: t("Page d'accueil d'Amitié Artisan : le titre « Rejoignez le réseau des artisans et des produits du terroir » à côté d'un paysage de campagne dessiné au trait", "Amitié Artisan home page: the title «Join the network of craftspeople and local produce» next to a line drawing of the countryside"),
       text: t(
@@ -97,7 +155,8 @@ function page(L) {
       { "@type": "ProfessionalService", "@id": "https://jimmybomy.fr/#service", name: t("Jimmy Bomy, création de sites internet", "Jimmy Bomy, websites"), url: "https://jimmybomy.fr" + home, image: "https://jimmybomy.fr/og.png?v=3", telephone: TEL, email: EMAIL,
         address: { "@type": "PostalAddress", streetAddress: "38 avenue Anatole France", postalCode: "10000", addressLocality: "Troyes", addressCountry: "FR" },
         areaServed: ["Sedan", "Charleville-Mézières", "Troyes", "Ardennes", "Aube"].map((n) => ({ "@type": "Place", name: n })),
-        description: desc, founder: { "@id": "https://jimmybomy.fr/#jimmy" } },
+        description: desc, founder: { "@id": "https://jimmybomy.fr/#jimmy" }, hasMap: MAP, sameAs: [MAP] },
+      { "@type": "WebSite", "@id": "https://jimmybomy.fr/#site", name: "Jimmy Bomy", url: "https://jimmybomy.fr/", inLanguage: ["fr", "en"], publisher: { "@id": "https://jimmybomy.fr/#jimmy" } },
       { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: t("Développeur web", "Web developer"), url: "https://jimmybomy.fr/",
         sameAs: ["https://github.com/JimmyBomy", "https://www.linkedin.com/in/jimmy-bomy-1037453a8/", "https://www.twitch.tv/jimmyxetv"] },
     ],
@@ -143,24 +202,7 @@ function page(L) {
 <body>
 <a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>
 
-<header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="${home}" aria-label="${t("Jimmy Bomy, accueil", "Jimmy Bomy, home")}"><span class="brand-mark" aria-hidden="true">JB</span><span>Jimmy Bomy</span></a>
-    <nav class="nav" id="nav" aria-label="${t("Navigation principale", "Main navigation")}">
-      <a href="#services">${t("Services", "Services")}</a>
-      <a href="#projets">${t("Réalisations", "Work")}</a>
-      <a href="#methode">${t("Comment je travaille", "How I work")}</a>
-      <a href="#apropos">${t("À propos", "About")}</a>
-      <a href="#contact">${t("Contact", "Contact")}</a>
-      <a class="nav-os" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
-    </nav>
-    <div class="top-r">
-      <a class="b b-glass b-sm hide-s" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
-      <a class="b b-sm hide-s" href="#contact">${t("Me contacter", "Contact me")}</a>
-      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="${t("Ouvrir le menu", "Open the menu")}">${ic.menu}</button>
-    </div>
-  </div>
-</header>
+${head}
 
 <main id="contenu">
   <section class="hero">
@@ -210,7 +252,7 @@ function page(L) {
             <h3>${c.name}</h3>
             <p>${c.text}</p>
             <p class="tags">${c.tags.join(", ")}.</p>
-            <a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit")} ${c.host}</a>
+            ${c.study ? `<a class="more" href="${c.study}">${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a>` : ""}<a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit")} ${c.host}</a>
           </div>
         </article>`).join("\n        ")}
       </div>
@@ -316,25 +358,7 @@ function page(L) {
   </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <div>
-      <p class="foot-name">Jimmy Bomy</p>
-      <p>${t("Création de sites internet à Sedan, Charleville-Mézières et Troyes.", "Websites for local businesses in Sedan, Charleville-Mézières and Troyes, France.")}</p>
-      <p>${t("Jimmy Bomy, Entrepreneur individuel (EI), SIRET 133 309 369 00014", "Jimmy Bomy, sole trader (EI), SIRET 133 309 369 00014")}</p>
-    </div>
-    <nav aria-label="${t("Liens du pied de page", "Footer links")}">
-      <a href="${os}">BomyOS</a>
-      <a href="${legal}">${t("Mentions légales", "Legal notice")}</a>
-      <a href="${privacy}">${t("Confidentialité", "Privacy")}</a>
-      <a href="https://www.linkedin.com/in/jimmy-bomy-1037453a8/" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/JimmyBomy" rel="noopener">GitHub</a>
-    </nav>
-  </div>
-  <p class="wrap copy">© 2026 Jimmy Bomy</p>
-</footer>
-
-<a class="fab" href="${wa}" target="_blank" rel="noopener" data-track="call" aria-label="${t("Appel gratuit de 15 min sur WhatsApp", "Free 15-minute call on WhatsApp")}"><span>${t("Appel gratuit", "Free call")}</span></a>
+${foot}
 
 <script src="/assets/js/vitrine.js?v=${V}"></script>
 </body>
@@ -342,11 +366,156 @@ function page(L) {
 `;
 }
 
+// Étude de cas Amitié Artisan : /realisations/amitie-artisan/ et /en/realisations/amitie-artisan/.
+// Une page écrite à la main pour un vrai client, avec des faits vérifiés. Pas de modèle à recopier par ville.
+function amitiePage(L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const home = en ? "/en/" : "/";
+  const path = en ? "/en/realisations/amitie-artisan/" : "/realisations/amitie-artisan/";
+  const url = "https://jimmybomy.fr" + path;
+  const wa = waLink(L);
+  const { head, foot } = chrome(L, home);
+  const shot = (src, alt, w, h, cls = "") => `<img${cls ? ` class="${cls}"` : ""} src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+
+  const title = t("Amitié Artisan, la reprise d'une plateforme d'artisans locaux | Jimmy Bomy", "Amitié Artisan, taking over a platform for local makers | Jimmy Bomy");
+  const desc = t(
+    "Comment Jimmy Bomy, développeur web à Sedan, a repris Amitié Artisan en août 2026 : site, API et applications remis en ligne et sécurisés, nouvelle identité, 76 fiches et 2 183 produits aujourd'hui.",
+    "How Jimmy Bomy, a web developer in Sedan, France, took over Amitié Artisan in August 2026: website, API and apps back online and secured, a new identity, 76 listings and 2,183 products today."
+  );
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", "@id": url + "#etude", headline: t("Amitié Artisan : la reprise d'une plateforme d'artisans locaux", "Amitié Artisan: taking over a platform for local makers"), description: desc, inLanguage: L, url,
+        image: "https://jimmybomy.fr/assets/shots/amitie-1-accueil.jpg", datePublished: "2026-11-30", author: { "@id": "https://jimmybomy.fr/#jimmy" }, publisher: { "@id": "https://jimmybomy.fr/#jimmy" },
+        about: { "@type": "Organization", name: "Amitié Artisan", url: "https://www.amitie-artisan.fr" } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: t("Accueil", "Home"), item: "https://jimmybomy.fr" + home },
+        { "@type": "ListItem", position: 2, name: t("Réalisations", "Work"), item: "https://jimmybomy.fr" + home + "#projets" },
+        { "@type": "ListItem", position: 3, name: "Amitié Artisan", item: url } ] },
+      { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: t("Développeur web", "Web developer"), url: "https://jimmybomy.fr/" },
+    ],
+  };
+
+  return `<!DOCTYPE html>
+<!-- Généré par tools/build-vitrine.mjs, ne pas modifier à la main. -->
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${title}</title>
+<meta name="description" content="${desc}" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#070818" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/amitie-artisan/" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/amitie-artisan/" />
+<link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/amitie-artisan/" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${desc}" />
+<meta property="og:image" content="https://jimmybomy.fr/assets/shots/amitie-1-accueil.jpg" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
+<script src="/assets/js/acces.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>
+
+${head}
+
+<main id="contenu" class="study">
+  <article>
+    <header class="wrap study-top">
+      <p class="crumb"><a href="${home}#projets">${t("Retour aux réalisations", "Back to my work")}</a></p>
+      <h1>${t("Amitié Artisan : remettre en route une plateforme d'artisans locaux", "Amitié Artisan: getting a platform for local makers running again")}</h1>
+      <p class="lede">${t(
+        "Amitié Artisan met en relation le public avec des artisans, des producteurs, des commerçants et des restaurants, sur le web et dans des applications iOS et Android, en français, en anglais et en allemand. J'ai repris le projet en août 2026, alors qu'il était à l'arrêt.",
+        "Amitié Artisan connects people with craftspeople, producers, shops and restaurants, on the web and in iOS and Android apps, in French, English and German. I took over the project in August 2026, when it had come to a standstill."
+      )}</p>
+      <figure class="frame study-hero"><div class="frame-bar"><span class="frame-url">amitie-artisan.fr</span></div><img src="/assets/shots/amitie-1-accueil.jpg" alt="${t("Accueil du site Amitié Artisan : le titre « Rejoignez le réseau des artisans et des produits du terroir » à côté d'un paysage de campagne dessiné au trait", "Amitié Artisan home page: the title «Join the network of craftspeople and local produce» next to a line drawing of the countryside")}" width="1280" height="800" fetchpriority="high" decoding="async"></figure>
+    </header>
+
+    <div class="wrap study-body">
+      <h2>${t("Le point de départ", "Where it started")}</h2>
+      <p>${t(
+        "Quand on m'a confié Amitié Artisan, le site, son API et ses applications ne tournaient plus. Il fallait d'abord tout remettre en ligne, puis s'assurer que ça tiendrait dans le temps, avant de penser à l'image.",
+        "When Amitié Artisan was handed to me, the website, its API and its apps were no longer running. The first job was to get everything back online and make sure it would hold up over time, before thinking about the look."
+      )}</p>
+
+      <h2>${t("Ce que j'ai fait", "What I did")}</h2>
+      <p>${t(
+        "J'ai remis en ligne le site, l'API et les applications iOS et Android, et je les ai sécurisés. Ensuite, j'ai lancé une nouvelle identité visuelle : une page d'accueil qui parle tout de suite des métiers de bouche, et une explication en quatre étapes, une pour les commerçants, une pour les artisans et producteurs.",
+        "I brought the website, the API and the iOS and Android apps back online, and secured them. Then I launched a new visual identity: a home page that talks straight away about food trades, and a four-step explanation, one for shops and one for craftspeople and producers."
+      )}</p>
+      <figure class="study-pic frame"><div class="frame-bar"><span class="frame-url">amitie-artisan.fr</span></div>${shot("/assets/shots/amitie-2-metiers.jpg", t("Page d'accueil d'Amitié Artisan : les métiers de bouche en pictogrammes (restaurants, boulangeries, boucheries, épiceries, fromageries, charcuteries) et une photo de mains qui pétrissent une pâte", "Amitié Artisan home page: food trades as pictograms (restaurants, bakeries, butchers, grocers, cheese shops, delis) and a photo of hands kneading dough"), 1280, 800)}</figure>
+      <figure class="study-pic frame"><div class="frame-bar"><span class="frame-url">amitie-artisan.fr</span></div>${shot("/assets/shots/amitie-3-fonctionnement.jpg", t("Section « Comment ça marche ? » d'Amitié Artisan : deux explications en quatre étapes, l'une pour les commerçants, l'autre pour les artisans et producteurs", "The «How does it work?» section of Amitié Artisan: two four-step explanations, one for shops, the other for craftspeople and producers"), 1280, 800)}</figure>
+
+      <h2>${t("Où en est le site aujourd'hui", "Where the site stands today")}</h2>
+      <div class="study-split">
+        <div>
+          <p>${t(
+            "Amitié Artisan compte aujourd'hui 76 fiches publiées et 2 183 produits. Sur téléphone, Google Lighthouse lui donne 100 en référencement et 93 en accessibilité.",
+            "Amitié Artisan now has 76 published listings and 2,183 products. On mobile, Google Lighthouse gives it 100 for SEO and 93 for accessibility."
+          )}</p>
+          <p>${t(
+            "Le site se lit aussi bien sur un petit écran que sur un ordinateur, et chaque visiteur choisit sa langue dès l'arrivée.",
+            "The site reads just as well on a small screen as on a computer, and every visitor picks their language on arrival."
+          )}</p>
+          <figure class="quote study-quote">
+            <blockquote><p>${t("« Les commerçants à qui je l'ai montrée ont adoré. C'est du bon travail, Amitié Artisan reprend vie. »", "“The shopkeepers I showed it to loved it. It's good work, Amitié Artisan is coming back to life.”")}</p></blockquote>
+            <figcaption><b>Christophe</b>, ${t("président d'Amitié Artisan", "chairman of Amitié Artisan")}</figcaption>
+          </figure>
+          <p><a class="more" href="https://www.amitie-artisan.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} amitie-artisan.fr</a></p>
+        </div>
+        ${shot("/assets/shots/amitie-4-telephone.jpg", t("Amitié Artisan sur téléphone : le logo, le choix de la langue et le titre d'accueil sur un écran étroit", "Amitié Artisan on a phone: the logo, the language choice and the home title on a narrow screen"), 468, 797, "study-phone")}
+      </div>
+    </div>
+  </article>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">${t("Votre site est à l'arrêt ou a vieilli ?", "Is your website stuck or showing its age?")}</h2>
+      <p class="sub">${t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Je regarde votre site et je vous dis ce que je ferais à votre place.", "Give me 15 minutes on the phone, free and with no commitment. I'll look at your website and tell you what I'd do in your place.")}</p>
+      <div class="direct">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+${foot}
+
+<script src="/assets/js/vitrine.js?v=${V}"></script>
+</body>
+</html>
+`;
+}
+
+export function buildAmitie(lang) { return amitiePage(lang); }
+
 export function buildVitrine(lang) { return page(lang); }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
   writeFileSync(new URL("index.html", root), page("fr"));
   mkdirSync(new URL("en/", root), { recursive: true });
   writeFileSync(new URL("en/index.html", root), page("en"));
-  console.log("index.html et en/index.html générés.");
+  for (const [L, dir] of [["fr", "realisations/amitie-artisan/"], ["en", "en/realisations/amitie-artisan/"]]) {
+    mkdirSync(new URL(dir, root), { recursive: true });
+    writeFileSync(new URL(dir + "index.html", root), amitiePage(L));
+  }
+  console.log("Accueil (fr, en) et étude de cas Amitié Artisan (fr, en) générés.");
 }

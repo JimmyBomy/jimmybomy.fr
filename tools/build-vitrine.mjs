@@ -6,7 +6,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const V = 5; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 6; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
@@ -145,6 +145,7 @@ function page(L) {
 
   const side = [
     { name: "Mandibules", url: "/projets/mandibules/", img: "/assets/shots/mandibules.jpg", kind: t("Jeu de stratégie 3D, jouable dans le navigateur", "3D strategy game, playable in the browser"), alt: t("Mandibules : des fourmilières numérotées reliées par des chemins sur un plateau en papier découpé", "Mandibules: numbered anthills linked by paths on a paper cut-out board"), cta: t("Jouer", "Play") },
+    { name: "Où part mon plein ?", url: "https://oupartmonplein.fr", img: "/assets/shots/oupartmonplein.jpg", kind: t("Le prix du plein décomposé, et les stations les moins chères", "The price of a full tank broken down, and the cheapest stations"), alt: t("Où part mon plein : un plein décomposé en taxes, carburant, transport et station", "Où part mon plein: a full tank broken down into taxes, fuel, transport and the station's share"), cta: t("Voir le site", "Visit the site"), ext: true },
     { name: "claude-jauge", url: "https://github.com/JimmyBomy/claude-jauge", img: "/assets/shots/claudejauge.jpg", kind: t("Widget Windows open source", "Open-source Windows widget"), alt: t("Le widget claude-jauge : deux jauges de limites et l'heure prévue du blocage", "The claude-jauge widget: two limit gauges and the predicted time of the block"), cta: "GitHub", ext: true },
     { name: "La Fournée de Sedan", url: "/projets/demo-boulangerie/", img: "/assets/shots/boulangerie.jpg?v=2", kind: t("Démo : le site d'une boulangerie", "Demo: a bakery's website"), alt: t("Démo La Fournée de Sedan : la vitrine d'une boulangerie avec sa carte et le click & collect", "La Fournée de Sedan demo: a bakery's shop front with its menu and click & collect"), cta: t("Voir la démo", "See the demo") },
   ];

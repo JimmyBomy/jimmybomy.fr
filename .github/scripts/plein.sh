@@ -100,7 +100,9 @@ env_fichier() {
 
 pm2_installer() {
   [ -x "$NODE_DIR/bin/pm2" ] || npm install -g --no-fund --no-audit --loglevel=error pm2 >/dev/null
-  echo "pm2 $(pm2 -v)"
+  # « pm2 -v » lancé en root démarre un démon pm2 inutile pour root : on lit la version dans le paquet.
+  echo "pm2 $(node -p "require('$NODE_DIR/lib/node_modules/pm2/package.json').version")"
+  HOME=/root pm2 kill >/dev/null 2>&1 || true
 }
 
 pm2_demarrer() {

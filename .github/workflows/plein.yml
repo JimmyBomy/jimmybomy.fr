@@ -15,6 +15,7 @@ on:
           - mettre-a-jour
           - restaurer
           - certificat
+          - copie-acces
           - verifier
 
 concurrency:

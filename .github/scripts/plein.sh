@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Où part mon plein (oupartmonplein.fr) sur le VPS.
-# Usage : plein.sh diagnostic | cle | installer | mettre-a-jour | restaurer | certificat | verifier
+# Usage : plein.sh diagnostic | cle | installer | mettre-a-jour | restaurer | certificat | copie-acces | verifier
 set -euo pipefail
 MODE="${1:-diagnostic}"
 
@@ -234,6 +234,35 @@ certificat() {
   verifier
 }
 
+# Clé publique avec laquelle GitHub (dépôt privé ou-part-mon-plein-sauvegardes, secret SERVEUR_CLE_SSH) vient chercher
+# les copies chiffrées. Partie publique seulement : la privée est sur le PC de Jimmy et dans le secret.
+CLE_COPIE='ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILfad0TM8hlFTfjBgsJfLZ+j0TzWOuv4jXVuEYhbQUHO github-actions-sauvegardes'
+ACCES_COPIE=/usr/local/bin/oupartmonplein-sauvegarde
+
+copie_acces() {
+  # Commande imposée : cette clé ne peut que lister, envoyer et confirmer les copies (deploy/sauvegarde-acces.sh).
+  install -o root -g root -m 755 "$APP/deploy/sauvegarde-acces.sh" "$ACCES_COPIE"
+  # .ssh et authorized_keys à root : plein (le site) ne peut ni changer ni ajouter de clé.
+  install -d -o root -g root -m 755 /home/plein/.ssh
+  printf 'restrict,command="%s" %s
+' "$ACCES_COPIE" "$CLE_COPIE" > /home/plein/.ssh/authorized_keys
+  chown root:root /home/plein/.ssh/authorized_keys; chmod 644 /home/plein/.ssh/authorized_keys
+  ls -la /home/plein/.ssh
+  echo "=== sshd (restrictions d'utilisateurs) ==="
+  sshd -T 2>/dev/null | grep -iE '^(port|allowusers|allowgroups|denyusers|denygroups|authorizedkeysfile) ' || true
+  echo "=== Empreinte du serveur (pour copie.yml) ==="
+  echo "$(awk '{print $1, $2}' /etc/ssh/ssh_host_ed25519_key.pub)"
+  ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
+  # Copies du jour absentes (serveur neuf, sauvegarde de 3 h 30 pas encore passée) : on la lance maintenant.
+  local jour; jour=$(TZ=Europe/Paris date +%F)
+  if ! ls "$APP/data/sauvegardes/hors-serveur/$jour-carburants.sqlite.gz.cms" >/dev/null 2>&1; then
+    echo "=== Sauvegarde du jour ==="
+    DELAI=600 en_plein "cd $APP && npm run -s backup" | tail -3 || echo "::warning::sauvegarde échouée"
+  fi
+  echo "=== Ce que verra GitHub (liste) ==="
+  (cd /home/plein && runuser -u plein -- env SSH_ORIGINAL_COMMAND=liste "$ACCES_COPIE") | tail -6
+}
+
 verifier() {
   echo "=== pm2 ==="; en_plein "pm2 ls" | sed 's/│/|/g' || true
   echo "=== Node en direct ==="; curl -s -m 10 "http://127.0.0.1:$PORT_APP/api/health" | head -c 400; echo
@@ -254,6 +283,7 @@ case "$MODE" in
   mettre-a-jour) mettre_a_jour ;;
   restaurer) restaurer ;;
   certificat) certificat ;;
+  copie-acces) copie_acces ;;
   verifier) verifier ;;
   *) echo "::error::mode inconnu : $MODE"; exit 1 ;;
 esac

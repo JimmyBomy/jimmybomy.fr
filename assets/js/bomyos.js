@@ -224,7 +224,7 @@ function storyHTML(p){const last=p.study.length-1;
 /* branche une fiche « page produit » : chapitre actif selon le défilement, image correspondante, chiffres qui comptent une fois visibles */
 function wireStory(root){const sc=root&&(root.closest(".msheet")||root);if(sc&&sc._storyOff){sc._storyOff();sc._storyOff=null;}
   const st=root&&root.querySelector(".story");if(!st)return;
-  const still=matchMedia("(prefers-reduced-motion:reduce)").matches,nav=sc.querySelector(".mnav");
+  const still=matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("ax-still"),nav=sc.querySelector(".mnav");
   const pin=st.querySelector(".st-pin"),chs=[...st.querySelectorAll(".st-ch")],imgs=[...st.querySelectorAll(".st-shots img")],steps=[...st.querySelectorAll(".st-steps i")],nums=st.querySelector(".st-nums");
   let cur=-1,counted=!nums||still,raf=0;
   const blank=el=>{const k=el.children;return k.length?(el.getBoundingClientRect().height-(k[k.length-1].getBoundingClientRect().bottom-k[0].getBoundingClientRect().top))/2:0;};
@@ -607,7 +607,7 @@ const dockOrder={
     full.forEach((x,i)=>{if(i<k)dock.insertBefore(x,keep);else if(i>k)dock.appendChild(x);});},
   move(el,to){const list=this.btns(),before=new Map(list.map(b=>[b,b.offsetLeft]));
     list.splice(list.indexOf(el),1);list.splice(to,0,el);this.place(list,el);
-    list.forEach(b=>{if(b===el)return;const d=before.get(b)-b.offsetLeft;if(!d||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+    list.forEach(b=>{if(b===el)return;const d=before.get(b)-b.offsetLeft;if(!d||matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("ax-still"))return;
       b.style.transition="none";b.style.transform=`translateX(${d}px)`;b.offsetWidth;b.style.transition="";b.style.transform="";});},
   save(){try{localStorage.setItem("bomyos-dock",this.btns().map(b=>b.dataset.id).join(","))}catch(e){}},
   load(){let saved=[];try{saved=(localStorage.getItem("bomyos-dock")||"").split(",").filter(Boolean)}catch(e){}
@@ -761,7 +761,7 @@ function tick(){const d=new Date();
 tick();setInterval(tick,10000);
 
 /* BOOT */
-const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("ax-still");
 /* fond d'écran vivant « Méandres » : une carte de relief dessinée en WebGL, qui dérive lentement et se soulève sous le pointeur */
 const wallfx=(function(){
   const cv=document.createElement("canvas");cv.id="wallfx";cv.setAttribute("aria-hidden","true");document.getElementById("desktop").prepend(cv);
@@ -845,6 +845,8 @@ void main(){
   const wake=()=>{seen=performance.now();if(ok&&!on&&cv.classList.contains("on"))start();};
   addEventListener("pointermove",e=>{px=(e.clientX-innerWidth/2)/innerHeight;py=(innerHeight/2-e.clientY)/innerHeight;wake();},{passive:true});
   ["keydown","pointerdown","wheel"].forEach(ev=>addEventListener(ev,wake,{passive:true}));
+  /* menu Accessibilité : « Arrêter les animations » fige aussi le fond */
+  document.addEventListener("acces:change",e=>{still=reduce||!!(e.detail&&e.detail.still);if(still){stop();k=1;kd=0;if(ok&&cv.classList.contains("on"))draw();}else start();});
   return{sync,dark(){if(still)return;k=0;kd=0;if(ok&&cv.classList.contains("on"))draw();},
     ignite(ms){if(still||!ok||!cv.classList.contains("on")){k=1;return;}k0=performance.now();kd=ms;seen=k0;start();},
     full(){k=1;kd=0;if(ok&&cv.classList.contains("on"))draw();}};

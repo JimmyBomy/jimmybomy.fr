@@ -222,7 +222,7 @@ test("l'accueil (FR et EN) montre tous les projets de BomyOS, sans liste à teni
   const { loadProjets } = await import("../tools/projets.mjs");
   const { en } = loadProjets();
   for (const [lang, file] of [["fr", "index.html"], ["en", "en/index.html"]]) {
-    const h = read(file).replace(/&amp;/g, "&").replace(/&quot;/g, '"');
+    const h = read(file).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/[\u202F\u00A0]/g, " ");
     for (const p of Object.values({ ...PROJECTS, ...LABS })) {
       const name = lang === "en" ? en(p.name) : p.name;
       assert.ok(h.includes(`>${name}<`), `${file} : le projet « ${name} » manque sur l'accueil`);
@@ -275,4 +275,16 @@ test("la page « Création de site internet à Sedan » est à jour, sans prix n
     assert.ok(read(home).includes(`href="${SEDAN[lang]}"`), `${home} : lien vers la page Sedan manquant`);
     assert.ok(read("sitemap.xml").includes(`<loc>https://jimmybomy.fr${SEDAN[lang]}</loc>`), `sitemap : ${SEDAN[lang]} manquant`);
   }
+});
+
+test("en français, la ponctuation haute ne passe jamais seule à la ligne", async () => {
+  const { typoFr } = await import("../tools/build-vitrine.mjs");
+  assert.equal(typoFr('<p class="a:b">Vos projets ! Prix : « oui » ?</p><script>a ? b : c</script>'),
+    '<p class="a:b">Vos projets\u202F! Prix\u00A0: «\u202Foui\u202F» ?</p><script>a ? b : c</script>'.replace("» ?", "»\u202F?"));
+  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "creation-site-internet-sedan/index.html"]) {
+    const txt = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>/g, "");
+    assert.ok(!/ [!?;:»]|« /.test(txt), `${f} : espace sécable avant une ponctuation`);
+  }
+  const php = read("api/avis.php");
+  assert.ok(/function avis_typo/.test(php) && /avis_typo\(/.test(php.split("function avis_out")[1]), "avis Google : typographie non appliquée");
 });

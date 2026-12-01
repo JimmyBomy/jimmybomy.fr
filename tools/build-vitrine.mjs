@@ -730,23 +730,36 @@ ${foot}
 `;
 }
 
-export function buildSedan(lang) { return sedanPage(lang); }
+// Typographie française : espace insécable avant ! ? ; : » et après «, pour que la
+// ponctuation ne passe jamais seule à la ligne. Seul le texte est touché (ni balises, ni scripts).
+export function typoFr(html) {
+  return html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>)/).map((part, i) => {
+    if (i % 2) return part;
+    return part
+      .replace(/(?:[ \t]|&nbsp;)+([!?;»])/g, "\u202F$1")
+      .replace(/(?:[ \t]|&nbsp;)+:/g, "\u00A0:")
+      .replace(/«(?:[ \t]|&nbsp;)+/g, "«\u202F");
+  }).join("");
+}
+const fin = (L, html) => (L === "fr" ? typoFr(html) : html);
 
-export function buildAmitie(lang) { return amitiePage(lang); }
+export function buildSedan(lang) { return fin(lang, sedanPage(lang)); }
 
-export function buildVitrine(lang) { return page(lang); }
+export function buildAmitie(lang) { return fin(lang, amitiePage(lang)); }
+
+export function buildVitrine(lang) { return fin(lang, page(lang)); }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
-  writeFileSync(new URL("index.html", root), page("fr"));
+  writeFileSync(new URL("index.html", root), buildVitrine("fr"));
   mkdirSync(new URL("en/", root), { recursive: true });
   writeFileSync(new URL("en/index.html", root), page("en"));
   for (const [L, dir] of [["fr", "realisations/amitie-artisan/"], ["en", "en/realisations/amitie-artisan/"]]) {
     mkdirSync(new URL(dir, root), { recursive: true });
-    writeFileSync(new URL(dir + "index.html", root), amitiePage(L));
+    writeFileSync(new URL(dir + "index.html", root), buildAmitie(L));
   }
   for (const L of ["fr", "en"]) {
     mkdirSync(new URL(SEDAN[L].slice(1), root), { recursive: true });
-    writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), sedanPage(L));
+    writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), buildSedan(L));
   }
   console.log("Accueil, étude de cas Amitié Artisan et page Sedan (fr, en) générés.");
 }

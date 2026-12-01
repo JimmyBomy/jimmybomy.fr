@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 9; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 10; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -177,6 +177,29 @@ function page(L) {
     [t("À l'IUT de Troyes (BUT MMI)", "At university (BUT MMI, Troyes)"), others.filter((o) => o.school).sort(byYear)],
   ];
 
+  // Questions fréquentes : affichées dans la section #questions et reprises telles quelles
+  // dans le balisage FAQPage (Google n'accepte que des questions visibles sur la page).
+  const faq = [
+    [t("Combien coûte un site ?", "How much does a website cost?"),
+     t("Je n'affiche pas de prix, parce que chaque site est différent : une page pour un artisan et un site avec réservation ne demandent pas le même travail. Après notre appel gratuit de 15 minutes, je vous envoie un devis sur mesure, et vous connaissez le montant exact avant que je commence.",
+       "I don't list prices, because every website is different: a single page for a craftsperson and a site with bookings don't take the same work. After our free 15-minute call, I send you a tailored quote, and you know the exact amount before I start.")],
+    [t("En combien de temps mon site est-il en ligne ?", "How long until my website is live?"),
+     t("Ça dépend de la taille du site et du temps qu'il faut pour réunir vos textes et vos photos. La date de mise en ligne est écrite dans le devis, donc vous la connaissez avant de vous engager. Si vous avez une échéance, une ouverture ou une saison, dites-le moi dès l'appel.",
+       "It depends on the size of the website and how long it takes to gather your texts and photos. The launch date is written in the quote, so you know it before you commit. If you have a deadline, an opening or a busy season, tell me on our first call.")],
+    [t("Comment se passe le paiement ?", "How does payment work?"),
+     t("En deux fois : 30 % à la signature du devis, puis 70 % à la mise en ligne, quand le site vous plaît. Je suis entrepreneur individuel, TVA non applicable, donc le montant du devis est celui que vous payez.",
+       "In two instalments: 30% when you sign the quote, then 70% when the site goes live and you're happy with it. I'm a registered sole trader not subject to VAT, so the amount on the quote is what you pay.")],
+    [t("Vous travaillez seulement à Sedan ?", "Do you only work in Sedan?"),
+     t("Non. J'habite à Sedan et mon entreprise est à Troyes, donc je me déplace dans les Ardennes (Sedan, Charleville-Mézières et alentours) et dans l'Aube. Pour le reste de la France, tout se fait très bien par téléphone, WhatsApp ou visio.",
+       "No. I live in Sedan and my business is registered in Troyes, so I travel around the Ardennes (Sedan, Charleville-Mézières and nearby) and the Aube. For the rest of France, everything works fine by phone, WhatsApp or video call.")],
+    [t("Est-ce que mon site sortira sur Google ?", "Will my website show up on Google?"),
+     t("Chaque page dit clairement ce que vous faites et dans quelle ville, pour que Google la montre aux gens qui cherchent près de chez vous. Je relie aussi le site à votre fiche Google, celle qui s'affiche sur Maps avec vos horaires et vos avis. Personne ne peut promettre honnêtement la première place, mais un site bien fait vous donne une bonne longueur d'avance.",
+       "Every page says clearly what you do and in which town, so that Google shows it to people searching nearby. I also link the site to your Google Business Profile, the one that shows on Maps with your opening hours and reviews. Nobody can honestly promise the top spot, but a well-built site gives you a real head start.")],
+    [t("Et une fois le site en ligne ?", "And once the website is live?"),
+     t("Le site et le nom de domaine sont à votre nom, et je vous remets les fichiers et les accès. Si vous voulez, je m'occupe ensuite des mises à jour, des sauvegardes et des petites retouches au mois, sans engagement longue durée. Sinon, vous pouvez toujours m'appeler pour un changement ponctuel.",
+       "The website and the domain name are in your name, and I hand over the files and access. If you want, I then take care of updates, backups and small edits month by month, with no long-term commitment. Otherwise, you can always call me for a one-off change.")],
+  ];
+
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
@@ -194,6 +217,8 @@ function page(L) {
         memberOf: { "@type": "Organization", name: "Narukla", url: "https://narukla.fr/" },
         knowsAbout: t(["Création de sites internet", "Sites vitrines", "Référencement local", "PHP", "JavaScript", "Hébergement web"], ["Website design and development", "Business websites", "Local SEO", "PHP", "JavaScript", "Web hosting"]),
         sameAs: [MAP, "https://www.linkedin.com/in/jimmy-bomy-1037453a8/", "https://github.com/JimmyBomy", "https://www.twitch.tv/jimmyxetv"] },
+      { "@type": "FAQPage", "@id": "https://jimmybomy.fr" + home + "#questions", inLanguage: L,
+        mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
     ],
   };
 
@@ -343,6 +368,17 @@ ${head}
           ${promises.map(([b, p]) => `<li><b>${b}</b> ${p}</li>`).join("\n          ")}
         </ul>
         <p class="promise-note">${t("Je n'affiche pas de prix : chaque projet est différent, et je préfère vous faire un devis juste après notre appel.", "I don't list prices: every project is different, and I'd rather give you a fair quote after our call.")}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="questions" aria-labelledby="h-questions">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-questions">${t("Les questions qu'on me pose souvent", "Questions people often ask me")}</h2>
+      </div>
+      <div class="faq">
+        ${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n        ")}
       </div>
     </div>
   </section>

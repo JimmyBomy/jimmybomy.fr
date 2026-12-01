@@ -22,15 +22,19 @@ export function buildEn() {
   const rep = (from, to) => { if (!h.includes(from)) throw new Error("introuvable dans bomyos/index.html : " + from); h = h.split(from).join(to); };
   rep('<html lang="fr">', '<html lang="en">');
   rep("<title>BomyOS · le portfolio interactif de Jimmy Bomy</title>", "<title>BomyOS · Jimmy Bomy's interactive portfolio</title>");
-  h = h.replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="Jimmy Bomy, freelance web developer and BUT MMI student in Troyes, France. Client web apps, PHP/MySQL, vanilla JavaScript. Interactive portfolio that works like an operating system." />');
+  h = h.replace(/<meta name="description" content="[^"]*" \/>/, '<meta name="description" content="Jimmy Bomy, freelance web developer who builds websites for local businesses in Sedan and Troyes, France. Client work, projects and background, in an interactive portfolio that works like an operating system." />');
   rep('<link rel="canonical" href="https://jimmybomy.fr/bomyos/" />', '<link rel="canonical" href="https://jimmybomy.fr/en/bomyos/" />');
   rep('<meta property="og:url" content="https://jimmybomy.fr/bomyos/" />', '<meta property="og:url" content="https://jimmybomy.fr/en/bomyos/" />');
-  h = h.replace(/<meta property="og:title" content="[^"]*" \/>/, '<meta property="og:title" content="Jimmy Bomy · Creative web developer · Sedan / Troyes" />');
+  h = h.replace(/<meta property="og:title" content="[^"]*" \/>/, '<meta property="og:title" content="Jimmy Bomy · Freelance web developer · Sedan / Troyes" />');
   h = h.replace(/<meta property="og:description" content="[^"]*" \/>/, '<meta property="og:description" content="Client web apps and websites. An interactive portfolio that works like an operating system." />');
   rep('<meta property="og:locale" content="fr_FR" />', '<meta property="og:locale" content="en_GB" />');
-  h = h.replace(/<meta name="twitter:title" content="[^"]*" \/>/, '<meta name="twitter:title" content="Jimmy Bomy · Creative web developer" />');
+  h = h.replace(/<meta name="twitter:title" content="[^"]*" \/>/, '<meta name="twitter:title" content="Jimmy Bomy · Freelance web developer" />');
   h = h.replace(/<meta name="twitter:description" content="[^"]*" \/>/, '<meta name="twitter:description" content="An interactive portfolio that works like an OS · Sedan / Troyes." />');
-  rep('"jobTitle": "Développeur web créatif"', '"jobTitle": "Creative web developer"');
+  rep('"jobTitle": "Développeur web indépendant"', '"jobTitle": "Freelance web developer"');
+  rep('"description": "Jimmy Bomy est développeur web indépendant (entrepreneur individuel) à Sedan et Troyes. Il crée les sites internet des commerces, artisans et indépendants des Ardennes et de l\'Aube, dont DJ Tony à Sedan, Fanny Spirit à Charleville-Mézières et la plateforme Amitié Artisan. Il est aussi étudiant en BUT MMI à l\'IUT de Troyes."',
+      '"description": "Jimmy Bomy is a freelance web developer (registered sole trader) in Sedan and Troyes, France. He builds websites for shops, craftspeople and independent businesses in the Ardennes and the Aube, including DJ Tony in Sedan, Fanny Spirit in Charleville-Mézières and the Amitié Artisan platform. He is also a BUT MMI student at the IUT of Troyes."');
+  rep('"description": "Création de sites internet pour les commerces, artisans et indépendants des Ardennes et de l\'Aube : site vitrine, réservation, refonte, maintenance et hébergement. Appel gratuit de 15 min, devis sur mesure."',
+      '"description": "Websites for shops, craftspeople and independent businesses in the Ardennes and the Aube, France: business websites, booking, redesigns, maintenance and hosting. Free 15-minute call, tailored quote."');
 
   // 3. Liens vers le site
   // (plus de bouton de langue : la langue suit celle du navigateur, voir tools/langue-auto.js)

@@ -117,7 +117,7 @@ window.BOMY_EN = {
   "BUT MMI : Métiers du Multimédia et de l'Internet":"BUT MMI: Multimedia & Internet (3-year bachelor's degree)","IUT de Troyes":"IUT of Troyes",
   "1re année validée":"First year passed","18,1/20 de moyenne en développement web":"18.1/20 average in web development","18,1/20 en développement web":"18.1/20 in web development",
   "2025 · auj.":"2025 · now","En continu":"Ongoing","Auto-hébergement & administration système":"Self-hosting & system administration","VPS personnel":"Personal VPS",
-  "J'héberge et administre tous mes projets sur mon propre VPS Linux : Apache, monitoring GoAccess, déploiements. Également : serveur de jeu Minecraft (Paper) administré via Pterodactyl.":"I host and run all my projects on my own Linux VPS: Apache, GoAccess monitoring, deployments. Also: a Minecraft (Paper) game server managed with Pterodactyl.",
+  "J'héberge et administre mes sites et ceux de mes clients sur mon propre serveur Linux : mises à jour, sauvegardes, surveillance, déploiements automatiques.":"I host and run my own websites and my clients' on my own Linux server: updates, backups, monitoring, automatic deployments.",
   "Créateur de contenu Twitch":"Twitch content creator","Plus de 26 000 abonnés : je lance, j'anime et je fais vivre une communauté en direct.":"26,000+ followers: I started, host and grow a live community.",
   "Baccalauréat général":"French general baccalaureate (high-school diploma)","Lycée Mabillon":"Lycée Mabillon (high school)",
   "Développeur autodidacte en parallèle du lycée : développement web et Node.js en autonomie, avant l'entrée en BUT MMI.":"Self-taught developer alongside high school: web development and Node.js on my own, before starting the BUT MMI.",

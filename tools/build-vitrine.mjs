@@ -8,6 +8,7 @@ import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
 const V = 7; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
@@ -85,8 +86,8 @@ function page(L) {
 
   const title = t("Jimmy Bomy, création de sites internet à Sedan, Charleville et Troyes", "Jimmy Bomy, websites for local businesses in Sedan and Troyes, France");
   const desc = t(
-    "Jimmy Bomy, développeur web à Sedan. Je crée des sites internet clairs et rapides pour les commerces, artisans et indépendants des Ardennes et de l'Aube. Appel gratuit de 15 min, devis sur mesure.",
-    "Jimmy Bomy, web developer in Sedan, France. I build clear, fast websites for shops, craftspeople and independent businesses. Free 15-minute call, tailored quote."
+    "Jimmy Bomy, développeur web indépendant à Sedan et Troyes. Je crée des sites internet clairs et rapides pour les commerces, artisans et indépendants des Ardennes et de l'Aube. Appel gratuit de 15 min, devis sur mesure.",
+    "Jimmy Bomy, freelance web developer in Sedan and Troyes, France. I build clear, fast websites for shops, craftspeople and independent businesses. Free 15-minute call, tailored quote."
   );
 
   const clients = [
@@ -178,8 +179,14 @@ function page(L) {
         areaServed: ["Sedan", "Charleville-Mézières", "Troyes", "Ardennes", "Aube"].map((n) => ({ "@type": "Place", name: n })),
         description: desc, founder: { "@id": "https://jimmybomy.fr/#jimmy" }, hasMap: MAP, sameAs: [MAP] },
       { "@type": "WebSite", "@id": "https://jimmybomy.fr/#site", name: "Jimmy Bomy", url: "https://jimmybomy.fr/", inLanguage: ["fr", "en"], publisher: { "@id": "https://jimmybomy.fr/#jimmy" } },
-      { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: t("Développeur web", "Web developer"), url: "https://jimmybomy.fr/",
-        sameAs: ["https://github.com/JimmyBomy", "https://www.linkedin.com/in/jimmy-bomy-1037453a8/", "https://www.twitch.tv/jimmyxetv"] },
+      { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: JOB(t), url: "https://jimmybomy.fr/", image: "https://jimmybomy.fr/assets/jimmy.jpg?v=2",
+        description: t(
+          "Jimmy Bomy est développeur web indépendant (entrepreneur individuel) à Sedan et Troyes. Il crée les sites internet des commerces, artisans et indépendants des Ardennes et de l'Aube, dont DJ Tony à Sedan, Fanny Spirit à Charleville-Mézières et la plateforme Amitié Artisan. Il est aussi étudiant en BUT MMI à l'IUT de Troyes.",
+          "Jimmy Bomy is a freelance web developer (registered sole trader) in Sedan and Troyes, France. He builds websites for shops, craftspeople and independent businesses in the Ardennes and the Aube, including DJ Tony in Sedan, Fanny Spirit in Charleville-Mézières and the Amitié Artisan platform. He is also a BUT MMI student at the IUT of Troyes."),
+        worksFor: { "@id": "https://jimmybomy.fr/#service" },
+        affiliation: { "@type": "CollegeOrUniversity", name: "IUT de Troyes" },
+        knowsAbout: t(["Création de sites internet", "Sites vitrines", "Référencement local", "PHP", "JavaScript", "Hébergement web"], ["Website design and development", "Business websites", "Local SEO", "PHP", "JavaScript", "Web hosting"]),
+        sameAs: [MAP, "https://www.linkedin.com/in/jimmy-bomy-1037453a8/", "https://github.com/JimmyBomy", "https://www.twitch.tv/jimmyxetv"] },
     ],
   };
 
@@ -339,8 +346,8 @@ ${head}
       <div class="about-txt">
         <h2 id="h-apropos">${t("Salut, moi c'est Jimmy.", "Hi, I'm Jimmy.")}</h2>
         <p>${t(
-          "J'ai créé ma micro-entreprise en novembre 2026, à côté de ma deuxième année de BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Troyes. Je vis à Sedan, et je code depuis bien avant la fac.",
-          "I started my business in November 2026, alongside my second year of a BUT MMI degree (multimedia and the web) at the IUT of Troyes. I live in Sedan, and I was coding long before university."
+          "Je suis développeur web indépendant : je crée les sites des commerces, artisans et indépendants de Sedan, Charleville-Mézières et Troyes. J'ai monté ma micro-entreprise en novembre 2026, à côté de ma deuxième année de BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Troyes. Je vis à Sedan, et je code depuis bien avant la fac.",
+          "I'm a freelance web developer: I build websites for shops, craftspeople and independent businesses in Sedan, Charleville-Mézières and Troyes. I started my business in November 2026, alongside my second year of a BUT MMI degree (multimedia and the web) at the IUT of Troyes. I live in Sedan, and I was coding long before university."
         )}</p>
         <p>${t(
           "Ce qui me plaît, c'est voir un commerçant montrer fièrement son site à ses clients. Je fais tout moi-même, du design au code et à l'hébergement sur mon propre serveur, donc vous parlez toujours à la personne qui fait le travail.",
@@ -427,7 +434,7 @@ function amitiePage(L) {
         { "@type": "ListItem", position: 1, name: t("Accueil", "Home"), item: "https://jimmybomy.fr" + home },
         { "@type": "ListItem", position: 2, name: t("Réalisations", "Work"), item: "https://jimmybomy.fr" + home + "#projets" },
         { "@type": "ListItem", position: 3, name: "Amitié Artisan", item: url } ] },
-      { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: t("Développeur web", "Web developer"), url: "https://jimmybomy.fr/" },
+      { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: JOB(t), url: "https://jimmybomy.fr/" },
     ],
   };
 

@@ -124,6 +124,8 @@ b{font-weight:600;color:var(--ink)}
 .about-txt>p{color:#c4c6d4;margin-bottom:14px;max-width:38em}
 .facts{list-style:none;margin-top:24px;display:grid;gap:10px}
 .facts li{color:var(--muted);font-size:15px}
+.facts a{color:var(--lime);font-weight:600;text-decoration:underline;text-decoration-color:rgba(198,255,78,.45);text-underline-offset:4px;white-space:nowrap}
+.facts a:hover{text-decoration-color:var(--lime)}
 .os-band{margin-top:96px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:44px;padding:20px 44px 20px 20px;border-radius:26px;position:relative;overflow:hidden;isolation:isolate;background:url("/assets/wall/meandres.jpg") center/cover;box-shadow:0 0 0 1px var(--line2)}
 .os-band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(7,8,24,.2),rgba(7,8,24,.78) 55%)}
 .os-shot img{border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 25px 50px -20px rgba(0,0,0,.8);aspect-ratio:16/10;object-fit:cover}
@@ -231,6 +233,10 @@ b{font-weight:600;color:var(--ink)}
 .study-top .ctas{align-items:center;gap:12px 28px;margin-bottom:0}
 .study-body h3{font-size:clamp(21px,2.2vw,26px);margin:44px 0 12px}
 .study-link{margin-top:18px}
+.team{list-style:none;margin:0 0 8px}
+.team li{padding:14px 0;border-top:1px solid var(--line);color:#c9cbd9;font-size:17px}
+.team li:last-child{border-bottom:1px solid var(--line)}
+.team b{color:var(--ink)}
 .lede a,.foot-in p a{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
 .lede a:hover,.foot-in p a:hover{text-decoration-color:currentColor}
 @media (max-width:760px){

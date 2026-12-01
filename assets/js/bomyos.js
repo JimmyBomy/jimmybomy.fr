@@ -49,7 +49,9 @@ const LABS={
 };
 const ALL={...PROJECTS,...LABS};
 const XP=[
-  {yr:"2025 · auj.",role:"BUT MMI : Métiers du Multimédia et de l'Internet",co:"IUT de Troyes",desc:"1re année validée, <b style='color:var(--acc)'>18,1/20 de moyenne en développement web</b>."},
+  {yr:"Nov. 2026 · auj.",role:"Développeur web indépendant",co:"Entrepreneur individuel",desc:"Ma micro-entreprise : je crée les sites des commerces, artisans et indépendants de Sedan, Charleville-Mézières et Troyes, de la maquette à l'hébergement."},
+  {yr:"2026 · auj.",role:"Chef de projet, développeur et commercial",co:"<a href='https://narukla.fr' target='_blank' rel='noopener' style='color:inherit'>Narukla</a>",desc:"Agence web à Troyes, montée avec trois associés. Je fais le lien entre les idées du client et le site final, du premier rendez-vous à la mise en ligne."},
+  {yr:"2025 · auj.",role:"BUT MMI : Métiers du Multimédia et de l'Internet",co:"IUT de Troyes",desc:"En deuxième année, après une première année validée."},
   {yr:"En continu",role:"Auto-hébergement & administration système",co:"VPS personnel",desc:"J'héberge et administre mes sites et ceux de mes clients sur mon propre serveur Linux : mises à jour, sauvegardes, surveillance, déploiements automatiques."},
   {yr:"En continu",role:"Créateur de contenu Twitch",co:"<a href='https://www.twitch.tv/jimmyxetv' target='_blank' rel='noopener' style='color:inherit'>jimmyxetv</a>",desc:"Plus de 26 000 abonnés : je lance, j'anime et je fais vivre une communauté en direct."},
   {yr:"2022-25",role:"Baccalauréat général",co:"Lycée Mabillon",desc:"Développeur autodidacte en parallèle du lycée : développement web et Node.js en autonomie, avant l'entrée en BUT MMI."},
@@ -152,7 +154,7 @@ function runCmd(raw,out){const cmd=raw.toLowerCase();if(!cmd)return;
 const MSG={
   start:{j:["Salut 👋 Ici Jimmy.","Qu'est-ce qui vous amène ?"],c:[["🏪 Un site pour mon commerce","biz"],["💼 Je recrute / stage","rec"],["👀 Je visite","fun"]]},
   biz:{j:["Parfait, c'est mon métier 👌","Site vitrine, réservation, refonte, et on démarre toujours par une maquette gratuite, sans engagement."],c:[["⚡ Devis express (3 questions)","@devis"],["💬 WhatsApp direct","!wa"],["📁 Voir vos réalisations","@projets"]]},
-  rec:{j:["Super !","BUT MMI à Troyes, 18,1/20 en dev web. Le mieux, c'est de juger sur pièces :"],c:[["📁 Mes projets","@projets"],["📄 Mon CV","@cv"],["✉️ M'écrire","!mail"]]},
+  rec:{j:["Super !","Développeur web indépendant et étudiant en BUT MMI à Troyes. Le mieux, c'est de juger sur pièces :"],c:[["📁 Mes projets","@projets"],["📄 Mon CV","@cv"],["✉️ M'écrire","!mail"]]},
   fun:{j:["Bienvenue sur BomyOS 😄","Tout est explorable : changez le fond dans Réglages, fouillez le dossier Labs… il y a même des secrets."],c:[["📁 Les projets","@projets"],["🧪 Le dossier Labs","@labs"],["⚙️ Réglages","@reglages"]]},
 };
 function msgBoot(root){if(!root||root._booted)return;root._booted=true;root._node="start";msgPlay(root);}
@@ -301,7 +303,7 @@ function content(app){
     <div class="pro-note"><b>Développeur web freelance</b>, je crée des sites internet pour les particuliers et les professionnels. Micro-entreprise immatriculée, SIRET 133 309 369 00014.</div>
     <p class="lede">Étudiant en <span class="acc">BUT MMI</span> à Troyes, basé à Sedan. Je développe des sites et des jeux web, du <b>back PHP/MySQL</b> au <b>Canvas HTML5</b>, et j'héberge et administre <b>tous mes projets sur mon propre VPS Linux</b> (Apache, monitoring GoAccess). Autodidacte avant la fac, je code parce que j'aime résoudre des problèmes et voir le résultat tourner.</p>
     <button class="btn ghost" data-tour style="margin-top:16px">${TOUR_ICON} Visite guidée · 30 s</button>
-    <div class="stats"><div class="stat"><div class="n"><i>18,1</i></div><div class="l">moyenne dev web</div></div><div class="stat"><div class="n"><i>10</i></div><div class="l">sites en ligne</div></div><div class="stat"><div class="n"><i>15</i></div><div class="l">projets & labs</div></div><div class="stat"><div class="n"><i>VPS</i></div><div class="l">auto-hébergé</div></div></div>
+    <div class="stats"><div class="stat"><div class="n"><i>3</i></div><div class="l">sites clients</div></div><div class="stat"><div class="n"><i>10</i></div><div class="l">sites en ligne</div></div><div class="stat"><div class="n"><i>15</i></div><div class="l">projets & labs</div></div><div class="stat"><div class="n"><i>VPS</i></div><div class="l">auto-hébergé</div></div></div>
     <div class="divider"></div><div class="h-eyebrow">Boîte à outils</div><div class="chips">${["PHP","MySQL","JavaScript","HTML / CSS","HTML5 Canvas","Node.js","Twine","Linux / Apache","Administration VPS","Pterodactyl","Git"].map(c=>`<span class="chip">${c}</span>`).join("")}</div>
     <div class="divider"></div><div class="h-eyebrow">Ce site, audité Lighthouse</div>
     <div class="lhrow"><div class="lhb"><b>97</b><span>Performance</span></div><div class="lhb"><b>100</b><span>Accessibilité</span></div><div class="lhb"><b>100</b><span>Bonnes pratiques</span></div><div class="lhb"><b>100</b><span>SEO</span></div></div>
@@ -415,7 +417,7 @@ function content(app){
     </div>
     <a class="btn" href="mailto:${EMAIL}">Écrire un mail <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
   if(app==="cv")return `<div class="pdf"><h1>Jimmy Bomy</h1><div class="role">Développeur web créatif · BUT MMI (Troyes) · Sedan</div>
-    <div class="sec">Formation</div><div class="li"><span><b>BUT MMI</b> : IUT de Troyes · <span class="muted">18,1/20 en développement web</span></span><span class="muted">depuis 2025</span></div><div class="li"><span><b>Baccalauréat général</b> : Lycée Mabillon</span><span class="muted">2022-25</span></div>
+    <div class="sec">Formation</div><div class="li"><span><b>BUT MMI</b> : IUT de Troyes · <span class="muted">en deuxième année</span></span><span class="muted">depuis 2025</span></div><div class="li"><span><b>Baccalauréat général</b> : Lycée Mabillon</span><span class="muted">2022-25</span></div>
     <div class="sec">Projets</div>${Object.values(PROJECTS).map(p=>`<div class="li"><span><b>${p.name}</b> : ${p.cat}</span><span class="muted">${p.year}</span></div>`).join("")}
     <div class="sec">Compétences</div><div class="li"><span>Back</span><span class="muted">PHP · MySQL · Node.js · Linux/Apache (VPS)</span></div><div class="li"><span>Front</span><span class="muted">JavaScript · HTML/CSS · HTML5 Canvas</span></div>
     <div class="sec">Contact</div><div class="li"><span>${EMAIL} · ${PHONE}</span><span class="muted">Sedan / Troyes</span></div></div>
@@ -429,7 +431,7 @@ const titleFor=a=>a.startsWith("project:")?ALL[a.split(":")[1]].name:(APPS[a]?.t
 document.getElementById("printCV").innerHTML=`<div class="cvp"><h1>Jimmy Bomy</h1>
   <div class="role">Développeur web créatif · Étudiant BUT MMI (Troyes) · Sedan</div>
   <div class="contact">${EMAIL} · ${PHONE} · jimmybomy.fr</div>
-  <h2>Formation</h2><p><b>BUT MMI</b> : IUT de Troyes (depuis 2025). 1re année validée, 18,1/20 de moyenne en développement web. Baccalauréat général, Lycée Mabillon (2022-2025).</p>
+  <h2>Formation</h2><p><b>BUT MMI</b> : IUT de Troyes (depuis 2025), en deuxième année. Baccalauréat général, Lycée Mabillon (2022-2025).</p>
   <h2>Projets</h2><ul>${Object.values(PROJECTS).map(p=>`<li><b>${p.name}</b> : ${p.desc.replace(/<[^>]+>/g,'')}</li>`).join("")}</ul>
   <h2>Compétences</h2><p>PHP · MySQL · JavaScript · HTML/CSS · HTML5 Canvas · Node.js · Administration Linux/Apache (VPS) · Git</p></div>`;
 

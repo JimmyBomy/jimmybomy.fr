@@ -185,6 +185,7 @@ function page(L) {
           "Jimmy Bomy is a freelance web developer (registered sole trader) in Sedan and Troyes, France. He builds websites for shops, craftspeople and independent businesses in the Ardennes and the Aube, including DJ Tony in Sedan, Fanny Spirit in Charleville-Mézières and the Amitié Artisan platform. He is also a BUT MMI student at the IUT of Troyes."),
         worksFor: { "@id": "https://jimmybomy.fr/#service" },
         affiliation: { "@type": "CollegeOrUniversity", name: "IUT de Troyes" },
+        memberOf: { "@type": "Organization", name: "Narukla", url: "https://narukla.fr/" },
         knowsAbout: t(["Création de sites internet", "Sites vitrines", "Référencement local", "PHP", "JavaScript", "Hébergement web"], ["Website design and development", "Business websites", "Local SEO", "PHP", "JavaScript", "Web hosting"]),
         sameAs: [MAP, "https://www.linkedin.com/in/jimmy-bomy-1037453a8/", "https://github.com/JimmyBomy", "https://www.twitch.tv/jimmyxetv"] },
     ],
@@ -356,6 +357,7 @@ ${head}
         <ul class="facts">
           <li>${t("Sedan et Troyes, déplacements dans les Ardennes et l'Aube, à distance partout en France", "Sedan and Troyes, I travel around the Ardennes and the Aube, and work remotely anywhere in France")}</li>
           <li>${t("Entrepreneur individuel, SIRET 133 309 369 00014", "Registered sole trader, SIRET 133 309 369 00014")}</li>
+          <li>${t('Aussi associé de <a href="https://narukla.fr" target="_blank" rel="noopener">Narukla</a>, agence web à Troyes : chef de projet, développeur et commercial', 'Also a partner at <a href="https://narukla.fr" target="_blank" rel="noopener">Narukla</a>, a web agency in Troyes: project manager, developer and sales')}</li>
         </ul>
       </div>
     </div>

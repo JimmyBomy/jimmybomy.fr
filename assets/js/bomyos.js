@@ -50,7 +50,7 @@ const LABS={
 const ALL={...PROJECTS,...LABS};
 const XP=[
   {yr:"2025 · auj.",role:"BUT MMI : Métiers du Multimédia et de l'Internet",co:"IUT de Troyes",desc:"1re année validée, <b style='color:var(--acc)'>18,1/20 de moyenne en développement web</b>."},
-  {yr:"En continu",role:"Auto-hébergement & administration système",co:"VPS personnel",desc:"J'héberge et administre tous mes projets sur mon propre VPS Linux : Apache, monitoring GoAccess, déploiements. Également : serveur de jeu Minecraft (Paper) administré via Pterodactyl."},
+  {yr:"En continu",role:"Auto-hébergement & administration système",co:"VPS personnel",desc:"J'héberge et administre mes sites et ceux de mes clients sur mon propre serveur Linux : mises à jour, sauvegardes, surveillance, déploiements automatiques."},
   {yr:"En continu",role:"Créateur de contenu Twitch",co:"<a href='https://www.twitch.tv/jimmyxetv' target='_blank' rel='noopener' style='color:inherit'>jimmyxetv</a>",desc:"Plus de 26 000 abonnés : je lance, j'anime et je fais vivre une communauté en direct."},
   {yr:"2022-25",role:"Baccalauréat général",co:"Lycée Mabillon",desc:"Développeur autodidacte en parallèle du lycée : développement web et Node.js en autonomie, avant l'entrée en BUT MMI."},
 ];

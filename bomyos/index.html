@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>BomyOS · le portfolio interactif de Jimmy Bomy</title>
-<meta name="description" content="BomyOS, le portfolio interactif de Jimmy Bomy, développeur web à Sedan / Troyes : un système d'exploitation dans le navigateur, avec ses projets, ses jeux et son parcours." />
+<meta name="description" content="BomyOS, le portfolio interactif de Jimmy Bomy, développeur web indépendant qui crée les sites des commerces de Sedan et Troyes : ses réalisations clients, ses projets et son parcours, dans un ordinateur à ouvrir dans le navigateur." />
 <meta name="robots" content="index,follow" />
 <meta name="author" content="Jimmy Bomy" />
 <meta name="theme-color" content="#05060a" />
@@ -15,14 +15,14 @@
 <!-- Open Graph / Twitter -->
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jimmybomy.fr/bomyos/" />
-<meta property="og:title" content="Jimmy Bomy · Développeur web créatif · Sedan / Troyes" />
+<meta property="og:title" content="Jimmy Bomy · Développeur web indépendant · Sedan / Troyes" />
 <meta property="og:description" content="Création de sites modernes pour commerces et indépendants à Sedan / Troyes. Portfolio interactif façon système d'exploitation." />
 <meta property="og:image" content="https://jimmybomy.fr/og.png?v=3" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="fr_FR" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Jimmy Bomy · Développeur web créatif" />
+<meta name="twitter:title" content="Jimmy Bomy · Développeur web indépendant" />
 <meta name="twitter:description" content="Portfolio interactif façon OS · Sedan / Troyes." />
 <meta name="twitter:image" content="https://jimmybomy.fr/og.png?v=3" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23c6ff4e'/%3E%3Cstop offset='1' stop-color='%237cc4ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Crect x='7' y='9.5' width='18' height='13' rx='2.6' fill='%230d0f14'/%3E%3Ccircle cx='10.5' cy='13' r='1.15' fill='%23ff5f57'/%3E%3Ccircle cx='14' cy='13' r='1.15' fill='%23febc2e'/%3E%3Ccircle cx='17.5' cy='13' r='1.15' fill='%2328c840'/%3E%3C/svg%3E" />
@@ -39,29 +39,67 @@
       "@type": "Person",
       "@id": "https://jimmybomy.fr/#jimmy",
       "name": "Jimmy Bomy",
-      "jobTitle": "Développeur web créatif",
+      "jobTitle": "Développeur web indépendant",
       "url": "https://jimmybomy.fr/",
+      "description": "Jimmy Bomy est développeur web indépendant (entrepreneur individuel) à Sedan et Troyes. Il crée les sites internet des commerces, artisans et indépendants des Ardennes et de l'Aube, dont DJ Tony à Sedan, Fanny Spirit à Charleville-Mézières et la plateforme Amitié Artisan. Il est aussi étudiant en BUT MMI à l'IUT de Troyes.",
       "email": "mailto:jimmybomy@icloud.com",
       "telephone": "+33788021676",
-      "address": {"@type": "PostalAddress", "addressLocality": "Sedan", "addressRegion": "Grand Est", "addressCountry": "FR"},
-      "alumniOf": {"@type": "CollegeOrUniversity", "name": "IUT de Troyes, BUT MMI"},
-      "knowsAbout": ["PHP", "MySQL", "JavaScript", "HTML5 Canvas", "Node.js", "Administration Linux"],
-      "sameAs": ["https://github.com/JimmyBomy", "https://www.linkedin.com/in/jimmy-bomy-1037453a8/", "https://www.twitch.tv/jimmyxetv"]
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Sedan",
+        "addressRegion": "Grand Est",
+        "addressCountry": "FR"
+      },
+      "worksFor": {
+        "@id": "https://jimmybomy.fr/#service"
+      },
+      "affiliation": {
+        "@type": "CollegeOrUniversity",
+        "name": "IUT de Troyes"
+      },
+      "knowsAbout": [
+        "Création de sites internet",
+        "Sites vitrines",
+        "Référencement local",
+        "PHP",
+        "MySQL",
+        "JavaScript",
+        "Node.js",
+        "Administration Linux"
+      ],
+      "sameAs": [
+        "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM",
+        "https://www.linkedin.com/in/jimmy-bomy-1037453a8/",
+        "https://github.com/JimmyBomy",
+        "https://www.twitch.tv/jimmyxetv"
+      ]
     },
     {
       "@type": "ProfessionalService",
-      "name": "Jimmy Bomy · Création de sites internet",
+      "@id": "https://jimmybomy.fr/#service",
+      "name": "Jimmy Bomy, création de sites internet",
       "url": "https://jimmybomy.fr/",
       "telephone": "+33788021676",
       "email": "jimmybomy@icloud.com",
-      "founder": {"@id": "https://jimmybomy.fr/#jimmy"},
-      "description": "Création de sites internet modernes pour commerces et indépendants : site vitrine, réservation, refonte. Maquette gratuite sans engagement.",
+      "founder": {
+        "@id": "https://jimmybomy.fr/#jimmy"
+      },
+      "description": "Création de sites internet pour les commerces, artisans et indépendants des Ardennes et de l'Aube : site vitrine, réservation, refonte, maintenance et hébergement. Appel gratuit de 15 min, devis sur mesure.",
       "areaServed": [
-        {"@type": "City", "name": "Sedan"},
-        {"@type": "City", "name": "Charleville-Mézières"},
-        {"@type": "City", "name": "Troyes"}
+        {
+          "@type": "City",
+          "name": "Sedan"
+        },
+        {
+          "@type": "City",
+          "name": "Charleville-Mézières"
+        },
+        {
+          "@type": "City",
+          "name": "Troyes"
+        }
       ],
-      "priceRange": "€"
+      "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM"
     }
   ]
 }
@@ -77,27 +115,32 @@
 
 <!-- SEO / lecteurs d'écran : contenu réel, en dur dans le HTML (pas injecté en JS) -->
 <main class="sr-only">
-  <h1>Jimmy Bomy · Développeur web créatif</h1>
+  <h1>Jimmy Bomy · Développeur web indépendant à Sedan et Troyes</h1>
   <p><a href="/">Site de Jimmy Bomy : services, réalisations et contact</a> · <a lang="en" href="/en/bomyos/" hreflang="en">English version</a></p>
-  <p>Développeur web freelance, je crée des sites internet pour les particuliers et les professionnels. Micro-entreprise immatriculée, SIRET 133 309 369 00014.</p>
-  <p>Étudiant en BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Troyes, basé à Sedan. Développement web créatif : sites PHP/MySQL, jeux en HTML5 Canvas, administration serveur.</p>
-  <h2>Projets</h2>
+  <p>Je suis développeur web indépendant (entrepreneur individuel, SIRET 133 309 369 00014) : je crée les sites internet des commerces, artisans et indépendants de Sedan, Charleville-Mézières, Troyes et alentours. Je fais tout moi-même, de la maquette au code, à la mise en ligne et à l'hébergement.</p>
+  <p>En parallèle, je suis en deuxième année de BUT MMI (Métiers du Multimédia et de l'Internet) à l'IUT de Troyes. Je vis à Sedan.</p>
+  <h2>Services · création de sites internet à Sedan / Troyes</h2>
+  <p>Création de sites vitrines, refonte, maintenance et hébergement, pour les particuliers et les professionnels. Je crée des sites internet modernes pour commerces et indépendants : site vitrine (présentation, horaires, itinéraire), réservation ou click &amp; collect en option, refonte de site vieillissant, maintenance (mises à jour, sauvegardes), hébergement et mise en ligne inclus. <a href="/#contact">Demander un devis gratuit</a>. Maquette gratuite sans engagement. Mes engagements : devis gratuit et sur mesure, paiement en deux fois (30 % à la signature, 70 % à la mise en ligne), site et nom de domaine à votre nom, maintenance au mois en option, un seul interlocuteur. Devis express en ligne : décrivez votre besoin en 3 questions et recevez une recommandation immédiate, puis contact direct par WhatsApp. Zone : Sedan, Charleville-Mézières, Troyes et alentours.</p>
+  <h2>Réalisations clients</h2>
   <ul>
     <li>Amitié Artisan (<a href="https://www.amitie-artisan.fr" rel="noopener">amitie-artisan.fr</a>) : projet client repris en août 2026, alors qu'il était à l'arrêt : plateforme qui met en relation le public avec des artisans, producteurs, commerçants et restaurants, sur le web et sur iOS et Android, en FR/EN/DE. Site, API et applications remis en ligne et sécurisés, nouvelle identité visuelle ; 76 fiches publiées, 2 183 produits, Lighthouse mobile 100 en SEO et 93 en accessibilité.</li>
     <li>DJ Tony Bedja (<a href="https://djtonybedja.fr" rel="noopener">djtonybedja.fr</a>) : projet client, en ligne : site de DJ Tony, DJ à Sedan dans les Ardennes pour mariages, anniversaires, bars et garden parties (soirées, mariages, photos, réservation).</li>
     <li>Fanny Spirit (<a href="https://fannyspirit.fr" rel="noopener">fannyspirit.fr</a>) : projet client, en ligne : site d'une praticienne Reiki et LaHoChi à Charleville-Mézières (soins au cabinet et à distance, tarifs, chèque cadeau, prise de rendez-vous).</li>
+  </ul>
+  <h2>Projets personnels et d'école</h2>
+  <ul>
     <li>La Fournée de Sedan (<a href="https://jimmybomy.fr/projets/demo-boulangerie/">voir la démo</a>) : le site qu'une boulangerie mérite : vitrine, carte, click &amp; collect, horaires, plan d'accès. Démonstration de ce que je crée pour un commerçant ou un indépendant, à partir d'une maquette gratuite.</li>
     <li>Rois de France (<a href="https://jimmybomy.fr/projets/rois/">voir le site</a>) : encyclopédie web sur les monarques de France, de Clovis à Napoléon III : 64 fiches dynamiques, quiz, recherche, sécurisation des formulaires (XSS, injections SQL), audit Lighthouse. PHP/MySQL, déployé sur VPS.</li>
     <li>Lumina Studio (<a href="https://jimmybomy.fr/projets/lumina/">voir le site</a>) : site d'une agence créative et événementielle à Troyes, design dark élégant (SAÉ 202, BUT MMI).</li>
     <li>Backrooms (<a href="https://jimmybomy.fr/projets/backrooms/">voir le site</a>) : site immersif de l'escape game de Lumina Studio, ambiance horreur inspirée des Backrooms (SAÉ 202, BUT MMI).</li>
     <li>Derrière la porte close (<a href="https://www.youtube.com/watch?v=B5kp5wc4Rlo" rel="noopener">voir le film</a>) : court-métrage réalisé en 24 heures en équipe pour le Festival Turbofilm 2026 (Université de Reims Champagne-Ardenne) : rôle principal et participation à l'écriture.</li>
     <li>Mandibules (<a href="https://jimmybomy.fr/projets/mandibules/">jouer</a>) : jeu de stratégie original en 3D, une guerre de fourmilières en papier découpé : campagne de 60 niveaux, mode Conquête sur 21 territoires, Défis du jour, 7 langues. HTML5, JavaScript et Three.js, développé avec l’aide de l’IA (game design, direction artistique et tests : moi), jouable dans le navigateur.</li>
-    <li>JimmyxeSMP (<a href="https://github.com/JimmyBomy/jimmyxesmp">architecture sur GitHub</a>) : serveur Minecraft LifeSteal et son backend : 12 plugins Java (Paper, Velocity) écrits de zéro, économie transactionnelle en SQL, anti-triche statistique, bot Discord en Node.js et boutique en ligne.</li>
     <li>Caboche (<a href="https://caboche.jimmybomy.fr">jouer</a>, <a href="https://github.com/JimmyBomy/caboche">code sur GitHub</a>) : jeu de culture générale multijoueur en direct, entre potes, sans compte, sur PC et téléphone : plus de 700 questions à réponse libre dans 16 thèmes. Node.js, TypeScript et Socket.IO, serveur autoritaire, tests Vitest, développé avec l’aide de l’IA.</li>
     <li>Où part mon plein ? (<a href="https://oupartmonplein.fr">voir le site</a>) : site d'information qui décompose le prix d'un plein (taxes, carburant, transport et station) d'après les chiffres officiels, avec les stations les moins chères de 988 villes et la carte des pénuries. Node.js, Express et SQLite, mis à jour toutes les 10 minutes, développé avec l'aide de l'IA.</li>
     <li>claude-jauge (<a href="https://github.com/JimmyBomy/claude-jauge">code sur GitHub</a>) : widget Windows open source qui affiche en temps réel mes limites Claude (5 h et semaine) et prévoit l'heure où je serai bloqué, avec un tableau de bord local. TypeScript, Node 20 et Tauri 2, développé avec l'aide de l'IA, rien n'est envoyé sur Internet.</li>
     <li>Le Nœud de Sillenbach (<a href="https://jimmybomy.fr/projets/sillenbach/">jouer</a>) : fiction interactive sous Twine inspirée de Dark : récit non-linéaire en 30 passages, jouable dans le navigateur.</li>
     <li>BomyOS (<a href="https://github.com/JimmyBomy/jimmybomy.fr" rel="noopener">code source</a>) : ce portfolio : un système d'exploitation complet en JavaScript vanilla, fenêtres draggables et redimensionnables, sons WebAudio, navigation clavier intégrale, lecteurs d'écran supportés.</li>
+    <li>JimmyxeSMP (<a href="https://github.com/JimmyBomy/jimmyxesmp">architecture sur GitHub</a>) : serveur Minecraft LifeSteal et son backend : 12 plugins Java (Paper, Velocity) écrits de zéro, économie transactionnelle en SQL, anti-triche statistique, bot Discord en Node.js et boutique en ligne.</li>
   </ul>
   <h2>Labs</h2>
   <ul>
@@ -109,13 +152,11 @@
   <ul>
     <li>BUT MMI, IUT de Troyes (depuis 2025) : 1re année validée, 18,1/20 de moyenne en développement web.</li>
     <li>Baccalauréat général, Lycée Mabillon (2022-2025).</li>
-    <li>Auto-hébergement : tous mes projets tournent sur mon propre VPS Linux (Apache, monitoring GoAccess). Serveur Minecraft (Paper) administré via Pterodactyl.</li>
-    <li>Créateur de contenu Twitch (jimmyxetv) : plus de 26 000 abonnés.</li>
+    <li>Hébergement : mes sites et ceux de mes clients tournent sur mon propre serveur Linux, que j'administre moi-même (mises à jour, sauvegardes, surveillance).</li>
     <li>Développeur autodidacte avant le BUT : développement web et Node.js en autonomie.</li>
     <li>Qualité : ce portfolio est audité Lighthouse, performance 97/100 sur desktop, accessibilité 100/100, bonnes pratiques 100/100 et SEO 100/100.</li>
+    <li>À côté : créateur de contenu sur Twitch (jimmyxetv), plus de 26 000 abonnés.</li>
   </ul>
-  <h2>Services · création de sites internet à Sedan / Troyes</h2>
-  <p>Création de sites vitrines, refonte, maintenance et hébergement, pour les particuliers et les professionnels. Je crée des sites internet modernes pour commerces et indépendants : site vitrine (présentation, horaires, itinéraire), réservation ou click &amp; collect en option, refonte de site vieillissant, maintenance (mises à jour, sauvegardes), hébergement et mise en ligne inclus. <a href="/#contact">Demander un devis gratuit</a>. Maquette gratuite sans engagement. Mes engagements : devis gratuit et sur mesure, paiement en deux fois (30 % à la signature, 70 % à la mise en ligne), site et nom de domaine à votre nom, maintenance au mois en option, un seul interlocuteur. Devis express en ligne : décrivez votre besoin en 3 questions et recevez une recommandation immédiate, puis contact direct par WhatsApp. Zone : Sedan, Charleville-Mézières, Troyes et alentours.</p>
   <h2>Contact</h2>
   <!--email_off--><p>Email : jimmybomy@icloud.com · Téléphone et WhatsApp : <a href="tel:+33788021676">07 88 02 16 76</a> · <a href="https://www.linkedin.com/in/jimmy-bomy-1037453a8/" rel="noopener">LinkedIn : Jimmy Bomy</a> · <a href="https://github.com/JimmyBomy" rel="noopener">GitHub : @JimmyBomy</a> · <a href="https://www.twitch.tv/jimmyxetv" rel="noopener">Twitch : jimmyxetv</a> · Sedan / Troyes, France.</p><!--/email_off-->
   <footer><p>© 2026 Jimmy Bomy · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Politique de confidentialité</a></p></footer>

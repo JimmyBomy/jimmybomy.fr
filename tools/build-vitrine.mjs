@@ -1,6 +1,7 @@
 // Génère la page d'accueil du site (index.html) et sa version anglaise (en/index.html).
 // Génère aussi l'étude de cas Amitié Artisan (realisations/amitie-artisan/) et la page
-// « Création de site internet à Sedan » (creation-site-internet-sedan/), avec leurs versions anglaises.
+// « Création de site internet à Sedan » (creation-site-internet-sedan/) et la page Narukla (narukla/),
+// avec leurs versions anglaises.
 // Usage : node tools/build-vitrine.mjs   (à relancer après chaque modification de ce fichier).
 // Les deux langues sont écrites côte à côte : t("texte français", "English text").
 // Le portfolio interactif BomyOS, lui, vit dans bomyos/ (voir tools/build-en.mjs).
@@ -8,11 +9,13 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 8; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 9; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
 export const SEDAN = { fr: "/creation-site-internet-sedan/", en: "/en/creation-site-internet-sedan/" };
+// Adresse de la page Narukla, l'agence dont Jimmy est associé (voir naruklaPage).
+export const NARUKLA = { fr: "/narukla/", en: "/en/narukla/" };
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
 const ic = {
@@ -360,7 +363,7 @@ ${head}
         <ul class="facts">
           <li>${t("Sedan et Troyes, déplacements dans les Ardennes et l'Aube, à distance partout en France", "Sedan and Troyes, I travel around the Ardennes and the Aube, and work remotely anywhere in France")}</li>
           <li>${t("Entrepreneur individuel, SIRET 133 309 369 00014", "Registered sole trader, SIRET 133 309 369 00014")}</li>
-          <li>${t('Aussi associé de <a href="https://narukla.fr" target="_blank" rel="noopener">Narukla</a>, agence web à Troyes : chef de projet, développeur et commercial', 'Also a partner at <a href="https://narukla.fr" target="_blank" rel="noopener">Narukla</a>, a web agency in Troyes: project manager, developer and sales')}</li>
+          <li>${t(`Aussi associé de Narukla, agence web à Troyes : chef de projet, développeur et commercial. <a href="${NARUKLA.fr}">Ce que je fais chez Narukla</a>`, `Also a partner at Narukla, a web agency in Troyes: project manager, developer and sales. <a href="${NARUKLA.en}">What I do at Narukla</a>`)}</li>
         </ul>
       </div>
     </div>
@@ -730,6 +733,151 @@ ${foot}
 `;
 }
 
+function naruklaPage(L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const home = en ? "/en/" : "/";
+  const path = NARUKLA[L];
+  const url = "https://jimmybomy.fr" + path;
+  const wa = waLink(L);
+  const { head, foot } = chrome(L, home);
+  const nk = "https://narukla.fr/";
+  const team = [
+    ["Jibril Filali", t("développeur, président de la société", "developer, company chair")],
+    ["Jimmy Bomy", t("chef de projet, développeur et commercial", "project manager, developer and sales")],
+    ["Noah Mathias", t("graphiste, trésorier", "graphic designer, treasurer")],
+    ["Ouassim Boulacheb", t("développeur, marketing", "developer, marketing")],
+  ];
+
+  const title = t("Narukla, l'agence web dont je suis associé | Jimmy Bomy", "Narukla, the web agency I co-founded | Jimmy Bomy");
+  const desc = t(
+    "Jimmy Bomy est l'un des quatre associés de Narukla, agence web à Troyes : chef de projet, développeur et commercial. Ce qu'est l'agence, son équipe, et la différence avec sa micro-entreprise.",
+    "Jimmy Bomy is one of the four partners of Narukla, a web agency in Troyes, France: project manager, developer and sales. What the agency does, its team, and how it differs from his own freelance business."
+  );
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url + "#page", url, name: title, description: desc, inLanguage: L, isPartOf: { "@id": "https://jimmybomy.fr/#site" }, about: { "@id": nk + "#agence" } },
+      { "@type": "Organization", "@id": nk + "#agence", name: "Narukla", url: nk, description: t("Agence web à Troyes : sites vitrines, identités visuelles et maintenance.", "Web agency in Troyes: showcase websites, visual identities and maintenance."),
+        address: { "@type": "PostalAddress", addressLocality: "Troyes", postalCode: "10000", addressCountry: "FR" },
+        member: team.map(([name]) => ({ "@type": "Person", name })) },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: t("Accueil", "Home"), item: "https://jimmybomy.fr" + home },
+        { "@type": "ListItem", position: 2, name: "Narukla", item: url } ] },
+    ],
+  };
+
+  return `<!DOCTYPE html>
+<!-- Généré par tools/build-vitrine.mjs, ne pas modifier à la main. -->
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${title}</title>
+<meta name="description" content="${desc}" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#070818" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr${NARUKLA.fr}" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr${NARUKLA.en}" />
+<link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr${NARUKLA.fr}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${desc}" />
+<meta property="og:image" content="https://jimmybomy.fr/og.png?v=3" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
+<script src="/assets/js/acces.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>
+
+${head}
+
+<main id="contenu" class="study">
+  <article>
+    <header class="wrap study-top">
+      <p class="crumb"><a href="${home}#apropos">${t("Retour à l'accueil", "Back to the home page")}</a></p>
+      <h1>${t("Narukla, l'agence web dont je suis associé", "Narukla, the web agency I'm a partner in")}</h1>
+      <p class="lede">${t(
+        "À côté de ma micro-entreprise, je fais partie des quatre associés de Narukla, une jeune agence web installée à Troyes. On est tous les quatre étudiants en BUT MMI à l'IUT de Troyes, et on crée des sites vitrines et des identités visuelles pour les commerces, les artisans et les indépendants.",
+        "Alongside my own freelance business, I'm one of the four partners of Narukla, a young web agency based in Troyes, France. All four of us are students in the BUT MMI degree (multimedia and the web) at the IUT of Troyes, and we make showcase websites and visual identities for shops, craftspeople and independent businesses."
+      )}</p>
+      <div class="ctas">
+        <a class="b b-lg" href="${nk}" target="_blank" rel="noopener">${t("Aller sur narukla.fr", "Visit narukla.fr")}</a>
+      </div>
+    </header>
+
+    <div class="wrap study-body">
+      <h2>${t("Mon rôle dans l'agence", "My role in the agency")}</h2>
+      <p>${t(
+        "Chez Narukla, je suis chef de projet, développeur et commercial. Je fais le lien entre les idées du client et le site final, du premier rendez-vous à la mise en ligne, et je participe au développement des sites.",
+        "At Narukla, I'm the project manager, a developer and the sales contact. I bridge the gap between the client's ideas and the finished website, from the first meeting to going live, and I take part in building the sites."
+      )}</p>
+      <p>${t(
+        "C'est une autre façon de travailler que seul : on se répartit les rôles, et un client peut avoir un graphiste dédié à son identité visuelle en plus des développeurs.",
+        "It's a different way of working than on my own: we split the roles, and a client can get a graphic designer for their visual identity on top of the developers."
+      )}</p>
+
+      <h2>${t("Ce que fait Narukla", "What Narukla does")}</h2>
+      <p>${t(
+        "L'agence propose des sites vitrines adaptés au téléphone, des identités visuelles (logo, couleurs, typographies) et la maintenance des sites une fois en ligne : mises à jour, sauvegardes, changement d'horaires ou de prix. Les offres et leurs tarifs sont sur le site de l'agence.",
+        "The agency offers mobile-friendly showcase websites, visual identities (logo, colours, typefaces) and maintenance once a site is live: updates, backups, changing opening hours or prices. The offers and their prices are on the agency's website."
+      )}</p>
+      <figure class="study-pic frame"><div class="frame-bar"><span class="frame-url">narukla.fr</span></div><img src="/assets/shots/narukla.jpg" alt="${t("Page d'accueil de narukla.fr : le logo Narukla et le titre « Votre site web, pensé pour vos clients et livré sans prise de tête » en grandes lettres blanches et violettes sur fond noir", "Home page of narukla.fr: the Narukla logo and the headline “Your website, designed for your customers and delivered hassle-free” in large white and purple letters on a black background")}" width="960" height="600" loading="lazy" decoding="async"></figure>
+      <p class="study-link"><a class="more" href="${nk}services/" target="_blank" rel="noopener">${t("Voir les offres de Narukla", "See Narukla's offers")}</a></p>
+
+      <h2>${t("L'équipe", "The team")}</h2>
+      <ul class="team">
+        ${team.map(([n, r]) => `<li><b>${n}</b>, ${r}</li>`).join("\n        ")}
+      </ul>
+      <p class="study-link"><a class="more" href="${nk}equipe/" target="_blank" rel="noopener">${t("Voir l'équipe sur narukla.fr", "Meet the team on narukla.fr")}</a></p>
+
+      <h2>${t("Narukla ou moi : qui fait quoi", "Narukla or me: who does what")}</h2>
+      <p>${t(
+        "Narukla et ma micro-entreprise sont deux activités séparées. Quand vous me contactez depuis ce site, vous travaillez avec moi, Jimmy Bomy, entrepreneur individuel : c'est moi qui fais le devis, le site et le suivi, et c'est à moi que vous payez la facture.",
+        "Narukla and my freelance business are two separate things. When you contact me through this website, you work with me, Jimmy Bomy, as a sole trader: I make the quote, the website and the follow-up, and you pay me directly."
+      )}</p>
+      <p>${t(
+        "Un projet confié à Narukla passe par l'agence, avec ses propres devis et conditions. Pour ça, le plus direct est de leur écrire sur narukla.fr.",
+        "A project handled by Narukla goes through the agency, with its own quotes and terms. For that, the quickest way is to write to them on narukla.fr."
+      )}</p>
+    </div>
+  </article>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">${t("Vous voulez travailler avec moi ?", "Want to work with me?")}</h2>
+      <p class="sub">${t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Vous m'expliquez votre activité, je vous dis ce que je ferais à votre place.", "Give me 15 minutes on the phone, free and with no commitment. You tell me about your business, I tell you what I'd do in your place.")}</p>
+      <div class="direct">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+        <!--email_off--><a class="line" href="mailto:${EMAIL}">${ic.mail}<span>${EMAIL}</span></a><!--/email_off-->
+      </div>
+    </div>
+  </section>
+</main>
+
+${foot}
+
+<script src="/assets/js/vitrine.js?v=${V}"></script>
+</body>
+</html>
+`;
+}
+
 // Typographie française : espace insécable avant ! ? ; : » et après «, pour que la
 // ponctuation ne passe jamais seule à la ligne. Seul le texte est touché (ni balises, ni scripts).
 export function typoFr(html) {
@@ -744,6 +892,8 @@ export function typoFr(html) {
 const fin = (L, html) => (L === "fr" ? typoFr(html) : html);
 
 export function buildSedan(lang) { return fin(lang, sedanPage(lang)); }
+
+export function buildNarukla(lang) { return fin(lang, naruklaPage(lang)); }
 
 export function buildAmitie(lang) { return fin(lang, amitiePage(lang)); }
 
@@ -760,6 +910,8 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
   for (const L of ["fr", "en"]) {
     mkdirSync(new URL(SEDAN[L].slice(1), root), { recursive: true });
     writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), buildSedan(L));
+    mkdirSync(new URL(NARUKLA[L].slice(1), root), { recursive: true });
+    writeFileSync(new URL(NARUKLA[L].slice(1) + "index.html", root), buildNarukla(L));
   }
-  console.log("Accueil, étude de cas Amitié Artisan et page Sedan (fr, en) générés.");
+  console.log("Accueil, étude de cas Amitié Artisan, pages Sedan et Narukla (fr, en) générés.");
 }

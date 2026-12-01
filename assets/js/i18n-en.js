@@ -61,7 +61,7 @@ window.BOMY_EN = {
   "Direction artistique":"Art direction","Ambiance & UX":"Atmosphere & UX","Vidéo":"Video","Jeu d'acteur":"Acting","Écriture":"Writing","Travail d'équipe":"Teamwork","24 h":"24 h",
   "Narration non-linéaire":"Non-linear storytelling","JS vanilla":"Vanilla JS","Accessibilité":"Accessibility","Tests & CI":"Tests & CI","Multi-pages":"Multi-page",
   "Pendule échecs/dames":"Chess/draughts clock","Convertisseur de fichiers":"File converter","Mon super Quizz":"My great quiz","Calculette":"Calculator",
-  "fiches en ligne":"live listings","langues (FR/EN/DE)":"languages (FR/EN/DE)","fiches dynamiques":"dynamic pages","note /20":"grade /20","framework":"framework",
+  "fiches en ligne":"live listings","langues (FR/EN/DE)":"languages (FR/EN/DE)","fiches dynamiques":"dynamic pages","framework":"framework",
   /* ---- Projets : descriptions ---- */
     "Client · reprise et relance d'une plateforme locale":"Client · taking over and relaunching a local platform",
   "Reprise du projet, remise en ligne, sécurité et nouvelle identité visuelle":"Project takeover, relaunch, security and new visual identity",

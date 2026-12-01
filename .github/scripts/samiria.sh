@@ -10,7 +10,7 @@ HOME_DIR=/srv/samiria
 APP=$HOME_DIR/app
 KEY=$HOME_DIR/.ssh/id_ed25519
 SITE=/etc/nginx/sites-available/samiria.jimmybomy.fr
-PORT=3300
+PORT=3471
 
 diagnostic() {
   echo "=== Node ==="; [ -x "$NODE_DIR/bin/node" ] && "$NODE_DIR/bin/node" -v || echo "pas de Node 22 dans $NODE_DIR"

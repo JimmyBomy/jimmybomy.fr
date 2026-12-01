@@ -228,6 +228,11 @@ b{font-weight:600;color:var(--ink)}
 .study-phone{border-radius:22px;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 24px 60px -20px rgba(0,0,0,.7)}
 .study-quote{margin:40px 0 32px}
 .study .contact .sub{max-width:34em}
+.study-top .ctas{align-items:center;gap:12px 28px;margin-bottom:0}
+.study-body h3{font-size:clamp(21px,2.2vw,26px);margin:44px 0 12px}
+.study-link{margin-top:18px}
+.lede a,.foot-in p a{color:inherit;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.lede a:hover,.foot-in p a:hover{text-decoration-color:currentColor}
 @media (max-width:760px){
   .study-top{padding-top:calc(var(--toph) + 32px)}
   .study-body{padding-top:48px}

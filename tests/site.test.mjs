@@ -260,3 +260,19 @@ test("aucune page du sitemap n'est en noindex, et les démos le sont", () => {
   }
   for (const f of ["projets/demo-boulangerie/index.html", "jeux/mandibules/index.html"]) assert.match(read(f), /noindex/);
 });
+
+test("la page « Création de site internet à Sedan » est à jour, sans prix ni tiret long, reliée depuis l'accueil et dans le sitemap", async () => {
+  const { buildSedan, SEDAN } = await import("../tools/build-vitrine.mjs");
+  for (const [lang, home] of [["fr", "index.html"], ["en", "en/index.html"]]) {
+    const file = SEDAN[lang].slice(1) + "index.html";
+    const h = read(file);
+    assert.equal(h, buildSedan(lang), `${file} n'est pas à jour : lancer node tools/build-vitrine.mjs`);
+    assert.match(h, /<title>[^<]*Sedan[^<]*<\/title>/);
+    assert.ok(!/[—–]/.test(h), `${file} : pas de tiret long`);
+    assert.ok(!/\d+\s?€/.test(h), `${file} : aucun prix affiché`);
+    for (const img of h.match(/<img\b[^>]*>/g) || []) assert.match(img, /\salt="[^"]+"/, `${file} : image sans alt`);
+    for (const m of h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) assert.ok(exists(m[1]), `${file} : fichier manquant ${m[1]}`);
+    assert.ok(read(home).includes(`href="${SEDAN[lang]}"`), `${home} : lien vers la page Sedan manquant`);
+    assert.ok(read("sitemap.xml").includes(`<loc>https://jimmybomy.fr${SEDAN[lang]}</loc>`), `sitemap : ${SEDAN[lang]} manquant`);
+  }
+});

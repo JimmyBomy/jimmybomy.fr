@@ -1,5 +1,6 @@
 // Génère la page d'accueil du site (index.html) et sa version anglaise (en/index.html).
-// Génère aussi l'étude de cas Amitié Artisan (realisations/amitie-artisan/ et sa version anglaise).
+// Génère aussi l'étude de cas Amitié Artisan (realisations/amitie-artisan/) et la page
+// « Création de site internet à Sedan » (creation-site-internet-sedan/), avec leurs versions anglaises.
 // Usage : node tools/build-vitrine.mjs   (à relancer après chaque modification de ce fichier).
 // Les deux langues sont écrites côte à côte : t("texte français", "English text").
 // Le portfolio interactif BomyOS, lui, vit dans bomyos/ (voir tools/build-en.mjs).
@@ -7,9 +8,11 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 7; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 8; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
+// Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
+export const SEDAN = { fr: "/creation-site-internet-sedan/", en: "/en/creation-site-internet-sedan/" };
 const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
 
 const ic = {
@@ -51,7 +54,7 @@ function chrome(L, p) {
   <div class="wrap foot-in">
     <div>
       <p class="foot-name">Jimmy Bomy</p>
-      <p>${t("Création de sites internet à Sedan, Charleville-Mézières et Troyes.", "Websites for local businesses in Sedan, Charleville-Mézières and Troyes, France.")}</p>
+      <p>${t(`<a href="${SEDAN.fr}">Création de sites internet à Sedan</a>, Charleville-Mézières et Troyes.`, `<a href="${SEDAN.en}">Websites for local businesses in Sedan</a>, Charleville-Mézières and Troyes, France.`)}</p>
       <p>${t("Jimmy Bomy, Entrepreneur individuel (EI), SIRET 133 309 369 00014", "Jimmy Bomy, sole trader (EI), SIRET 133 309 369 00014")}</p>
     </div>
     <nav aria-label="${t("Liens du pied de page", "Footer links")}">
@@ -84,7 +87,7 @@ function page(L) {
   const { head, foot } = chrome(L, "");
   const frame = (img, host, alt, cls = "") => `<figure class="frame${cls}"><div class="frame-bar"><span class="frame-url">${host}</span></div><img src="${img}" alt="${alt}" width="960" height="600"${cls ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
 
-  const title = t("Jimmy Bomy, création de sites internet à Sedan, Charleville et Troyes", "Jimmy Bomy, websites for local businesses in Sedan and Troyes, France");
+  const title = t("Jimmy Bomy, développeur web à Sedan : création de sites internet", "Jimmy Bomy, websites for local businesses in Sedan and Troyes, France");
   const desc = t(
     "Jimmy Bomy, développeur web indépendant à Sedan et Troyes. Je crée des sites internet clairs et rapides pour les commerces, artisans et indépendants des Ardennes et de l'Aube. Appel gratuit de 15 min, devis sur mesure.",
     "Jimmy Bomy, freelance web developer in Sedan and Troyes, France. I build clear, fast websites for shops, craftspeople and independent businesses. Free 15-minute call, tailored quote."
@@ -240,8 +243,8 @@ ${head}
       <div class="hero-txt">
         <h1>${t("Un site clair pour votre commerce, fait par quelqu'un que vous pouvez appeler.", "A clear website for your business, made by someone you can actually call.")}</h1>
         <p class="lede">${t(
-          "Je m'appelle Jimmy Bomy, je suis développeur web à Sedan. Je fais les sites des commerces, artisans et indépendants du coin, des Ardennes jusqu'à Troyes, et je m'occupe de tout, de la maquette à la mise en ligne.",
-          "I'm Jimmy Bomy, a web developer in Sedan, France. I build websites for local shops, craftspeople and independent businesses, from the Ardennes down to Troyes, and I take care of everything, from the mock-up to going live."
+          `Je m'appelle Jimmy Bomy, je suis <a href="${SEDAN.fr}">développeur web à Sedan</a>. Je fais les sites des commerces, artisans et indépendants du coin, des Ardennes jusqu'à Troyes, et je m'occupe de tout, de la maquette à la mise en ligne.`,
+          `I'm Jimmy Bomy, a <a href="${SEDAN.en}">web developer in Sedan</a>, France. I build websites for local shops, craftspeople and independent businesses, from the Ardennes down to Troyes, and I take care of everything, from the mock-up to going live.`
         )}</p>
         <div class="ctas">
           <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
@@ -548,6 +551,187 @@ ${foot}
 `;
 }
 
+// Page « Création de site internet à Sedan » : /creation-site-internet-sedan/ et /en/creation-site-internet-sedan/.
+// Même chemin en anglais sous /en/ (la redirection de langue ajoute ou retire /en). Une seule page locale, écrite à la main, avec les clients déjà en ligne. Pas de série de pages par ville.
+
+function sedanPage(L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const home = en ? "/en/" : "/";
+  const path = SEDAN[L];
+  const url = "https://jimmybomy.fr" + path;
+  const wa = waLink(L);
+  const { head, foot } = chrome(L, home);
+  const pic = (src, host, alt) => `<figure class="study-pic frame"><div class="frame-bar"><span class="frame-url">${host}</span></div><img src="${src}" alt="${alt}" width="960" height="600" loading="lazy" decoding="async"></figure>`;
+  const study = en ? "/en/realisations/amitie-artisan/" : "/realisations/amitie-artisan/";
+
+  const title = t("Création de site internet à Sedan | Jimmy Bomy, développeur web", "Website design in Sedan, Ardennes | Jimmy Bomy, web developer");
+  const desc = t(
+    "Jimmy Bomy, développeur web indépendant à Sedan, crée les sites internet des commerces, artisans et indépendants des Ardennes. Déjà en ligne : DJ Tony à Sedan, Fanny Spirit à Charleville. Appel gratuit de 15 min, devis sur mesure.",
+    "Jimmy Bomy, freelance web developer in Sedan, France, builds websites for shops, craftspeople and independent businesses in the Ardennes. Already live: DJ Tony in Sedan, Fanny Spirit in Charleville. Free 15-minute call, tailored quote."
+  );
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url + "#page", url, name: title, description: desc, inLanguage: L, isPartOf: { "@id": "https://jimmybomy.fr/#site" }, about: { "@id": url + "#offre" } },
+      { "@type": "Service", "@id": url + "#offre", name: t("Création de site internet à Sedan", "Website design in Sedan"), serviceType: t("Création de site internet", "Website design and development"), url,
+        provider: { "@id": "https://jimmybomy.fr/#service" },
+        areaServed: [{ "@type": "City", name: "Sedan" }, { "@type": "City", name: "Charleville-Mézières" }, { "@type": "AdministrativeArea", name: "Ardennes" }] },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: t("Accueil", "Home"), item: "https://jimmybomy.fr" + home },
+        { "@type": "ListItem", position: 2, name: t("Création de site internet à Sedan", "Website design in Sedan"), item: url } ] },
+      { "@type": "ProfessionalService", "@id": "https://jimmybomy.fr/#service", name: t("Jimmy Bomy, création de sites internet", "Jimmy Bomy, websites"), url: "https://jimmybomy.fr/", hasMap: MAP },
+    ],
+  };
+
+  return `<!DOCTYPE html>
+<!-- Généré par tools/build-vitrine.mjs, ne pas modifier à la main. -->
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${title}</title>
+<meta name="description" content="${desc}" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#070818" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr${SEDAN.fr}" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr${SEDAN.en}" />
+<link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr${SEDAN.fr}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${desc}" />
+<meta property="og:image" content="https://jimmybomy.fr/og.png?v=3" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
+<script src="/assets/js/acces.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>
+
+${head}
+
+<main id="contenu" class="study">
+  <article>
+    <header class="wrap study-top">
+      <p class="crumb"><a href="${home}">${t("Retour à l'accueil", "Back to the home page")}</a></p>
+      <h1>${t("Création de site internet à Sedan", "Website design in Sedan, Ardennes")}</h1>
+      <p class="lede">${t(
+        "Je m'appelle Jimmy Bomy, je suis développeur web indépendant et j'habite à Sedan. Je crée les sites des commerces, artisans et indépendants du Sedanais et du reste des Ardennes, et je m'occupe de tout, de la maquette à la mise en ligne, puis du suivi.",
+        "I'm Jimmy Bomy, a freelance web developer, and I live in Sedan, in the French Ardennes. I build websites for shops, craftspeople and independent businesses around Sedan and across the Ardennes, and I take care of everything, from the mock-up to going live, and the follow-up after that."
+      )}</p>
+      <div class="ctas">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+      </div>
+    </header>
+
+    <div class="wrap study-body">
+      <h2>${t("Un développeur web à Sedan, que vous pouvez rencontrer", "A web developer in Sedan you can actually meet")}</h2>
+      <p>${t(
+        "Quand on cherche quelqu'un pour faire son site, on tombe vite sur des plateformes en ligne ou des agences qu'on ne verra jamais. Moi, je suis à Sedan. On peut se voir dans votre boutique ou autour d'un café, je regarde comment vous travaillez, et une fois le site en ligne, vous savez qui appeler.",
+        "When you look for someone to build your website, you quickly end up with online platforms or agencies you'll never meet. I'm in Sedan. We can meet in your shop or over a coffee, I look at how you work, and once the site is live, you know who to call."
+      )}</p>
+      <p>${t(
+        "Je partage mon temps entre Sedan, où je vis, et Troyes, où je suis en deuxième année de BUT MMI à l'IUT et où mon entreprise est déclarée. Pour un rendez-vous dans les Ardennes, on trouve une date qui vous arrange.",
+        "I split my time between Sedan, where I live, and Troyes, where I'm in the second year of a BUT MMI degree and where my business is registered. For a meeting in the Ardennes, we find a date that suits you."
+      )}</p>
+
+      <h2>${t("Des sites que j'ai faits, déjà en ligne", "Websites I built, already live")}</h2>
+      <h3>${t("DJ Tony, DJ à Sedan", "DJ Tony, a DJ in Sedan")}</h3>
+      <p>${t(
+        "Tony Bedja anime des mariages, des anniversaires, des soirées en bar, des soirées orientales et des garden parties, à Sedan et dans tout le Grand Est. Son site montre ses soirées et ses photos, a une page à part pour les mariages à Sedan, et on le réserve en un clic.",
+        "Tony Bedja plays weddings, birthdays, bar nights, oriental parties and garden parties, in Sedan and all over the Grand Est region. His website shows his events and photos, has its own page for weddings in Sedan, and you can book him in one click."
+      )}</p>
+      ${pic("/assets/shots/tonybedja.jpg", "djtonybedja.fr", t("Page d'accueil du site de DJ Tony : son nom en grand à côté d'une photo de lui derrière ses platines", "Home page of DJ Tony's website: his name in large letters next to a photo of him at his decks"))}
+      <p class="study-link"><a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a></p>
+
+      <h3>${t("Fanny Spirit, Reiki à Charleville-Mézières", "Fanny Spirit, Reiki in Charleville-Mézières")}</h3>
+      <p>${t(
+        "Fanny est praticienne Reiki et LaHoChi à Charleville-Mézières. Son site pose une ambiance douce, présente ses soins au cabinet et à distance, ses tarifs et son chèque cadeau, et permet de prendre rendez-vous.",
+        "Fanny is a Reiki and LaHoChi practitioner in Charleville-Mézières. Her website sets a calm mood, presents her treatments in person and remote, her prices and gift vouchers, and lets people book an appointment."
+      )}</p>
+      ${pic("/assets/shots/fannyspirit.jpg", "fannyspirit.fr", t("Page d'accueil du site Fanny Spirit : un fond étoilé violet et le titre des soins Reiki et LaHoChi", "Home page of the Fanny Spirit website: a starry purple background and the title of the Reiki and LaHoChi treatments"))}
+      <p class="study-link"><a class="more" href="https://fannyspirit.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} fannyspirit.fr</a></p>
+
+      <h3>Amitié Artisan</h3>
+      <p>${t(
+        "Amitié Artisan met en relation le public avec des artisans, des producteurs, des commerçants et des restaurants. J'ai repris le projet en août 2026, alors qu'il était à l'arrêt : j'ai remis en ligne et sécurisé le site, l'API et les applications iOS et Android, puis refait l'identité visuelle.",
+        "Amitié Artisan connects people with craftspeople, producers, shops and restaurants. I took over the project in August 2026, when it had come to a standstill: I brought the website, the API and the iOS and Android apps back online and secured them, then redid the visual identity."
+      )}</p>
+      <figure class="quote study-quote">
+        <blockquote><p>${t("« Les commerçants à qui je l'ai montrée ont adoré. C'est du bon travail, Amitié Artisan reprend vie. »", "“The shopkeepers I showed it to loved it. It's good work, Amitié Artisan is coming back to life.”")}</p></blockquote>
+        <figcaption><b>Christophe</b>, ${t("président d'Amitié Artisan", "chairman of Amitié Artisan")}</figcaption>
+      </figure>
+      <p class="study-link"><a class="more" href="${study}">${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a></p>
+
+      <h2>${t("Ce que je peux faire pour votre commerce", "What I can do for your business")}</h2>
+      <p>${t(
+        "Un site vitrine qui dit qui vous êtes, ce que vous proposez, vos horaires, vos photos et comment venir. Si vous en avez besoin, j'ajoute la prise de rendez-vous, la réservation ou le click & collect.",
+        "A showcase website that says who you are, what you offer, your opening hours, your photos and how to find you. If you need it, I add appointments, bookings or click & collect."
+      )}</p>
+      <p>${t(
+        "Une refonte, si votre site actuel a vieilli, est lent ou se lit mal sur téléphone. Je garde ce qui marche et je reprends le reste.",
+        "A redesign, if your current website looks dated, is slow or hard to read on a phone. I keep what works and rework the rest."
+      )}</p>
+      <p>${t(
+        "Toute la partie technique : nom de domaine, hébergement, adresse e-mail. Le site et le domaine sont à votre nom. Ensuite, si vous voulez, je m'occupe des mises à jour et des petites retouches au mois, sans engagement longue durée.",
+        "All the technical side: domain name, hosting, email address. The website and the domain are in your name. After that, if you want, I handle updates and small edits month by month, with no long-term commitment."
+      )}</p>
+
+      <h2>${t("Être trouvé quand on vous cherche à Sedan", "Getting found when people look for you in Sedan")}</h2>
+      <p>${t(
+        "Un beau site ne sert pas à grand-chose si personne ne le trouve. Chaque page que je fais dit clairement ce que vous faites et où vous êtes, pour que Google la montre aux gens qui cherchent près de chez vous. Je relie aussi votre site à votre fiche Google, celle qui s'affiche sur Maps avec vos horaires et vos avis.",
+        "A good-looking website isn't worth much if nobody finds it. Every page I build says clearly what you do and where you are, so that Google shows it to people searching nearby. I also link your website to your Google Business Profile, the one that shows on Maps with your opening hours and reviews."
+      )}</p>
+
+      <h2>${t("Comment ça se passe", "How it goes")}</h2>
+      <p>${t(
+        "Tout commence par un appel gratuit de 15 minutes, par téléphone ou sur WhatsApp, où vous me parlez de votre activité. Je vous montre ensuite une maquette de votre site avec un devis sur mesure, et vous décidez si on continue. On ajuste ensemble jusqu'à ce que le site vous plaise, puis je le mets en ligne.",
+        "It all starts with a free 15-minute call, by phone or on WhatsApp, where you tell me about your business. I then show you a mock-up of your website with a tailored quote, and you decide whether we go ahead. We fine-tune it together until you're happy, then I put it online."
+      )}</p>
+      <p>${t(
+        "Je n'affiche pas de prix, parce que chaque projet est différent : vous connaissez le montant exact avant que je commence. Le paiement se fait en deux fois, 30 % à la signature du devis et 70 % à la mise en ligne.",
+        "I don't list prices, because every project is different: you know the exact amount before I start. You pay in two instalments, 30% when you sign the quote and 70% when the site goes live."
+      )}</p>
+    </div>
+  </article>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">${t("Vous avez un commerce à Sedan ou dans les Ardennes ?", "Do you run a business in Sedan or the Ardennes?")}</h2>
+      <p class="sub">${t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Vous m'expliquez votre activité, je vous dis ce que je ferais à votre place.", "Give me 15 minutes on the phone, free and with no commitment. You tell me about your business, I tell you what I'd do in your place.")}</p>
+      <div class="direct">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+        <!--email_off--><a class="line" href="mailto:${EMAIL}">${ic.mail}<span>${EMAIL}</span></a><!--/email_off-->
+      </div>
+    </div>
+  </section>
+</main>
+
+${foot}
+
+<script src="/assets/js/vitrine.js?v=${V}"></script>
+</body>
+</html>
+`;
+}
+
+export function buildSedan(lang) { return sedanPage(lang); }
+
 export function buildAmitie(lang) { return amitiePage(lang); }
 
 export function buildVitrine(lang) { return page(lang); }
@@ -560,5 +744,9 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     mkdirSync(new URL(dir, root), { recursive: true });
     writeFileSync(new URL(dir + "index.html", root), amitiePage(L));
   }
-  console.log("Accueil (fr, en) et étude de cas Amitié Artisan (fr, en) générés.");
+  for (const L of ["fr", "en"]) {
+    mkdirSync(new URL(SEDAN[L].slice(1), root), { recursive: true });
+    writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), sedanPage(L));
+  }
+  console.log("Accueil, étude de cas Amitié Artisan et page Sedan (fr, en) générés.");
 }

@@ -29,7 +29,7 @@ jobs:
         run: |
           sleep 3
           ok=1
-          for p in mentions-legales confidentialite en en/legal-notice en/privacy projets/mandibules jeux/mandibules admin; do
+          for p in mentions-legales confidentialite en en/legal-notice en/privacy projets/mandibules jeux/mandibules jeux/samiria admin; do
             loc=$(curl -s -o /dev/null -w '%{redirect_url}' "https://jimmybomy.fr/$p")
             echo "/$p -> $loc"
             case "$loc" in http://*) ok=0;; esac

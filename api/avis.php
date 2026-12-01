@@ -13,6 +13,9 @@ const AVIS_TTL = 43200; // 12 h
 const AVIS_CACHE = '/tmp/jimmybomy-avis-google.json';
 
 function avis_out(array $d, int $maxAge): void {
+    foreach (($d['reviews'] ?? []) as $i => $r) {
+        $d['reviews'][$i]['text'] = avis_typo((string)($r['text'] ?? ''));
+    }
     header('Cache-Control: public, max-age=' . $maxAge);
     echo json_encode($d, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
     exit;
@@ -23,6 +26,13 @@ function avis_cfg(): ?array {
     if (!is_readable($f)) return null;
     $c = require $f;
     return (is_array($c) && !empty($c['key']) && !empty($c['place_id'])) ? $c : null;
+}
+
+/** Espace insécable avant ! ? ; : » (et après «) : la ponctuation ne passe plus seule à la ligne. */
+function avis_typo(string $t): string {
+    $t = preg_replace('/[ \t\x{00A0}]+([!?;»])/u', "\u{202F}$1", $t);
+    $t = preg_replace('/[ \t\x{00A0}]+:/u', "\u{00A0}:", $t);
+    return preg_replace('/«[ \t\x{00A0}]+/u', "«\u{202F}", $t);
 }
 
 /** Appelle Google et renvoie les données nettoyées, ou null. */

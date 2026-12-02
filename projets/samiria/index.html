@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Samiria : jeu capitaliste en ligne · Jimmy Bomy</title>
+<meta name="description" content="Samiria, un jeu web original de Jimmy Bomy : l'argent tombe chaque seconde, tu investis, puis tu lances des OPA hostiles contre les autres joueurs pour rafler leur cash. Gratuit, dans le navigateur, pensé pour le téléphone." />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#05060a" />
+<link rel="canonical" href="https://jimmybomy.fr/projets/samiria/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jimmy Bomy" />
+<meta property="og:url" content="https://jimmybomy.fr/projets/samiria/" />
+<meta property="og:title" content="Samiria : fais tomber l'argent, rachète les autres" />
+<meta property="og:description" content="Un jeu capitaliste en ligne : investis, puis lance des OPA hostiles pour rafler la fortune des autres joueurs." />
+<meta property="og:image" content="https://jimmybomy.fr/assets/shots/samiria.jpg" />
+<meta property="og:image:width" content="960" />
+<meta property="og:image:height" content="600" />
+<meta property="og:image:alt" content="Samiria : le compteur de cash et la machine à billets dorée" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Samiria : fais tomber l'argent, rachète les autres" />
+<meta name="twitter:description" content="Jeu capitaliste en ligne, jouable dans le navigateur." />
+<meta name="twitter:image" content="https://jimmybomy.fr/assets/shots/samiria.jpg" />
+<meta name="twitter:image:alt" content="Samiria, jeu capitaliste en ligne de Jimmy Bomy" />
+<link rel="icon" href="/icon-192.png" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Samiria","url":"https://jimmybomy.fr/projets/samiria/","image":"https://jimmybomy.fr/assets/shots/samiria.jpg","description":"Jeu web capitaliste en ligne : l'argent tombe chaque seconde, on investit puis on lance des OPA hostiles contre les autres joueurs.","genre":"Gestion","gamePlatform":"Navigateur web","applicationCategory":"Game","operatingSystem":"Tous (navigateur)","inLanguage":"fr","playMode":"MultiPlayer","author":{"@type":"Person","name":"Jimmy Bomy","url":"https://jimmybomy.fr/"},"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/legal.css?v=1" />
+<style>
+.win{max-width:980px}
+.gframe{aspect-ratio:16/10}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:100px;background:var(--acc);color:#0a0b0e;font:600 14px "Space Grotesk",system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(198,255,78,.5)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--glass-brd)}.btn.ghost:hover{box-shadow:none;background:rgba(255,255,255,.06)}
+.hook{font-size:17px;color:var(--ink);margin-bottom:4px}
+.gframe{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0b0a08;margin-top:18px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.gframe::after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;pointer-events:none}
+.gframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.gposter{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0b0a08 url('/assets/shots/samiria.jpg') center/cover;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.gposter::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,6,10,.05),rgba(5,6,10,.55))}
+.gplay{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:100px;background:var(--acc);color:#0a0b0e;font:700 15px "Space Grotesk",system-ui,sans-serif;box-shadow:0 12px 34px -10px rgba(198,255,78,.6);transition:transform .15s}
+.gposter:hover .gplay,.gposter:focus-visible .gplay{transform:scale(1.05)}
+.gacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.gnote{font-size:12.5px!important;color:var(--dim)!important;margin-top:10px}
+.gshots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 6px}
+.gshots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:1px solid var(--glass-brd);display:block}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--glass-brd);padding:5px 11px;border-radius:100px}
+@media(max-width:720px){.gshots{grid-template-columns:1fr}.gacts .btn{flex:1 1 100%}.gacts .btn.ghost{order:-1;background:var(--acc);color:#0a0b0e;border-color:transparent}.gacts .btn[data-gfs]{background:transparent;color:var(--ink);border:1px solid var(--glass-brd)}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a id="back" href="/#projets">‹ Accueil</a><span class="sp"></span>
+  <a class="lnk" href="/#projets">Projets</a>
+  <a class="lnk" href="/#contact">Contact</a>
+</nav>
+<script>
+(function(){var a=document.getElementById("back"),r;try{r=new URL(document.referrer)}catch(e){return}
+if(r.origin!==location.origin)return;var p=r.pathname;
+if(/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
+else if(/^\/en\//.test(p)){a.href="/en/#projets";a.textContent="\u2039 Home"}})();
+</script>
+<main class="win">
+  <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">Samiria.app</div></div>
+  <div class="win-body">
+    <article class="legal-doc">
+      <div class="h-eyebrow">Jeu capitaliste en ligne · Node.js</div>
+      <h1>Samiria</h1>
+      <p class="hook">L'argent tombe chaque seconde. Investis, puis lance des OPA hostiles pour rafler la fortune des autres joueurs.</p>
+
+      <div class="gframe" id="gframe"><button class="gposter" id="gplay" aria-label="Lancer Samiria ici"><span class="gplay"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Jouer ici</span></button></div>
+      <div class="gacts">
+        <button class="btn" data-gfs id="gfs">Plein écran <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <a class="btn ghost" href="https://samiria.jimmybomy.fr/" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      <p class="gnote">Sur téléphone, le nouvel onglet est plus confortable : ferme-le pour revenir ici. Il faut un compte (pseudo et mot de passe), et ta fortune est gardée sur le serveur.</p>
+
+      <h2>Le jeu</h2>
+      <p>Samiria est un jeu web original que j'ai imaginé : un jeu capitaliste sans fin, pensé d'abord pour le téléphone. L'argent tombe chaque seconde, on l'investit dans son usine, ses avocats ou un paradis fiscal, puis on lance des OPA hostiles contre les autres joueurs. Si on gagne le duel, on prend leur cash. Ce qui est investi ne se vole pas, et le classement compte toute la fortune.</p>
+      <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Socket.IO</span><span class="tag">Temps réel</span><span class="tag">Game design</span><span class="tag">Développement assisté par IA</span></div>
+
+      <h2>Comment je l’ai fait</h2>
+      <p>Samiria a été fait avec l’aide de l’IA, et je le dis clairement. Ma part : l’idée de départ (l’argent qui tombe, les niveaux, les attaques où le gagnant prend tout), les choix de règles, les tests, et la mise en ligne sur mon propre serveur.</p>
+
+      <h2>Fonctionnalités</h2>
+      <ul>
+        <li>De vrais joueurs, sans bots, avec un fil qui annonce les rachats en direct</li>
+        <li>Trois attaques : OPA, raid express et sabotage, avec un duel d'adresse joué par le serveur</li>
+        <li>Coffre, Bourse et coups bas pour protéger ou faire grossir sa fortune</li>
+        <li>Faillite après trois attaques ratées : même un riche peut tout perdre</li>
+        <li>Prime quotidienne, revanche et classement de la semaine en plus du classement à vie</li>
+      </ul>
+
+      <h2>Fiche</h2>
+      <dl><dt>Rôle</dt><dd>Idée, game design &amp; tests · développement assisté par IA</dd><dt>Année</dt><dd>2026</dd><dt>Contexte</dt><dd>Projet personnel</dd></dl>
+      <p class="upd"><a href="/#projets">Retour à l'accueil</a> · <a href="/#contact">Me contacter</a></p>
+    </article>
+  </div>
+</main>
+<p class="foot">© Jimmy Bomy · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
+<script>
+(function(){var box=document.getElementById("gframe"),url="https://samiria.jimmybomy.fr/";
+function frame(){var f=box.querySelector("iframe");if(f)return f;f=document.createElement("iframe");f.src=url;f.title="Samiria : jeu jouable";
+  f.setAttribute("allow","fullscreen");f.setAttribute("allowfullscreen","");box.innerHTML="";box.appendChild(f);setTimeout(function(){try{f.focus()}catch(e){}},300);return f;}
+document.getElementById("gplay").addEventListener("click",frame);
+document.getElementById("gfs").addEventListener("click",function(){var f=frame(),rq=f.requestFullscreen||f.webkitRequestFullscreen;
+  if(rq&&(document.fullscreenEnabled||document.webkitFullscreenEnabled)){try{var r=rq.call(f);if(r&&r.catch)r.catch(function(){open(url,"_blank","noopener")});}catch(e){open(url,"_blank","noopener")}}
+  else open(url,"_blank","noopener");});
+})();
+</script>
+</body>
+</html>

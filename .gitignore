@@ -20,4 +20,5 @@ projets/*
 !projets/sillenbach/
 # … et la page projet du jeu Mandibules (le jeu lui-même est dans jeux/)
 !projets/mandibules/
+!projets/samiria/
 !cv-jimmy-bomy.pdf

@@ -73,5 +73,6 @@ jobs:
               comparer || true
               nouveau "bash /root/demenagement.sh pause" ;;
             comparer) comparer ;;
+            infos) ancien "bash -s -- infos $CERT" < .github/scripts/demenagement.sh ;;
             *) echo "::error::étape inconnue"; exit 1 ;;
           esac

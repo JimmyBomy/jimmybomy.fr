@@ -137,6 +137,19 @@ verifier_local() {   # sur le NOUVEAU serveur : chaque site répond en local
   done
 }
 
+infos() {   # LECTURE SEULE sur l'ancien serveur, chiffré
+  {
+    echo "=== Connexions vers le port 3000 (qui appelle le bot) ==="; ss -tnH state established '( sport = :3000 )'
+    journalctl --since -2d -q --no-pager 2>/dev/null | grep -oE 'from [0-9.]+' | sort | uniq -c | sort -nr | head
+    echo "=== Taille /home/jimmy ==="; du -sh /home/jimmy/* /home/jimmy/.[a-z]* 2>/dev/null | sort -h | tail -25
+    for d in /home/jimmy/*/; do [ -f "$d/package.json" ] || [ -f "$d/requirements.txt" ] && { echo "--- $d"; du -sh "$d"; ls "$d" | head -30; [ -f "$d/.env" ] && cut -d= -f1 "$d/.env" | tr '\n' ' '; echo; grep -hoE 'https?://[^ "]+' "$d/.env" 2>/dev/null | sed -E 's#(token|key|secret)=[^&]*#\1=***#Ig' | head; }; done
+    echo "=== pm2 jimmy ==="; runuser -u jimmy -- env HOME=/home/jimmy pm2 jlist 2>/dev/null | python3 -c 'import json,sys;[print(p["name"],p["pm2_env"].get("pm_cwd"),p["pm2_env"].get("pm_exec_path"),p["pm2_env"]["status"]) for p in json.load(sys.stdin)]'
+    echo "=== Samiria : sauvegarde hors serveur ==="; grep -nE 'scp|rsync|ssh |curl|git |age|gpg|openssl|DEST|HOST' /srv/samiria/app/deploy/sauvegarde.sh | head -30
+    echo "=== OpenVPN ==="; grep -vE '^(#|;)|^$' /etc/openvpn/server/jimmy.conf | grep -vE 'key|cert|ca ' ; ls -la /etc/openvpn/client /root/*.ovpn /home/jimmy/*.ovpn 2>/dev/null
+    echo "=== Bot : fichiers de cron et sauvegardes ==="; ls -la /home/jimmy/jimmyxesmp-bot/backups | tail -5; du -sh /home/jimmy/jimmyxesmp-bot/backups /home/jimmy/jimmyxesmp-bot/node_modules 2>/dev/null
+  } 2>&1 | chiffre "$1"
+}
+
 case "$MODE" in
   inventaire) inventaire "${2:-}" ;;
   etat) etat ;;
@@ -147,5 +160,6 @@ case "$MODE" in
   base-import) base_import ;;
   verifier) verifier_local ;;
   pause) pause ;;
+  infos) infos "${2:-}" ;;
   *) echo "mode inconnu : $MODE"; exit 1 ;;
 esac

@@ -28,11 +28,11 @@ tar -czf "$tmp/donnees.tar.gz" \
   --exclude='*.sqlite' --exclude='*.sqlite-wal' --exclude='*.sqlite-shm' --exclude='*.db' \
   --exclude='home/jimmy/store-build' --exclude='home/jimmy/bot-rollback-deps' --exclude='home/*/.pm2/logs' \
   --exclude='var/www/ou-part-mon-plein/data/sauvegardes' --exclude='*/huggingface' --exclude='*.safetensors' --exclude='*.bin' --exclude='*.pt' \
-  --ignore-failed-read --warning=no-file-changed --warning=no-socket \
+  --ignore-failed-read --warning=no-file-changed --warning=no-file-ignored \
   etc var/lib/caboche var/lib/samiria var/spool/cron home root/.ssh root/demenagement \
   var/www/ou-part-mon-plein/.env var/www/ou-part-mon-plein/data \
   $(cd /var/www/jimmybomy.fr && git status --porcelain --ignored 2>/dev/null | sed -n 's/^!! //p' | tr -d '"' | sed 's#^#var/www/jimmybomy.fr/#' | tr '\n' ' ') \
-  2>/dev/null || true
+  2> "$tmp/tar.err" || { grep -vE "socket ignored|file changed|Removing leading" "$tmp/tar.err" | head -5 >&2; [ -s "$tmp/donnees.tar.gz" ]; }
 
 tar -C "$tmp" -cf - mysql.sql sqlite donnees.tar.gz | age -r "$DESTINATAIRE" -o "$DOSSIER/vps-$jour.tar.age"
 chmod 600 "$DOSSIER/vps-$jour.tar.age"

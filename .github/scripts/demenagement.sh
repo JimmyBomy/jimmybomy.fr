@@ -112,6 +112,7 @@ base_export() {   # sur l'ANCIEN serveur : base portfolio + utilisateur, sur la 
 recevoir() {   # sur le NOUVEAU serveur : déballe l'archive puis relance les services
   set -e
   tar -C / -xzpf -
+  rm -f /etc/nginx/sites-enabled/default   # site par défaut de Debian, absent de l'ancien serveur
   systemctl daemon-reload
   systemctl enable --now php8.4-fpm mariadb >/dev/null
   nginx -t && systemctl reload nginx || systemctl restart nginx

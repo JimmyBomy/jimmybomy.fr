@@ -83,6 +83,8 @@ jobs:
             samiria-restaurer)
               envoyer_script
               ancien "bash /root/demenagement.sh samiria-export" | nouveau "bash /root/demenagement.sh samiria-restaurer" ;;
+            samiria-maj) nouveau "bash -s -- mettre-a-jour" < .github/scripts/samiria.sh ;;
+            samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)
               nouveau "cat > /root/sauvegarde-vps.sh" < .github/scripts/sauvegarde-vps.sh

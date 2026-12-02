@@ -89,6 +89,7 @@ jobs:
             samiria-ssh)
               nouveau "getent passwd samiria | cut -d: -f6,7; id samiria; ls -la /srv/samiria/.ssh; grep -rhiE 'knownhosts|stricthost|identityfile|^host' /etc/ssh/ssh_config /etc/ssh/ssh_config.d /srv/samiria/.ssh/config 2>/dev/null; cd /srv/samiria/app && runuser -u samiria -- git config --get core.sshCommand; runuser -u samiria -- env HOME=/srv/samiria ssh -vT -o BatchMode=yes git@github.com 2>&1 | grep -iE 'known_hosts|host key|identity|Offering|Authenticated|denied|load|config' | head -30 || true"
               nouveau "cd /srv/samiria/app && runuser -u samiria -- env HOME=/srv/samiria GIT_SSH_COMMAND='ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/srv/samiria/.ssh/known_hosts' git ls-remote origin HEAD 2>&1 | tail -3" ;;
+            samiria-pari) nouveau "bash -s" < .github/scripts/samiria-pari.sh ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

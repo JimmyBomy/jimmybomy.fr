@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 17; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 18; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -570,7 +570,7 @@ ${head}
           </figure>
           <p><a class="more" href="https://www.amitie-artisan.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} amitie-artisan.fr</a></p>
         </div>
-        ${shot("/assets/shots/amitie-4-telephone.jpg", t("Amitié Artisan sur téléphone : le logo, le choix de la langue et le titre d'accueil sur un écran étroit", "Amitié Artisan on a phone: the logo, the language choice and the home title on a narrow screen"), 468, 797, "study-phone")}
+        <figure class="device" style="--ecran:#15325a">${shot("/assets/shots/amitie-telephone.jpg", t("Amitié Artisan sur téléphone : le logo, le choix de la langue et le titre d'accueil sur un écran étroit", "Amitié Artisan on a phone: the logo, the language choice and the home title on a narrow screen"), 600, 1298)}</figure>
       </div>
     </div>
   </article>

@@ -41,24 +41,30 @@
   onScroll();
 
   /* avis Google de la fiche (api/avis.php, mis en cache 12 h côté serveur) */
-  var gr = document.getElementById("greviews");
+  var gr = document.getElementById("greviews"), gn = document.getElementById("gsum-n"), gs = document.getElementById("gsum");
   if (gr && window.fetch) fetch("/api/avis.php").then(function (r) { return r.json(); }).then(function (d) {
     if (!d || !d.ok || !d.count) return;
     var esc = function (x) { return String(x).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
     var stars = function (n) { var h = ""; for (var i = 1; i <= 5; i++) h += '<span class="' + (i <= Math.round(n) ? "on" : "") + '">★</span>'; return '<span class="gstars" aria-hidden="true">' + h + "</span>"; };
-    var safe = function (u) { return /^https:\/\/(www\.)?(google\.[a-z.]+|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(u || "") ? u : "https://g.page/r/CUpJX0wrdRRTECE/review"; };
+    var gurl = function (u) { return /^https:\/\/(www\.)?(google\.[a-z.]+|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(u || "") ? u : ""; };
     var note = d.rating.toFixed(1).replace(".", en ? "." : ",");
     var count = d.count + " " + (d.count > 1 ? T("avis", "reviews") : T("avis", "review"));
     var month = function (s) { try { return new Date(s + "T12:00:00").toLocaleDateString(en ? "en-GB" : "fr-FR", { month: "long", year: "numeric" }); } catch (e) { return ""; } };
-    var withText = (d.reviews || []).filter(function (r) { return r.text; }).slice(0, 3);
-    var cards = withText.map(function (r) {
-      return '<figure class="gcard"><div class="gcard-top"><span class="gav" aria-hidden="true">' + esc(r.author.charAt(0).toUpperCase()) + '</span><span><b>' + esc(r.author) + "</b><small>" + esc(month(r.date)) + "</small></span></div>" +
-        stars(r.rating) + '<span class="sr">' + r.rating + T(" sur 5", " out of 5") + "</span><blockquote><p>" + esc(r.text) + "</p></blockquote></figure>";
+    var list = (d.reviews || []).slice().sort(function (a, b) { return (b.text ? 1 : 0) - (a.text ? 1 : 0); });
+    if (gs && gurl(d.url)) gs.href = d.url;
+    gn.innerHTML = '<span class="gnote" aria-hidden="true">' + note + "</span>" + stars(d.rating) +
+      '<span class="gcount"><span class="sr">' + note + T(" sur 5, ", " out of 5, ") + "</span>" + count + "</span>";
+    gr.innerHTML = list.map(function (r) {
+      var face = /^https:\/\/lh\d\.googleusercontent\.com\//.test(r.photo || "")
+        ? '<img class="gav" src="' + esc(r.photo) + '" alt="" width="40" height="40" loading="lazy" referrerpolicy="no-referrer">'
+        : '<span class="gav" aria-hidden="true">' + esc(r.author.charAt(0).toUpperCase()) + "</span>";
+      var name = "<b>" + esc(r.author) + "</b>";
+      if (gurl(r.url)) name = '<a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + name + "</a>";
+      return '<li class="grev"><div class="grev-top">' + face + '<span class="grev-who">' + name + "<small>" + esc(month(r.date)) + "</small></span>" +
+        stars(r.rating) + '<span class="sr">' + r.rating + T(" sur 5", " out of 5") + "</span></div>" +
+        (r.text ? '<p class="grev-txt">' + esc(r.text) + "</p>" : '<p class="grev-none">' + T("Note laissée sans commentaire.", "Rating left without a comment.") + "</p>") + "</li>";
     }).join("");
-    gr.innerHTML = '<a class="gsum" href="' + esc(safe(d.url)) + '" target="_blank" rel="noopener"><span class="gnote">' + note + "</span>" + stars(d.rating) +
-      '<span class="gcount"><span class="sr">' + note + T(" sur 5, ", " out of 5, ") + "</span>" + count + T(" sur Google", " on Google") + "</span></a>" +
-      (cards ? '<div class="gcards">' + cards + "</div>" : "");
-    gr.hidden = false;
+    gr.hidden = !list.length;
   }).catch(function () {});
 
   /* formulaire de contact : même adresse que la fenêtre Contact de BomyOS */

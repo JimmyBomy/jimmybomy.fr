@@ -306,3 +306,17 @@ test("en français, la ponctuation haute ne passe jamais seule à la ligne", asy
   const php = read("api/avis.php");
   assert.ok(/function avis_typo/.test(php) && /avis_typo\(/.test(php.split("function avis_out")[1]), "avis Google : typographie non appliquée");
 });
+
+test("les fiches des projets perso sont à jour, reliées depuis l'accueil, sans tiret long, et la démo reste hors de Google", async () => {
+  const { buildFiche, FICHES, ficheUrl } = await import("../tools/build-vitrine.mjs");
+  for (const id of Object.keys(FICHES)) for (const [lang, home] of [["fr", "index.html"], ["en", "en/index.html"]]) {
+    const url = ficheUrl(id, lang), file = url.slice(1) + "index.html", h = read(file);
+    assert.equal(h, buildFiche(id, lang), `${file} n'est pas à jour : lancer node tools/build-vitrine.mjs`);
+    assert.ok(!/[—–]/.test(h), `${file} : pas de tiret long`);
+    assert.ok(read(home).includes(`href="${url}"`), `${home} : carte vers ${url} manquante`);
+    for (const img of h.match(/<img\b[^>]*>/g) || []) assert.match(img, /\salt="[^"]+"/, `${file} : image sans alt`);
+    for (const m of h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) assert.ok(exists(m[1]), `${file} : fichier manquant ${m[1]}`);
+    if (FICHES[id].demo) assert.match(h, /noindex/, `${file} : une démo reste en noindex`);
+    else assert.ok(read("sitemap.xml").includes(`<loc>https://jimmybomy.fr${url}</loc>`), `sitemap : ${url} manquant`);
+  }
+});

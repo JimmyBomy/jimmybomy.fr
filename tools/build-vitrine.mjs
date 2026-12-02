@@ -154,9 +154,9 @@ function page(L) {
   const side = [
     { id: "mandibules", name: "Mandibules", url: "/projets/mandibules/", img: "/assets/shots/mandibules.jpg", kind: t("Jeu de stratégie 3D, jouable dans le navigateur", "3D strategy game, playable in the browser"), alt: t("Mandibules : des fourmilières numérotées reliées par des chemins sur un plateau en papier découpé", "Mandibules: numbered anthills linked by paths on a paper cut-out board"), cta: t("Jouer", "Play") },
     { id: "samiria", name: "Samiria", url: "/projets/samiria/", img: "/assets/shots/samiria.jpg", kind: t("Jeu capitaliste en ligne : fais tomber l'argent, investis, et lance des OPA hostiles pour rafler la fortune des autres joueurs. Fait avec l'aide de l'IA.", "Online capitalist game: make the money rain, invest, and launch hostile takeovers to grab other players' fortunes. Made with the help of AI."), alt: t("Samiria : le compteur de cash en haut, la machine à billets dorée au centre et les onglets Améliorer, OPA, Classement et Journal", "Samiria: the cash counter at the top, the golden money machine in the middle and the game tabs (upgrades, takeovers, leaderboard, log)"), cta: t("Jouer", "Play") },
-    { id: "oupartmonplein", name: "Où part mon plein ?", url: "https://oupartmonplein.fr", img: "/assets/shots/oupartmonplein.jpg", kind: t("Le prix du plein décomposé, et les stations les moins chères", "The price of a full tank broken down, and the cheapest stations"), alt: t("Où part mon plein : un plein décomposé en taxes, carburant, transport et station", "Où part mon plein: a full tank broken down into taxes, fuel, transport and the station's share"), cta: t("Voir le site", "Visit the site"), ext: true },
-    { id: "caboche", name: "Caboche", url: "https://caboche.jimmybomy.fr", img: "/assets/shots/caboche.webp", kind: t("Quiz de culture générale en direct, entre potes", "Live general knowledge quiz, with friends"), alt: t("Une partie de Caboche : une question du thème Marques et logos et le classement de quatre joueurs", "A Caboche game: a question from the Brands and logos theme and the scoreboard of four players"), cta: t("Jouer", "Play"), ext: true },
-    { id: "boulangerie", name: "La Fournée de Sedan", url: "/projets/demo-boulangerie/", img: "/assets/shots/boulangerie.jpg?v=2", kind: t("Démo : le site d'une boulangerie", "Demo: a bakery's website"), alt: t("Démo La Fournée de Sedan : la vitrine d'une boulangerie avec sa carte et le click & collect", "La Fournée de Sedan demo: a bakery's shop front with its menu and click & collect"), cta: t("Voir la démo", "See the demo") },
+    { id: "oupartmonplein", name: "Où part mon plein ?", url: ficheUrl("oupartmonplein", en ? "en" : "fr"), img: "/assets/shots/oupartmonplein.jpg", kind: t("Le prix du plein décomposé, et les stations les moins chères", "The price of a full tank broken down, and the cheapest stations"), alt: t("Où part mon plein : un plein décomposé en taxes, carburant, transport et station", "Où part mon plein: a full tank broken down into taxes, fuel, transport and the station's share"), cta: t("Voir le site", "Visit the site") },
+    { id: "caboche", name: "Caboche", url: ficheUrl("caboche", en ? "en" : "fr"), img: "/assets/shots/caboche.webp", kind: t("Quiz de culture générale en direct, entre potes", "Live general knowledge quiz, with friends"), alt: t("Une partie de Caboche : une question du thème Marques et logos et le classement de quatre joueurs", "A Caboche game: a question from the Brands and logos theme and the scoreboard of four players"), cta: t("Jouer", "Play") },
+    { id: "boulangerie", name: "La Fournée de Sedan", url: ficheUrl("boulangerie", en ? "en" : "fr"), img: "/assets/shots/boulangerie.jpg?v=2", kind: t("Démo : le site d'une boulangerie", "Demo: a bakery's website"), alt: t("Démo La Fournée de Sedan : la vitrine d'une boulangerie avec sa carte et le click & collect", "La Fournée de Sedan demo: a bakery's shop front with its menu and click & collect"), cta: t("Voir la démo", "See the demo") },
   ];
 
   // Tous les autres projets de BomyOS (même source que BomyOS, voir tools/projets.mjs).
@@ -946,6 +946,126 @@ export function typoFr(html) {
 }
 const fin = (L, html) => (L === "fr" ? typoFr(html) : html);
 
+// Fiches des projets perso de l'accueil (même modèle que Mandibules) : une page par projet,
+// en français et en anglais, construite depuis la fiche BomyOS (assets/js/bomyos.js).
+export const FICHES = {
+  oupartmonplein: { path: "oupartmonplein/" },
+  caboche: { path: "caboche/" },
+  boulangerie: { path: "la-fournee/", demo: true },
+};
+export const ficheUrl = (id, L) => (L === "en" ? "/en/projets/" : "/projets/") + FICHES[id].path;
+
+function fichePage(id, L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const { PROJECTS, LABS, en: tr } = loadProjets();
+  const p = { ...PROJECTS, ...LABS }[id];
+  const tx = (s) => (en ? tr(s) : s);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const demo = FICHES[id].demo;
+  const url = "https://jimmybomy.fr" + ficheUrl(id, L);
+  const other = "https://jimmybomy.fr" + ficheUrl(id, en ? "fr" : "en");
+  const link = p.link.replace(/^https:\/\/jimmybomy\.fr/, "");
+  const cta = p.cta ? tx(p.cta) : demo ? t("Voir la démo", "See the demo") : t("Voir le site", "Visit the site");
+  const img = p.img.replace(/\?.*$/, "");
+  const hook = tx(p.hook || p.desc);
+  const name = tx(p.name);
+  const alt = p.shots ? tx(p.shots[0][1]) : t(`${p.name} : la page d'accueil`, `${name}: the home page`);
+  const home = en ? "/en/#perso" : "/#perso";
+  const descMeta = esc(tx(p.desc).slice(0, 155).replace(/\s+\S*$/, "") + "…");
+  const study = (p.study || []).map((s) => `      <h2>${esc(tx(s.h))}</h2>\n      <p>${esc(tx(s.p))}</p>`).join("\n");
+  const metrics = (p.metrics || []).length ? `\n      <ul class="kpi">${p.metrics.map(([n, l]) => `<li><b>${esc(n)}</b> ${esc(tx(l))}</li>`).join("")}</ul>` : "";
+  const more = (p.more || []).map(([h, l]) => ` <a class="btn ghost" href="${h}" target="_blank" rel="noopener">${esc(tx(l))}</a>`).join("");
+  return `<!DOCTYPE html>
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${esc(name)} : ${esc(tx(p.cat).replace(/ · /g, ", "))} · Jimmy Bomy</title>
+<meta name="description" content="${descMeta}" />
+<meta name="robots" content="${demo ? "noindex,follow" : "index,follow"}" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#05060a" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr${ficheUrl(id, "fr")}" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr${ficheUrl(id, "en")}" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jimmy Bomy" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${esc(name)}" />
+<meta property="og:description" content="${esc(hook)}" />
+<meta property="og:image" content="https://jimmybomy.fr${img}" />
+<meta property="og:image:alt" content="${esc(alt)}" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="${esc(name)}" />
+<meta name="twitter:description" content="${esc(hook)}" />
+<meta name="twitter:image" content="https://jimmybomy.fr${img}" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/legal.css?v=1" />
+<style>
+.win{max-width:980px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:100px;background:var(--acc);color:#0a0b0e;font:600 14px "Space Grotesk",system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--glass-brd)}.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.hook{font-size:17px;color:var(--ink);margin-bottom:4px}
+.shot{display:block;margin-top:18px;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)}
+.shot img{display:block;width:100%;height:auto}
+.gacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.demo{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid rgba(198,255,78,.35);background:rgba(198,255,78,.06);font-size:14.5px}
+.kpi{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0!important;padding:0!important}
+.kpi li{margin:0!important;color:var(--muted)}.kpi b{color:var(--ink);font-size:20px;margin-right:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--glass-brd);padding:5px 11px;border-radius:100px}
+@media(max-width:720px){.gacts .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a id="back" href="${home}">${t("‹ Accueil", "‹ Home")}</a><span class="sp"></span>
+  <a class="lnk" href="${en ? "/en/" : "/"}#projets">${t("Projets", "Projects")}</a>
+  <a class="lnk" href="${en ? "/en/" : "/"}#contact">Contact</a>
+</nav>
+<script>
+(function(){var a=document.getElementById("back"),r,p="";try{r=new URL(document.referrer)}catch(e){r=null}
+var same=r&&r.origin===location.origin;if(same)p=r.pathname;
+if(same&&/^\\/(en\\/)?bomyos\\//.test(p)){a.href=p+"#projets";a.textContent="\\u2039 BomyOS"}
+a.addEventListener("click",function(e){if(same&&history.length>1){e.preventDefault();history.back()}});})();
+</script>
+<main class="win">
+  <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">${esc(name)}</div></div>
+  <div class="win-body">
+    <article class="legal-doc">
+      <div class="h-eyebrow">${esc(tx(p.cat))}</div>
+      <h1>${esc(name)}</h1>
+      <p class="hook">${esc(hook)}</p>${demo ? `
+      <p class="demo">${t("Cette boulangerie n'existe pas : c'est un exemple de site que je peux faire pour un commerce.", "This bakery doesn't exist: it's an example of a website I can build for a shop.")}</p>` : ""}
+      <a class="shot" href="${link}" target="_blank" rel="noopener"><img src="${p.img}" alt="${esc(alt)}" width="960" height="600"></a>
+      <div class="gacts">
+        <a class="btn" href="${link}" target="_blank" rel="noopener">${esc(cta)} <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>${more}
+      </div>
+      <p class="gnote" style="font-size:12.5px;color:var(--dim);margin-top:10px">${t("S'ouvre dans un nouvel onglet : ferme-le pour revenir ici.", "Opens in a new tab: close it to come back here.")}</p>${metrics}
+
+      <h2>${t("Le projet", "The project")}</h2>
+      <p>${esc(tx(p.desc))}</p>
+      <div class="tags">${p.tags.map((g) => `<span class="tag">${esc(tx(g))}</span>`).join("")}</div>
+${study}
+
+      <h2>${t("Fiche", "Details")}</h2>
+      <dl><dt>${t("Rôle", "Role")}</dt><dd>${esc(tx(p.role))}</dd><dt>${t("Année", "Year")}</dt><dd>${p.year}</dd><dt>${t("Contexte", "Context")}</dt><dd>${esc(tx(p.client))}</dd></dl>
+      <p class="upd"><a href="${home}">${t("Retour à l'accueil", "Back to the home page")}</a> · <a href="${en ? "/en/" : "/"}bomyos/#projet-${id}">${t("Voir dans le portfolio BomyOS", "See it in the BomyOS portfolio")}</a> · <a href="${other.replace("https://jimmybomy.fr", "")}" hreflang="${en ? "fr" : "en"}">${en ? "Version française" : "English version"}</a></p>
+    </article>
+  </div>
+</main>
+<p class="foot">© Jimmy Bomy · <a href="${t("/mentions-legales/", "/en/legal-notice/")}">${t("Mentions légales", "Legal notice")}</a> · <a href="${t("/confidentialite/", "/en/privacy/")}">${t("Confidentialité", "Privacy")}</a></p>
+</body>
+</html>
+`;
+}
+export function buildFiche(id, lang) { return fin(lang, fichePage(id, lang)); }
+
 export function buildSedan(lang) { return fin(lang, sedanPage(lang)); }
 
 export function buildNarukla(lang) { return fin(lang, naruklaPage(lang)); }
@@ -967,6 +1087,11 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), buildSedan(L));
     mkdirSync(new URL(NARUKLA[L].slice(1), root), { recursive: true });
     writeFileSync(new URL(NARUKLA[L].slice(1) + "index.html", root), buildNarukla(L));
+    for (const id of Object.keys(FICHES)) {
+      const dir = ficheUrl(id, L).slice(1);
+      mkdirSync(new URL(dir, root), { recursive: true });
+      writeFileSync(new URL(dir + "index.html", root), buildFiche(id, L));
+    }
   }
-  console.log("Accueil, étude de cas Amitié Artisan, pages Sedan et Narukla (fr, en) générés.");
+  console.log("Accueil, étude de cas Amitié Artisan, pages Sedan et Narukla, fiches projets (fr, en) générés.");
 }

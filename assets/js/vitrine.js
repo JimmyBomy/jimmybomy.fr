@@ -98,3 +98,26 @@
       });
   });
 })();
+
+(function () {
+  var doux = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function cible(h) { try { return h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1))); } catch (e) { return null; } }
+  function propre() { if (history.replaceState) history.replaceState(history.state, "", location.pathname + location.search); }
+  var el = cible(location.hash);
+  if (el) {
+    el.scrollIntoView({ behavior: "instant", block: "start" });
+    propre();
+    addEventListener("load", function () { if (scrollY < 2) el.scrollIntoView({ behavior: "instant", block: "start" }); });
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href*='#']");
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
+    var u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname !== location.pathname) return;
+    var t = cible(u.hash);
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: doux ? "smooth" : "instant", block: "start" });
+    propre();
+  });
+})();

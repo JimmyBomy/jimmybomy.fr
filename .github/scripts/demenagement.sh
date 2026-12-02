@@ -150,6 +150,37 @@ infos() {   # LECTURE SEULE sur l'ancien serveur, chiffré
   } 2>&1 | chiffre "$1"
 }
 
+sauvegardes() {   # sur le NOUVEAU serveur : installe la sauvegarde de nuit et la lance une fois
+  set -e
+  install -m 755 /root/sauvegarde-vps.sh /usr/local/sbin/sauvegarde-vps
+  cat > /etc/systemd/system/sauvegarde-vps.service <<'U'
+[Unit]
+Description=Sauvegarde chiffrée de nuit du VPS
+After=mariadb.service
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=idle
+ExecStart=/usr/local/sbin/sauvegarde-vps
+U
+  cat > /etc/systemd/system/sauvegarde-vps.timer <<'U'
+[Unit]
+Description=Sauvegarde chiffrée du VPS chaque nuit à 3 h 15
+[Timer]
+OnCalendar=*-*-* 03:15:00 Europe/Paris
+Persistent=true
+[Install]
+WantedBy=timers.target
+U
+  systemctl daemon-reload
+  systemctl enable -q --now sauvegarde-vps.timer
+  /usr/local/sbin/sauvegarde-vps
+  systemctl list-timers sauvegarde-vps.timer --no-pager | head -2
+  du -sh /home/jimmy/jimmyxe-filtre-ia/* 2>/dev/null | sort -h | tail -5
+}
+
+derniere_sauvegarde() { f=$(ls -1 /var/backups/vps/vps-*.tar.age | sort | tail -1); cat "$f"; }
+
 case "$MODE" in
   inventaire) inventaire "${2:-}" ;;
   etat) etat ;;
@@ -161,5 +192,7 @@ case "$MODE" in
   verifier) verifier_local ;;
   pause) pause ;;
   infos) infos "${2:-}" ;;
+  sauvegardes) sauvegardes ;;
+  derniere-sauvegarde) derniere_sauvegarde ;;
   *) echo "mode inconnu : $MODE"; exit 1 ;;
 esac

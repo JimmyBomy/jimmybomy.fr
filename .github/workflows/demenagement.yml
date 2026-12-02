@@ -73,6 +73,11 @@ jobs:
               comparer || true
               nouveau "bash /root/demenagement.sh pause" ;;
             comparer) comparer ;;
+            sauvegardes)
+              nouveau "cat > /root/sauvegarde-vps.sh" < .github/scripts/sauvegarde-vps.sh
+              nouveau "bash -s -- sauvegardes" < .github/scripts/demenagement.sh
+              nouveau "bash -s -- derniere-sauvegarde" < .github/scripts/demenagement.sh > /tmp/vps.tar.age
+              ls -la /tmp/vps.tar.age ;;
             infos) ancien "bash -s -- infos $CERT" < .github/scripts/demenagement.sh ;;
             *) echo "::error::étape inconnue"; exit 1 ;;
           esac

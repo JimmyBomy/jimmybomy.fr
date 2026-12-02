@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 12; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 13; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -105,6 +105,8 @@ function page(L) {
         "Tony anime mariages, anniversaires, bars et garden parties dans les Ardennes. Son site montre ses soirées, ses mariages et ses photos, et on le réserve en un clic.",
         "Tony plays weddings, birthdays, bars and garden parties in the Ardennes. His website shows his events, weddings and photos, and you can book him in one click."
       ),
+      proof: t("Quand on cherche « DJ Tony Bedja » sur Google, son site sort en premier.", "Search «DJ Tony Bedja» on Google and his website comes up first."),
+      checked: true,
       tags: [t("Site vitrine", "Showcase website"), t("Réservation", "Booking"), t("Référencement local", "Local SEO")],
     },
     {
@@ -115,6 +117,8 @@ function page(L) {
         "Fanny est praticienne Reiki et LaHoChi. Une ambiance douce, ses soins au cabinet et à distance, ses tarifs, le chèque cadeau et la prise de rendez-vous.",
         "Fanny is a Reiki and LaHoChi practitioner. A calm atmosphere, her treatments in person and remote, her prices, gift vouchers and booking."
       ),
+      proof: t("Sur Google, son site sort en premier quand on cherche « Fanny Spirit Reiki », et devant tous les autres praticiens pour « LaHoChi Charleville-Mézières ».", "On Google, her website comes up first for «Fanny Spirit Reiki», and ahead of every other practitioner for «LaHoChi Charleville-Mézières»."),
+      checked: true,
       tags: [t("Site vitrine", "Showcase website"), t("Prise de rendez-vous", "Appointments"), t("Chèque cadeau", "Gift vouchers")],
     },
     {
@@ -122,9 +126,10 @@ function page(L) {
       place: t("Plateforme d'artisans locaux", "Platform for local makers"),
       alt: t("Page d'accueil d'Amitié Artisan : le titre « Rejoignez le réseau des artisans et des produits du terroir » à côté d'un paysage de campagne dessiné au trait", "Amitié Artisan home page: the title «Join the network of craftspeople and local produce» next to a line drawing of the countryside"),
       text: t(
-        "J'ai repris ce projet en août 2026, alors qu'il était à l'arrêt. J'ai remis en ligne et sécurisé le site, l'API et les applications iOS et Android, puis refait l'identité visuelle. Aujourd'hui, 76 artisans y ont leur fiche et 2 183 produits sont en vente.",
-        "I took over this project in August 2026, when it had come to a standstill. I brought the website, the API and the iOS and Android apps back online and secured them, then redid the visual identity. Today 76 makers have a listing there and 2,183 products are for sale."
+        "J'ai repris ce projet en août 2026, alors qu'il était à l'arrêt. J'ai remis en ligne et sécurisé le site, l'API et les applications iOS et Android, puis refait l'identité visuelle.",
+        "I took over this project in August 2026, when it had come to a standstill. I brought the website, the API and the iOS and Android apps back online and secured them, then redid the visual identity."
       ),
+      proof: t("Aujourd'hui, 76 artisans y ont leur fiche et 2 183 produits sont en vente, sur le site et dans les applis.", "Today 76 makers have a listing there and 2,183 products are for sale, on the website and in the apps."),
       tags: [t("Reprise de projet", "Project takeover"), t("Web et applis", "Web and apps"), t("3 langues", "3 languages")],
     },
   ];
@@ -312,6 +317,7 @@ ${head}
             <p class="place">${c.place}</p>
             <h3>${c.name}</h3>
             <p>${c.text}</p>
+            <p class="proof">${c.proof}${c.checked ? ` <span class="proof-date">${t("Vérifié sur Google le 2 décembre 2026.", "Checked on Google on 2 December 2026.")}</span>` : ""}</p>
             <p class="tags">${c.tags.join(", ")}.</p>
             ${c.study ? `<a class="more" href="${c.study}">${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a>` : ""}<a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit")} ${c.host}</a>
           </div>

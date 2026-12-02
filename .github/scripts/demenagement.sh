@@ -116,18 +116,17 @@ recevoir() {   # sur le NOUVEAU serveur : déballe l'archive puis relance les se
   systemctl enable --now php8.4-fpm mariadb >/dev/null
   nginx -t && systemctl reload nginx || systemctl restart nginx
   for s in caboche samiria pm2-plein; do systemctl enable -q "$s"; systemctl restart "$s" || echo "::warning::$s ne démarre pas"; done
-  systemctl enable -q samiria-sauvegarde.timer 2>/dev/null && systemctl start samiria-sauvegarde.timer || true
-  if [ "${1:-}" = tout ]; then
-    for s in pm2-jimmy cloudflared openvpn-server@jimmy; do systemctl enable -q "$s" 2>/dev/null; done
-    systemctl restart pm2-jimmy || echo "::warning::pm2-jimmy ne démarre pas"
-    chown jimmy:crontab /var/spool/cron/crontabs/jimmy 2>/dev/null || true
-    # tunnel et VPN démarrés seulement à la bascule (un seul serveur à la fois)
-  fi
+  # Bot, store, filtre IA, tunnel, VPN et sauvegarde Samiria : copiés mais PAS lancés avant la bascule
+  # (deux bots ou deux tunnels en même temps = messages en double, trafic partagé).
+  systemctl disable -q --now samiria-sauvegarde.timer pm2-jimmy cloudflared openvpn-server@jimmy 2>/dev/null || true
+  if [ -f /var/spool/cron/crontabs/jimmy ]; then mkdir -p /root/demenagement; mv /var/spool/cron/crontabs/jimmy /root/demenagement/crontab-jimmy; fi
   echo "Copie reçue. Services :"
-  systemctl is-active nginx php8.4-fpm mariadb caboche samiria pm2-plein | paste -sd' '
+  systemctl is-active nginx php8.4-fpm mariadb caboche samiria pm2-plein | paste -sd' ' || true
 }
 
 base_import() { mysql; echo "Base importée : $(mysql -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema="portfolio"') tables."; }
+
+pause() { systemctl stop pm2-plein; runuser -u plein -- env PATH=/opt/node24/bin:$PATH HOME=/home/plein pm2 kill >/dev/null 2>&1 || true; echo "Où part mon plein mis en pause sur le nouveau serveur jusqu'à la bascule."; }
 
 verifier_local() {   # sur le NOUVEAU serveur : chaque site répond en local
   for h in jimmybomy.fr caboche.jimmybomy.fr samiria.jimmybomy.fr oupartmonplein.fr; do
@@ -146,5 +145,6 @@ case "$MODE" in
   recevoir) recevoir "${2:-}" ;;
   base-import) base_import ;;
   verifier) verifier_local ;;
+  pause) pause ;;
   *) echo "mode inconnu : $MODE"; exit 1 ;;
 esac

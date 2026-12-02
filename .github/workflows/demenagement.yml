@@ -70,7 +70,8 @@ jobs:
               ancien "bash /root/demenagement.sh emballer $T" | nouveau "bash /root/demenagement.sh recevoir $T"
               ancien "bash /root/demenagement.sh base-export" | nouveau "bash /root/demenagement.sh base-import"
               nouveau "bash /root/demenagement.sh verifier"
-              comparer ;;
+              comparer || true
+              nouveau "bash /root/demenagement.sh pause" ;;
             comparer) comparer ;;
             *) echo "::error::étape inconnue"; exit 1 ;;
           esac

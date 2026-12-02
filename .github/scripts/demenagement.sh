@@ -203,7 +203,12 @@ recevoir_final() {   # sur le NOUVEAU serveur : dernières données, puis tout d
   rm -f /etc/nginx/sites-enabled/default
   [ -f /root/demenagement/crontab-jimmy ] && crontab -u jimmy /root/demenagement/crontab-jimmy
   command -v openvpn >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -q openvpn >/dev/null
-  [ -x /usr/bin/cloudflared ] || install -m 755 /usr/local/bin/cloudflared /usr/bin/cloudflared
+  if ! /usr/bin/cloudflared --version >/dev/null 2>&1; then
+    rm -f /usr/bin/cloudflared
+    curl -fsSL -o /usr/bin/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod 755 /usr/bin/cloudflared
+    /usr/bin/cloudflared --version
+  fi
+  [ -e /usr/local/bin/cloudflared ] && ! /usr/local/bin/cloudflared --version >/dev/null 2>&1 && ln -sf /usr/bin/cloudflared /usr/local/bin/cloudflared
   sysctl --system >/dev/null 2>&1 || true
   systemctl daemon-reload
   nginx -t && systemctl reload nginx

@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 14; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 15; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -58,6 +58,7 @@ function chrome(L, p) {
     <div>
       <p class="foot-name">Jimmy Bomy</p>
       <p>${t(`<a href="${SEDAN.fr}">Création de sites internet à Sedan</a>, Charleville-Mézières et Troyes.`, `<a href="${SEDAN.en}">Websites for local businesses in Sedan</a>, Charleville-Mézières and Troyes, France.`)}</p>
+      <p>${t(`Partout en France : <a href="${METIERS.dj.fr}">sites pour DJ et animateurs</a>, <a href="${METIERS.artisan.fr}">sites pour artisans et commerçants</a>.`, `Anywhere in France: <a href="${METIERS.dj.en}">websites for DJs and entertainers</a>, <a href="${METIERS.artisan.en}">websites for craftspeople and shops</a>.`)}</p>
       <p>${t("Jimmy Bomy, Entrepreneur individuel (EI), SIRET 133 309 369 00014", "Jimmy Bomy, sole trader (EI), SIRET 133 309 369 00014")}</p>
     </div>
     <nav aria-label="${t("Liens du pied de page", "Footer links")}">
@@ -296,6 +297,7 @@ ${head}
       <ul class="svc">
         ${services.map(([h, p], i) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
       </ul>
+      <p class="promise-note">${t(`Vous êtes loin des Ardennes ? Je travaille aussi à distance, partout en France. Voir ce que je fais pour <a href="${METIERS.dj.fr}">les DJ et les animateurs</a> et pour <a href="${METIERS.artisan.fr}">les artisans et les commerçants</a>.`, `Far from the Ardennes? I also work remotely, anywhere in France. See what I do for <a href="${METIERS.dj.en}">DJs and entertainers</a> and for <a href="${METIERS.artisan.en}">craftspeople and shops</a>.`)}</p>
     </div>
   </section>
 
@@ -772,6 +774,270 @@ ${foot}
 `;
 }
 
+// Pages par métier, pour toute la France : /creation-site-internet-dj/ et /creation-site-internet-artisan/ (et /en/).
+// Une page par métier où un vrai client sert de preuve. Une nouvelle page seulement quand un client d'un autre métier est en ligne.
+export const METIERS = {
+  dj: { fr: "/creation-site-internet-dj/", en: "/en/creation-site-internet-dj/" },
+  artisan: { fr: "/creation-site-internet-artisan/", en: "/en/creation-site-internet-artisan/" },
+};
+
+function metierData(id, t, L) {
+  const study = L === "en" ? "/en/realisations/amitie-artisan/" : "/realisations/amitie-artisan/";
+  const pic = (src, host, alt, w = 960, h = 600) => `<figure class="study-pic frame"><div class="frame-bar"><span class="frame-url">${host}</span></div><img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async"></figure>`;
+  const checked = `<span class="proof-date">${t("Vérifié sur Google le 2 décembre 2026.", "Checked on Google on 2 December 2026.")}</span>`;
+  if (id === "dj") return {
+    title: t("Création de site internet pour DJ et animateurs | Jimmy Bomy", "Websites for DJs and entertainers in France | Jimmy Bomy"),
+    desc: t(
+      "Un site pour DJ et animateurs, partout en France : vos soirées en photos et vidéos, vos dates, une page mariages et la réservation en un clic. Exemple : DJ Tony. Appel gratuit de 15 min.",
+      "A website for DJs and entertainers anywhere in France: your events in photos and videos, your dates, a weddings page and one-click booking. Example: DJ Tony. Free 15-minute call."
+    ),
+    name: t("Création de site internet pour DJ et animateurs", "Websites for DJs and entertainers"),
+    service: t("Création de site internet pour DJ", "Website design for DJs"),
+    h1: t("Un site internet pour les DJ et les animateurs", "A website for DJs and entertainers"),
+    lede: t(
+      "Je m'appelle Jimmy Bomy, je suis développeur web indépendant. J'ai fait le site de DJ Tony, DJ à Sedan, et je crée des sites pour les DJ et les animateurs de toute la France, entièrement à distance si vous êtes loin des Ardennes.",
+      "I'm Jimmy Bomy, a freelance web developer in France. I built the website of DJ Tony, a DJ in Sedan, and I build websites for DJs and entertainers all over France, fully remotely if you're far from the Ardennes."
+    ),
+    body: `<h2>${t("Ce qu'un DJ attend de son site", "What a DJ needs from a website")}</h2>
+      <p>${t(
+        "Qu'on le réserve, avant tout. Les gens qui cherchent un DJ veulent savoir si vous êtes libre à leur date. Le bouton de réservation est visible sur chaque page et ouvre WhatsApp ou un appel, avec la date et le lieu de la fête à indiquer.",
+        "Getting booked, above all. People looking for a DJ want to know if you're free on their date. The booking button is on every page and opens WhatsApp or a phone call, asking for the date and place of the party."
+      )}</p>
+      <p>${t(
+        "Montrer l'ambiance. Rien ne vend mieux une soirée qu'une piste pleine : vos photos et de courtes vidéos de vraies soirées, préparées pour s'afficher vite sur téléphone.",
+        "Showing the atmosphere. Nothing sells a night better than a packed dance floor: your photos and short videos from real events, prepared to load fast on a phone."
+      )}</p>
+      <p>${t(
+        "Une page à part pour ce qui vous fait le plus travailler, souvent les mariages. C'est elle que les futurs mariés trouvent sur Google quand ils cherchent un DJ près de chez eux.",
+        "A page of its own for what brings you the most work, often weddings. That's the page couples find on Google when they look for a DJ near them."
+      )}</p>
+      <p>${t(
+        "Des dates à jour, sans passer par moi. Un petit espace d'administration vous permet d'ajouter vos prochaines soirées, vos photos et vos vidéos vous-même.",
+        "Dates you keep up to date yourself. A small admin area lets you add your upcoming events, photos and videos without going through me."
+      )}</p>
+      <p>${t(
+        "Être trouvé là où vous jouez. Votre ville et les départements où vous vous déplacez sont écrits clairement, pour que Google vous montre aux bonnes personnes.",
+        "Getting found where you play. Your town and the areas you travel to are written clearly, so Google shows you to the right people."
+      )}</p>
+
+      <h2>${t("Exemple : le site de DJ Tony", "Example: DJ Tony's website")}</h2>
+      <p>${t(
+        "Tony Bedja est DJ à Sedan, dans les Ardennes. Il joue dans des bars, anime des mariages, des anniversaires et des garden parties, et se déplace dans tout le Grand Est. Son site montre ses soirées en vidéo, ses photos et ses prochaines dates, a une page à part pour les mariages, et on le réserve sur WhatsApp en donnant la date et l'adresse de la fête.",
+        "Tony Bedja is a DJ in Sedan, in the French Ardennes. He plays bars, weddings, birthdays and garden parties, and travels all over the Grand Est region. His website shows his events on video, his photos and his upcoming dates, has its own page for weddings, and you book him on WhatsApp by giving the date and address of the party."
+      )}</p>
+      ${pic("/assets/shots/tonybedja.jpg", "djtonybedja.fr", t("Page d'accueil du site de DJ Tony : son nom en grand à côté d'une photo de lui derrière ses platines", "Home page of DJ Tony's website: his name in large letters next to a photo of him at his decks"))}
+      <p class="proof study-link">${t("Quand on cherche « DJ Tony Bedja » sur Google, son site sort en premier.", "Search «DJ Tony Bedja» on Google and his website comes up first.")} ${checked}</p>
+      <p class="study-link"><a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a></p>`,
+    faq: [
+      [t("Je peux mettre mes dates et mes photos à jour moi-même ?", "Can I update my dates and photos myself?"),
+       t("Oui. Votre site peut avoir un petit espace d'administration où vous ajoutez vos prochaines dates, vos photos et vos vidéos, sans toucher au code et sans passer par moi. C'est ce qu'a DJ Tony.",
+         "Yes. Your website can have a small admin area where you add your upcoming dates, photos and videos, without touching any code and without going through me. That's what DJ Tony has.")],
+      [t("Mes vidéos vont ralentir le site ?", "Will my videos slow the site down?"),
+       t("Non. Je les raccourcis en extraits de quelques secondes et je les allège, et elles ne se chargent que quand on appuie sur lecture. La page reste rapide sur téléphone.",
+         "No. I cut them into clips of a few seconds and make them lighter, and they only load when someone presses play. The page stays fast on a phone.")],
+      [t("Vous faites des sites de DJ hors des Ardennes ?", "Do you build DJ websites outside the Ardennes?"),
+       t("Oui, partout en France. Tout se fait par téléphone, WhatsApp ou visio : pas besoin de se rencontrer pour que votre site soit en ligne.",
+         "Yes, anywhere in France. Everything happens by phone, WhatsApp or video call: we don't need to meet for your website to go live.")],
+      [t("Il me faut quoi pour commencer ?", "What do I need to get started?"),
+       t("Vos meilleures photos et vidéos de soirées, ce que vous proposez et les endroits où vous vous déplacez. Le reste, on le voit pendant l'appel. Si vous avez déjà une page Facebook ou un nom de domaine, on part de là.",
+         "Your best photos and videos from events, what you offer and where you travel to. We sort out the rest during the call. If you already have a Facebook page or a domain name, we start from there.")],
+      [t("Combien coûte un site de DJ ?", "How much does a DJ website cost?"),
+       t("Je n'affiche pas de prix, parce que chaque site est différent. Après l'appel gratuit de 15 minutes, je vous envoie un devis sur mesure, et vous connaissez le montant exact avant que je commence. Le paiement se fait en deux fois : 30 % à la signature, 70 % à la mise en ligne.",
+         "I don't list prices, because every website is different. After the free 15-minute call, I send you a tailored quote, and you know the exact amount before I start. You pay in two instalments: 30% when you sign, 70% when the site goes live.")],
+    ],
+    cta: t("Vous êtes DJ ou animateur ?", "Are you a DJ or an entertainer?"),
+    ctaSub: t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Vous me parlez de vos soirées, je vous dis ce que je mettrais sur votre site.", "Give me 15 minutes on the phone, free and with no commitment. You tell me about your events, I tell you what I'd put on your website."),
+  };
+  return {
+    title: t("Création de site internet pour artisans et commerçants | Jimmy Bomy", "Websites for craftspeople and shops in France | Jimmy Bomy"),
+    desc: t(
+      "Un site pour artisans et commerçants, partout en France : horaires, photos, produits, demandes de devis et fiche Google. J'ai remis en route Amitié Artisan, 76 artisans et 2 183 produits.",
+      "A website for craftspeople and shops anywhere in France: opening hours, photos, products, quote requests and Google profile. I got Amitié Artisan running again: 76 makers, 2,183 products."
+    ),
+    name: t("Création de site internet pour artisans et commerçants", "Websites for craftspeople and shops"),
+    service: t("Création de site internet pour artisans et commerçants", "Website design for craftspeople and shops"),
+    h1: t("Un site internet pour les artisans et les commerçants", "A website for craftspeople and shopkeepers"),
+    lede: t(
+      "Je m'appelle Jimmy Bomy, je suis développeur web indépendant. Depuis août 2026, je m'occupe d'Amitié Artisan, une plateforme où 76 artisans, producteurs et commerçants présentent 2 183 produits. Je crée aussi le site de votre atelier ou de votre boutique, où que vous soyez en France.",
+      "I'm Jimmy Bomy, a freelance web developer in France. Since August 2026, I've been looking after Amitié Artisan, a platform where 76 craftspeople, producers and shops list 2,183 products. I also build the website for your workshop or your shop, wherever you are in France."
+    ),
+    body: `<h2>${t("Ce que vos clients cherchent sur votre site", "What your customers look for on your website")}</h2>
+      <p>${t(
+        "Savoir si vous êtes ouvert et où vous trouver. Vos horaires, votre adresse, un plan et un numéro qu'on appelle d'un seul doigt : c'est ce qu'on regarde en premier sur un téléphone.",
+        "Whether you're open and where to find you. Your opening hours, your address, a map and a number you call with one tap: that's what people check first on a phone."
+      )}</p>
+      <p>${t(
+        "Voir votre travail. Les photos de vos produits, de vos chantiers ou de votre boutique, les vraies, pas des images de banque qu'on retrouve partout.",
+        "Seeing your work. Photos of your products, your jobs or your shop, real ones, not stock images that show up everywhere."
+      )}</p>
+      <p>${t(
+        "Vous contacter sans effort. Une demande de devis pour un artisan, la commande ou le click & collect pour un commerce, seulement si vous en avez besoin.",
+        "Getting in touch without effort. A quote request for a tradesperson, ordering or click & collect for a shop, only if you need it."
+      )}</p>
+      <p>${t(
+        "Vous trouver sur Google. Votre métier et votre ville sont écrits là où Google les lit, et je relie le site à votre fiche Google, celle qui s'affiche sur Maps avec vos horaires et vos avis.",
+        "Finding you on Google. Your trade and your town are written where Google reads them, and I link the site to your Google Business Profile, the one that shows on Maps with your hours and reviews."
+      )}</p>
+      <p>${t(
+        "Des informations à jour. Une fermeture pour congés, de nouveaux produits, des horaires de fêtes : si vous le voulez, vous les changez vous-même.",
+        "Up-to-date information. A holiday closure, new products, festive opening hours: if you want, you change them yourself."
+      )}</p>
+
+      <h2>${t("Ce que j'ai fait pour Amitié Artisan", "What I did for Amitié Artisan")}</h2>
+      <p>${t(
+        "Amitié Artisan met en relation le public avec des artisans, des producteurs, des commerçants et des restaurants, sur le web et dans des applications iOS et Android, en français, en anglais et en allemand. Quand je l'ai repris en août 2026, tout était à l'arrêt. J'ai remis en ligne et sécurisé le site, l'API et les applications, puis lancé une nouvelle identité qui parle tout de suite des métiers de bouche.",
+        "Amitié Artisan connects people with craftspeople, producers, shops and restaurants, on the web and in iOS and Android apps, in French, English and German. When I took it over in August 2026, everything had stopped. I brought the website, the API and the apps back online and secured them, then launched a new identity that speaks straight away about food trades."
+      )}</p>
+      ${pic("/assets/shots/amitie-2-metiers.jpg", "amitie-artisan.fr", t("Page d'accueil d'Amitié Artisan : les métiers de bouche en pictogrammes (restaurants, boulangeries, boucheries, épiceries, fromageries, charcuteries) et une photo de mains qui pétrissent une pâte", "Amitié Artisan home page: food trades as pictograms (restaurants, bakeries, butchers, grocers, cheese shops, delis) and a photo of hands kneading dough"), 1280, 800)}
+      <p class="proof study-link">${t("Aujourd'hui, 76 artisans y ont leur fiche et 2 183 produits sont en vente, sur le site et dans les applis. Sur téléphone, Google Lighthouse lui donne 100 en référencement.", "Today 76 makers have a listing there and 2,183 products are for sale, on the website and in the apps. On mobile, Google Lighthouse gives it 100 for SEO.")}</p>
+      <figure class="quote study-quote">
+        <blockquote><p>${t("« Les commerçants à qui je l'ai montrée ont adoré. C'est du bon travail, Amitié Artisan reprend vie. »", "“The shopkeepers I showed it to loved it. It's good work, Amitié Artisan is coming back to life.”")}</p></blockquote>
+        <figcaption><b>Christophe</b>, ${t("président d'Amitié Artisan", "chairman of Amitié Artisan")}</figcaption>
+      </figure>
+      <p class="study-link"><a class="more" href="${study}">${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a></p>`,
+    faq: [
+      [t("Je n'ai pas de belles photos, c'est un problème ?", "I don't have good photos, is that a problem?"),
+       t("Non. Des photos prises avec un téléphone récent, à la lumière du jour, suffisent souvent. Je vous dis lesquelles prendre pendant l'appel, puis je les recadre et je les allège pour le site.",
+         "No. Photos taken with a recent phone in daylight are often enough. I tell you which ones to take during the call, then I crop them and make them lighter for the site.")],
+      [t("Mon site peut prendre des commandes ou des demandes de devis ?", "Can my website take orders or quote requests?"),
+       t("Oui, si vous en avez besoin : demande de devis, réservation ou click & collect. On en parle pendant l'appel, et ce qui est prévu est écrit dans le devis.",
+         "Yes, if you need it: quote requests, bookings or click & collect. We talk about it during the call, and what's included is written in the quote.")],
+      [t("J'ai déjà un site, vous pouvez le refaire ?", "I already have a website, can you redo it?"),
+       t("Oui. Je regarde ce qui marche, je garde votre nom de domaine pour ne pas repartir de zéro sur Google, et je reprends le reste. Amitié Artisan était à l'arrêt quand je l'ai repris.",
+         "Yes. I look at what works, I keep your domain name so you don't start from scratch on Google, and I rework the rest. Amitié Artisan had stopped when I took it over.")],
+      [t("Vous travaillez avec des artisans hors des Ardennes ?", "Do you work with craftspeople outside the Ardennes?"),
+       t("Oui, partout en France. Tout se fait par téléphone, WhatsApp ou visio : pas besoin de se rencontrer pour que votre site soit en ligne.",
+         "Yes, anywhere in France. Everything happens by phone, WhatsApp or video call: we don't need to meet for your website to go live.")],
+      [t("Combien coûte un site pour un artisan ou un commerce ?", "How much does a website for a craftsperson or a shop cost?"),
+       t("Je n'affiche pas de prix, parce qu'une page pour un artisan et un site avec click & collect ne demandent pas le même travail. Après l'appel gratuit de 15 minutes, je vous envoie un devis sur mesure, et vous connaissez le montant exact avant que je commence. Le paiement se fait en deux fois : 30 % à la signature, 70 % à la mise en ligne.",
+         "I don't list prices, because a single page for a craftsperson and a site with click & collect don't take the same work. After the free 15-minute call, I send you a tailored quote, and you know the exact amount before I start. You pay in two instalments: 30% when you sign, 70% when the site goes live.")],
+    ],
+    cta: t("Vous êtes artisan ou commerçant ?", "Are you a craftsperson or a shopkeeper?"),
+    ctaSub: t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Vous me parlez de votre métier, je vous dis ce que je mettrais sur votre site.", "Give me 15 minutes on the phone, free and with no commitment. You tell me about your trade, I tell you what I'd put on your website."),
+  };
+}
+
+function metierPage(id, L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const home = en ? "/en/" : "/";
+  const path = METIERS[id][L];
+  const url = "https://jimmybomy.fr" + path;
+  const wa = waLink(L);
+  const { head, foot } = chrome(L, home);
+  const d = metierData(id, t, L);
+  const strip = (s) => s.replace(/<[^>]*>/g, "");
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebPage", "@id": url + "#page", url, name: d.title, description: d.desc, inLanguage: L, isPartOf: { "@id": "https://jimmybomy.fr/#site" }, about: { "@id": url + "#offre" } },
+      { "@type": "Service", "@id": url + "#offre", name: d.service, serviceType: t("Création de site internet", "Website design and development"), url,
+        provider: { "@id": "https://jimmybomy.fr/#service" }, areaServed: { "@type": "Country", name: "France" } },
+      { "@type": "FAQPage", "@id": url + "#questions", inLanguage: L,
+        mainEntity: d.faq.map(([q, a]) => ({ "@type": "Question", name: strip(q), acceptedAnswer: { "@type": "Answer", text: strip(a) } })) },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: t("Accueil", "Home"), item: "https://jimmybomy.fr" + home },
+        { "@type": "ListItem", position: 2, name: d.name, item: url } ] },
+      { "@type": "ProfessionalService", "@id": "https://jimmybomy.fr/#service", name: t("Jimmy Bomy, création de sites internet", "Jimmy Bomy, websites"), url: "https://jimmybomy.fr/", hasMap: MAP },
+    ],
+  };
+
+  return `<!DOCTYPE html>
+<!-- Généré par tools/build-vitrine.mjs, ne pas modifier à la main. -->
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${d.title}</title>
+<meta name="description" content="${d.desc}" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#070818" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr${METIERS[id].fr}" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr${METIERS[id].en}" />
+<link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr${METIERS[id].fr}" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${d.title}" />
+<meta property="og:description" content="${d.desc}" />
+<meta property="og:image" content="https://jimmybomy.fr/og.png?v=3" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
+<script src="/assets/js/acces.js?v=1"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>
+
+${head}
+
+<main id="contenu" class="study">
+  <article>
+    <header class="wrap study-top">
+      <p class="crumb"><a href="${home}">${t("Retour à l'accueil", "Back to the home page")}</a></p>
+      <h1>${d.h1}</h1>
+      <p class="lede">${d.lede}</p>
+      <div class="ctas">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+      </div>
+    </header>
+
+    <div class="wrap study-body">
+      ${d.body}
+
+      <h2>${t("Où que vous soyez en France", "Wherever you are in France")}</h2>
+      <p>${t(
+        "Je vis à Sedan, dans les Ardennes, mais un site se fait très bien à distance. On commence par un appel gratuit de 15 minutes, par téléphone, sur WhatsApp ou en visio. Je vous envoie ensuite une maquette à ouvrir sur votre téléphone, avec un devis sur mesure, et vous décidez si on continue.",
+        "I live in Sedan, in the French Ardennes, but a website works perfectly well remotely. We start with a free 15-minute call, by phone, on WhatsApp or by video. I then send you a mock-up to open on your phone, with a tailored quote, and you decide whether we go ahead."
+      )}</p>
+      <p>${t(
+        "Vous m'envoyez vos textes et vos photos quand ça vous arrange, on ajuste ensemble jusqu'à ce que le site vous plaise, puis je le mets en ligne. Le site et le nom de domaine sont à votre nom.",
+        "You send me your texts and photos when it suits you, we fine-tune together until you're happy with it, then I put it online. The website and the domain name are in your name."
+      )}</p>
+      <p>${t(
+        "Je n'affiche pas de prix, parce que chaque projet est différent : vous connaissez le montant exact avant que je commence. Le paiement se fait en deux fois, 30 % à la signature du devis et 70 % à la mise en ligne.",
+        "I don't list prices, because every project is different: you know the exact amount before I start. You pay in two instalments, 30% when you sign the quote and 70% when the site goes live."
+      )}</p>
+
+      <h2 id="questions">${t("Les questions qu'on me pose", "Questions people ask me")}</h2>
+      <div class="faq">
+        ${d.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n        ")}
+      </div>
+    </div>
+  </article>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">${d.cta}</h2>
+      <p class="sub">${d.ctaSub}</p>
+      <div class="direct">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+        <!--email_off--><a class="line" href="mailto:${EMAIL}">${ic.mail}<span>${EMAIL}</span></a><!--/email_off-->
+      </div>
+    </div>
+  </section>
+</main>
+
+${foot}
+
+<script src="/assets/js/vitrine.js?v=${V}"></script>
+</body>
+</html>
+`;
+}
+
 function naruklaPage(L) {
   const en = L === "en";
   const t = (fr, e) => (en ? e : fr);
@@ -1052,6 +1318,8 @@ export function buildFiche(id, lang) { return fin(lang, fichePage(id, lang)); }
 
 export function buildSedan(lang) { return fin(lang, sedanPage(lang)); }
 
+export function buildMetier(id, lang) { return fin(lang, metierPage(id, lang)); }
+
 export function buildNarukla(lang) { return fin(lang, naruklaPage(lang)); }
 
 export function buildAmitie(lang) { return fin(lang, amitiePage(lang)); }
@@ -1071,11 +1339,15 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), buildSedan(L));
     mkdirSync(new URL(NARUKLA[L].slice(1), root), { recursive: true });
     writeFileSync(new URL(NARUKLA[L].slice(1) + "index.html", root), buildNarukla(L));
+    for (const id of Object.keys(METIERS)) {
+      mkdirSync(new URL(METIERS[id][L].slice(1), root), { recursive: true });
+      writeFileSync(new URL(METIERS[id][L].slice(1) + "index.html", root), buildMetier(id, L));
+    }
     for (const id of Object.keys(FICHES)) {
       const dir = ficheUrl(id, L).slice(1);
       mkdirSync(new URL(dir, root), { recursive: true });
       writeFileSync(new URL(dir + "index.html", root), buildFiche(id, L));
     }
   }
-  console.log("Accueil, étude de cas Amitié Artisan, pages Sedan et Narukla, fiches projets (fr, en) générés.");
+  console.log("Accueil, étude de cas Amitié Artisan, pages Sedan, métiers et Narukla, fiches projets (fr, en) générés.");
 }

@@ -275,6 +275,24 @@ test("la page « Création de site internet à Sedan » est à jour, sans prix n
   }
 });
 
+test("les pages métiers (DJ, artisans) sont à jour, sans prix ni tiret long, avec leur FAQ, reliées depuis l'accueil et dans le sitemap", async () => {
+  const { buildMetier, METIERS } = await import("../tools/build-vitrine.mjs");
+  for (const id of Object.keys(METIERS)) for (const [lang, home] of [["fr", "index.html"], ["en", "en/index.html"]]) {
+    const file = METIERS[id][lang].slice(1) + "index.html", h = read(file);
+    assert.equal(h, buildMetier(id, lang), `${file} n'est pas à jour : lancer node tools/build-vitrine.mjs`);
+    assert.ok(!/[\u2014\u2013]/.test(h), `${file} : pas de tiret long`);
+    assert.ok(!/\d\s?(€|euros?)/i.test(h.replace(/<script[\s\S]*?<\/script>/g, "")), `${file} : aucun prix affiché`);
+    assert.match(h, /"FAQPage"/, `${file} : FAQ non balisée`);
+    const ld = JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const faq = ld["@graph"].find((n) => n["@type"] === "FAQPage");
+    assert.equal(faq.mainEntity.length, (h.match(/<details>/g) || []).length, `${file} : la FAQ balisée doit être celle affichée`);
+    for (const img of h.match(/<img\b[^>]*>/g) || []) assert.match(img, /\salt="[^"]+"/, `${file} : image sans alt`);
+    for (const m of h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) assert.ok(exists(m[1]), `${file} : fichier manquant ${m[1]}`);
+    assert.ok(read(home).includes(`href="${METIERS[id][lang]}"`), `${home} : lien vers ${METIERS[id][lang]} manquant`);
+    assert.ok(read("sitemap.xml").includes(`<loc>https://jimmybomy.fr${METIERS[id][lang]}</loc>`), `sitemap : ${METIERS[id][lang]} manquant`);
+  }
+});
+
 test("la page Narukla est à jour, sans prix ni tiret long, reliée depuis l'accueil et dans le sitemap", async () => {
   const { buildNarukla, NARUKLA } = await import("../tools/build-vitrine.mjs");
   for (const [lang, home] of [["fr", "index.html"], ["en", "en/index.html"]]) {
@@ -297,7 +315,7 @@ test("en français, la ponctuation haute ne passe jamais seule à la ligne", asy
   const { typoFr } = await import("../tools/build-vitrine.mjs");
   assert.equal(typoFr('<p class="a:b">Vos projets ! Prix : « oui » ?</p><script>a ? b : c</script>'),
     '<p class="a:b">Vos projets\u202F! Prix\u00A0: «\u202Foui\u202F» ?</p><script>a ? b : c</script>'.replace("» ?", "»\u202F?"));
-  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "creation-site-internet-sedan/index.html", "narukla/index.html"]) {
+  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "creation-site-internet-sedan/index.html", "narukla/index.html", "creation-site-internet-dj/index.html", "creation-site-internet-artisan/index.html"]) {
     const txt = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>/g, "");
     assert.ok(!/ [!?;:»]|« /.test(txt), `${f} : espace sécable avant une ponctuation`);
   }

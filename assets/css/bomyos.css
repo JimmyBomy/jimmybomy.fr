@@ -487,6 +487,8 @@ body{font-family:var(--ft);letter-spacing:-.005em;background:#0b0b12}
   box-shadow:var(--lift),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.06);
 }
 .cmdk-box,.dwidget,.cc-tile,.cc-bright,.lock .l-notif,.widget,.msearch,.btn.ghost{position:relative}
+.btn.ghost{-webkit-backdrop-filter:none;backdrop-filter:none}
+.win .btn:hover{transform:none}
 .win::before,.dock::before,.ctx::before,.cmdk-box::before,.osnotif::before,.dwidget::before,.cc-tile::before,.cc-bright::before,.lock .l-notif::before,.hint::before,.widget::before,.mdock::before,.btn.ghost::before{
   content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:3;
   background:var(--rim);

@@ -1,0 +1,43 @@
+name: Sauvegarde VPS (copie hors serveur)
+
+# Chaque nuit, emporte la dernière sauvegarde chiffrée du VPS (faite à 3 h 15 par sauvegarde-vps.timer)
+# et la garde 30 jours comme artefact. Chiffrée avec age : sans la clé privée de Jimmy, elle est illisible.
+# Restaurer : télécharger l'artefact, puis  age -d -i cle-sauvegardes-vps.txt vps-AAAA-MM-JJ.tar.age | tar -xf -
+on:
+  schedule:
+    - cron: '50 2 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  copie:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Récupérer la dernière sauvegarde
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          NOM=$(ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes "root@$VPS_HOST" 'ls -1 /var/backups/vps/vps-*.tar.age | sort | tail -1')
+          mkdir -p copie
+          ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes "root@$VPS_HOST" "cat $NOM" > "copie/$(basename "$NOM")"
+          ls -la copie
+          AGE=$(( $(date +%s) - $(date -d "$(basename "$NOM" .tar.age | sed 's/^vps-//')" +%s) ))
+          [ "$AGE" -lt 172800 ] || { echo "::error::la dernière sauvegarde a plus de 2 jours"; exit 1; }
+          head -c 30 "copie/$(basename "$NOM")" | grep -q 'age-encryption.org' || { echo "::error::fichier non chiffré ?"; exit 1; }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sauvegarde-vps-${{ github.run_id }}
+          path: copie/
+          retention-days: 30
+          compression-level: 0

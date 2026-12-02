@@ -26,7 +26,7 @@ cd /
 tar -czf "$tmp/donnees.tar.gz" \
   --exclude='*/node_modules' --exclude='*/venv' --exclude='*/.venv' --exclude='*/.git' --exclude='*/.cache' --exclude='*/.npm' \
   --exclude='*.sqlite' --exclude='*.sqlite-wal' --exclude='*.sqlite-shm' --exclude='*.db' \
-  --exclude='home/jimmy/store-build' --exclude='home/jimmy/bot-rollback-deps' --exclude='home/*/.pm2/logs' \
+  --exclude='home/jimmy/store-build' --exclude='home/jimmy/jimmyxe-filtre-ia/modele-precedent' --exclude='home/jimmy/bot-rollback-deps' --exclude='home/*/.pm2/logs' \
   --exclude='var/www/ou-part-mon-plein/data/sauvegardes' --exclude='*/huggingface' --exclude='*.safetensors' --exclude='*.bin' --exclude='*.pt' \
   --ignore-failed-read --warning=no-file-changed --warning=no-file-ignored \
   etc var/lib/caboche var/lib/samiria var/spool/cron home root/.ssh root/demenagement \

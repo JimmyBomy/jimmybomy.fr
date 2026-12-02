@@ -1,7 +1,7 @@
 name: Déménagement VPS
 
 # Se lance à chaque envoi sur la branche demenagement-vps : le fichier .github/demenagement-etape dit quoi faire.
-# Secrets : VPS_HOST (ancien serveur), NOUVEAU_VPS_HOST (nouveau serveur), VPS_SSH_KEY (même clé pour les deux).
+# Secrets : VPS_HOST (ancien serveur), VPS_SSH_KEY (même clé pour les deux). Adresse du nouveau : .github/nouveau-vps.age (chiffrée).
 on:
   push:
     branches: [demenagement-vps]
@@ -31,15 +31,18 @@ jobs:
       - name: Étape
         env:
           VPS_HOST: ${{ secrets.VPS_HOST }}
-          NEW_HOST: ${{ secrets.NOUVEAU_VPS_HOST }}
         run: |
           set -euo pipefail
+          # adresse du nouveau serveur chiffrée pour la clé SSH des Actions (dépôt public, Cloudflare la cache)
+          command -v age >/dev/null || sudo apt-get install -y -q age >/dev/null
+          NEW_HOST=$(age -d -i ~/.ssh/deploy_key .github/nouveau-vps.age)
+          echo "::add-mask::$NEW_HOST"
           ETAPE=$(tr -d ' \r\n' < .github/demenagement-etape)
           echo "Étape : $ETAPE"
           CERT=$(base64 -w0 .github/scripts/charge-vps-cert.pem)
           ancien() { ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
             ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes -o ServerAliveInterval=30 "root@$VPS_HOST" "$@"; }
-          nouveau() { [ -n "$NEW_HOST" ] || { echo "::error::secret NOUVEAU_VPS_HOST absent"; exit 1; }
+          nouveau() { [ -n "$NEW_HOST" ] || { echo "::error::adresse du nouveau serveur absente"; exit 1; }
             local p; for p in 37882 22; do timeout 5 bash -c "</dev/tcp/$NEW_HOST/$p" 2>/dev/null && break; done
             ssh-keyscan -p "$p" "$NEW_HOST" >> ~/.ssh/known_hosts 2>/dev/null
             ssh -i ~/.ssh/deploy_key -p "$p" -o BatchMode=yes -o ServerAliveInterval=30 "root@$NEW_HOST" "$@"; }

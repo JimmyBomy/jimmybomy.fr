@@ -47,22 +47,23 @@ b{font-weight:600;color:var(--ink)}
 .burger{display:none;width:42px;height:42px;border-radius:8px;background:rgba(255,255,255,.07);border:0;place-items:center;cursor:pointer}
 
 /* héros */
-.hero{position:relative;padding:calc(var(--toph) + 72px) 0 110px;overflow:hidden;isolation:isolate}
+.hero{position:relative;padding:calc(var(--toph) + 44px) 0 90px;overflow:hidden;isolation:isolate}
 .hero-bg{position:absolute;inset:0;z-index:-1;background:url("/assets/wall/meandres.jpg") center/cover no-repeat}
 .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,24,.92) 0%,rgba(7,8,24,.72) 45%,rgba(7,8,24,.25) 100%),linear-gradient(180deg,rgba(7,8,24,0) 60%,var(--bg) 100%)}
 .hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:52px;align-items:center}
-.hero h1{font-size:clamp(36px,4.5vw,58px);margin:0 0 20px}
+.hero h1{font-size:clamp(34px,3.7vw,52px);margin:0 0 18px}
 .lede{font-size:clamp(17px,1.5vw,19px);color:#c9cbd9;max-width:36em}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0 22px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
 .proof{font-size:14.5px;color:var(--muted)}
-.hero-art{position:relative;aspect-ratio:1.18;min-height:0}
+.hero-art{position:relative;display:flex;flex-direction:column;min-height:0}
 .frame{border-radius:14px;overflow:hidden;background:#101226;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 70px -20px rgba(0,0,0,.7)}
 .frame-bar{height:30px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
 .frame-url{font-size:11.5px;color:var(--muted);padding:3px 14px;border-radius:7px;background:rgba(255,255,255,.06);letter-spacing:.01em}
 .frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-.hero-art .frame{position:absolute;width:82%}
-.f-back{right:0;top:0}
-.f-front{left:0;bottom:0}
+/* deux aperçus en escalier : celui du dessous ne cache que le bas de l'autre */
+.hero-art .frame{position:relative;width:76%}
+.f-back{align-self:flex-start}
+.f-front{align-self:flex-end;margin-top:-7%;z-index:1}
 
 /* sections */
 .sec{padding:110px 0}
@@ -344,11 +345,11 @@ b{font-weight:600;color:var(--ink)}
 .promise-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
 
 /* haut de page : photo et ligne de confiance */
-.hero-me{display:flex;align-items:center;gap:14px;margin-top:26px}
+.hero-me{display:flex;align-items:center;gap:14px;margin-top:18px}
 .hero-me img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line2);flex:none}
 .hero-me p{font-size:15px;color:var(--muted);line-height:1.45}
 .hero-me b{display:block;color:var(--ink);font-weight:600}
-.hero-me + .proof{margin-top:14px}
+.hero-me + .proof{margin-top:12px}
 /* projets perso : une ligne, le reste dans BomyOS */
 .perso{margin-top:90px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);font-size:16px;max-width:52em}
 .perso a{color:var(--ink);border-bottom:1px solid var(--line2)}
@@ -363,3 +364,10 @@ b{font-weight:600;color:var(--ink)}
 .audit b{color:var(--ink)}
 .direct-mail{margin-top:18px}
 .opt{font-weight:400;color:var(--muted)}
+/* écrans d'ordinateur peu hauts : tout le haut de page reste visible sans défiler */
+@media (min-width:1000px) and (max-height:800px){
+  .hero{padding-top:calc(var(--toph) + 28px)}
+  .hero h1{font-size:clamp(34px,3.2vw,46px);margin-bottom:14px}
+  .lede{font-size:17px}
+  .ctas{margin:20px 0 14px}
+}

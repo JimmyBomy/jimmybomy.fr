@@ -205,6 +205,7 @@ window.BOMY_EN = {
   "Le jeu":"The game","Plus de 700 questions à réponse libre dans 16 thèmes, des Ardennes au jeu vidéo. Le serveur accepte les petites fautes de frappe et répond « Presque ! » quand on est tout près. Le plus rapide marque le plus de points.":"Over 700 open-answer questions across 16 themes, from the Ardennes to video games. The server accepts small typos and says “Almost!” when you are very close. The fastest player scores the most points.",
   "Node.js et TypeScript côté serveur, Socket.IO pour le temps réel. Le serveur est autoritaire : il garde l'état de chaque salon, vérifie chaque message reçu et décide seul des points, donc on ne peut pas tricher depuis son navigateur.":"Node.js and TypeScript on the server, Socket.IO for real time. The server is authoritative: it keeps the state of every room, checks every message it receives and alone decides the points, so nobody can cheat from their browser.",
   "Tests et mise en ligne":"Tests and hosting","Tests Vitest pour la logique du jeu et le réseau. Le jeu tourne sur mon serveur : nginx avec WebSocket, service systemd qui redémarre tout seul, Cloudflare devant.":"Vitest tests for the game logic and the network. The game runs on my own server: nginx with WebSocket, a systemd service that restarts on its own, Cloudflare in front.",
+  "Joyeuses fêtes ❄ Pour arrêter la neige :":"Happy holidays ❄ To stop the snow:",
   "Jouer":"Play","Code":"Code","Caboche (jeu)":"Caboche (game)","Temps réel":"Real time","Serveur autoritaire":"Authoritative server",
 };
 (function () {

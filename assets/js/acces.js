@@ -5,18 +5,19 @@
   var KEY = "jb-acces", root = document.documentElement;
   var SIZES = [0.9, 1, 1.15, 1.3, 1.5];
   var OPTS = ["contrast", "font", "spacing", "links", "still", "cursor"];
+  if (root.classList.contains("noel")) OPTS.push("nosnow");
   var en = /^en/i.test(root.lang || "");
   var T = en ? {
     btn: "Accessibility", title: "Accessibility", close: "Close", size: "Text size",
     smaller: "Smaller text", bigger: "Larger text", sizes: ["Small", "Normal", "Large", "Very large", "Largest"],
     contrast: "High contrast", font: "Easy-to-read font", spacing: "More space between lines and letters",
-    links: "Underline links", still: "Stop animations", cursor: "Large cursor",
+    links: "Underline links", still: "Stop animations", cursor: "Large cursor", nosnow: "Stop the snow",
     reset: "Reset all", saved: "Saved on this device."
   } : {
     btn: "Accessibilité", title: "Accessibilité", close: "Fermer", size: "Taille du texte",
     smaller: "Réduire le texte", bigger: "Agrandir le texte", sizes: ["Petite", "Normale", "Grande", "Très grande", "Maximale"],
     contrast: "Contraste élevé", font: "Police très lisible", spacing: "Espacer les lignes et les lettres",
-    links: "Souligner les liens", still: "Arrêter les animations", cursor: "Grand curseur",
+    links: "Souligner les liens", still: "Arrêter les animations", cursor: "Grand curseur", nosnow: "Arrêter la neige",
     reset: "Tout réinitialiser", saved: "Mémorisé sur cet appareil."
   };
 
@@ -32,7 +33,7 @@
   }
   function save() {
     try {
-      var used = state.size !== 1 || OPTS.some(function (k) { return state[k]; });
+      var used = state.size !== 1 || Object.keys(state).some(function (k) { return k !== "size" && state[k]; });
       if (used) localStorage.setItem(KEY, JSON.stringify(state)); else localStorage.removeItem(KEY);
     } catch (e) {}
   }

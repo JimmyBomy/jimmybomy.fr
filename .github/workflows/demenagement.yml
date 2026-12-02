@@ -1,0 +1,52 @@
+name: Déménagement VPS
+
+# Se lance à chaque envoi sur la branche demenagement-vps : le fichier .github/demenagement-etape dit quoi faire.
+# Secrets : VPS_HOST (ancien serveur), NOUVEAU_VPS_HOST (nouveau serveur), VPS_SSH_KEY (même clé pour les deux).
+on:
+  push:
+    branches: [demenagement-vps]
+    paths: [.github/demenagement-etape]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  etape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer la clé
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "Clé publique à coller dans /root/.ssh/authorized_keys du nouveau serveur :"
+          ssh-keygen -y -f ~/.ssh/deploy_key | awk '{print $1, $2, "github-actions-jimmybomy"}'
+      - name: Étape
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          NEW_HOST: ${{ secrets.NOUVEAU_VPS_HOST }}
+        run: |
+          set -euo pipefail
+          ETAPE=$(tr -d ' \r\n' < .github/demenagement-etape)
+          echo "Étape : $ETAPE"
+          CERT=$(base64 -w0 .github/scripts/charge-vps-cert.pem)
+          ancien() { ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes -o ServerAliveInterval=30 "root@$VPS_HOST" "$@"; }
+          nouveau() { [ -n "$NEW_HOST" ] || { echo "::error::secret NOUVEAU_VPS_HOST absent"; exit 1; }
+            local p; for p in 37882 22; do timeout 5 bash -c "</dev/tcp/$NEW_HOST/$p" 2>/dev/null && break; done
+            ssh-keyscan -p "$p" "$NEW_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            ssh -i ~/.ssh/deploy_key -p "$p" -o BatchMode=yes -o ServerAliveInterval=30 "root@$NEW_HOST" "$@"; }
+          case "$ETAPE" in
+            inventaire)
+              ancien "bash -s -- inventaire $CERT" < .github/scripts/demenagement.sh
+              nouveau "bash -s -- etat" < .github/scripts/demenagement.sh || echo "::warning::nouveau serveur pas encore joignable avec la clé" ;;
+            etat) nouveau "bash -s -- etat" < .github/scripts/demenagement.sh ;;
+            *) echo "::error::étape inconnue"; exit 1 ;;
+          esac

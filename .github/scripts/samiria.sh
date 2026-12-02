@@ -19,6 +19,13 @@ diagnostic() {
   echo "=== Clé de déploiement ==="; [ -f "$KEY.pub" ] && cat "$KEY.pub" || echo "pas encore créée"
   echo "=== DNS ==="; getent hosts samiria.jimmybomy.fr || echo "samiria.jimmybomy.fr ne résout pas encore"
   echo "=== Disque et mémoire ==="; df -h / | tail -1; free -m | head -2
+  echo "=== HTTPS local ==="; curl -sk --resolve samiria.jimmybomy.fr:443:127.0.0.1 -o /dev/null -w '%{http_code}\n' https://samiria.jimmybomy.fr/ || true
+  # Dépôt public : seulement les arrêts/démarrages et les erreurs, textes entre guillemets masqués.
+  echo "=== Journal (arrêts et erreurs, 4 h) ==="
+  journalctl -u samiria --since "-4h" --no-pager -o short-iso 2>/dev/null \
+    | grep -E 'Error|error|    at |exited|Failed|Started|Stopping|Stopped|status=|killed|oom|heap' \
+    | sed -E "s/\"[^\"]*\"/\"…\"/g; s/'[^']*'/'…'/g" | tail -n 60 || true
+  echo "=== OOM noyau ==="; journalctl -k --since "-4h" --no-pager 2>/dev/null | grep -i -E 'out of memory|oom-kill' | tail -n 5 || true
 }
 
 node22() {

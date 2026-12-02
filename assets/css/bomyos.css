@@ -753,7 +753,7 @@ body.intro-out .mdock{animation:inUp .75s cubic-bezier(.2,.9,.25,1) .2s backward
 .st-shots{position:relative;aspect-ratio:16/10;background:#14141a}
 .st-shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .55s ease}
 .st-shots img.on{opacity:1}
-.st-phone{position:absolute;right:-4%;bottom:-9%;width:24%;height:auto;border-radius:clamp(10px,2cqi,18px);border:3px solid #0b0b10;box-shadow:0 22px 44px -16px rgba(0,0,0,.85);opacity:0;transform:translateY(22px) scale(.94);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+.st-phone{position:absolute;right:-4%;bottom:-9%;width:24%;height:auto;border-radius:clamp(14px,3.4cqi,28px);border:clamp(3px,.7cqi,6px) solid #0b0b10;padding-top:clamp(6px,1.5cqi,12px);background:#15325a;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 22px 44px -16px rgba(0,0,0,.85);opacity:0;transform:translateY(22px) scale(.94);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
 .st-pin.ph .st-phone{opacity:1;transform:none}
 .st-steps{display:flex;gap:6px;justify-content:center}
 .st-steps i{width:16px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);transition:background .3s ease,width .3s ease}
@@ -778,7 +778,7 @@ body.intro-out .mdock{animation:inUp .75s cubic-bezier(.2,.9,.25,1) .2s backward
 @container story (max-width:640px){
   .st-scene{grid-template-columns:minmax(0,1fr);gap:0;margin:22px 0 0}
   .st-pin{height:auto;top:calc(var(--st-top) + 8px);z-index:2;gap:10px;margin:0 -8px;padding:8px 8px 10px;border-radius:20px;background:var(--st-bg);box-shadow:0 22px 26px -18px rgba(0,0,0,.9)}
-  .st-phone{right:3%;bottom:-6%;width:21%;border-width:2px}
+  .st-phone{right:3%;bottom:-6%;width:21%}
   .st-ch{min-height:calc(var(--st-vh)*.46)}
   .st-ch:first-child{min-height:calc(var(--st-vh)*.34);justify-content:flex-end;padding-bottom:calc(var(--st-vh)*.06)}
 }

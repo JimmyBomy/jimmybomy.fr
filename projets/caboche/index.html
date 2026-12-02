@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Caboche : Jeu multijoueur en direct, Node.js · Jimmy Bomy</title>
+<meta name="description" content="Caboche, c'est un jeu de culture générale multijoueur en direct, à faire entre potes. On crée un salon, on partage un code de 4 lettres ou le lien, et…" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#05060a" />
+<link rel="canonical" href="https://jimmybomy.fr/projets/caboche/" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/projets/caboche/" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/projets/caboche/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jimmy Bomy" />
+<meta property="og:url" content="https://jimmybomy.fr/projets/caboche/" />
+<meta property="og:title" content="Caboche" />
+<meta property="og:description" content="Un quiz de culture générale qu'on lance en deux secondes avec ses potes, en direct, sans compte." />
+<meta property="og:image" content="https://jimmybomy.fr/assets/shots/caboche.webp" />
+<meta property="og:image:alt" content="Partie de Caboche en cours : la question « Quelle chaîne de fast-food a un grand M jaune pour logo ? » du thème Marques et logos, le champ de réponse et le classement de quatre joueurs, Jimmy, Léa, Tony et Fanny" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Caboche" />
+<meta name="twitter:description" content="Un quiz de culture générale qu'on lance en deux secondes avec ses potes, en direct, sans compte." />
+<meta name="twitter:image" content="https://jimmybomy.fr/assets/shots/caboche.webp" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/legal.css?v=1" />
+<style>
+.win{max-width:980px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:100px;background:var(--acc);color:#0a0b0e;font:600 14px "Space Grotesk",system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--glass-brd)}.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.hook{font-size:17px;color:var(--ink);margin-bottom:4px}
+.shot{display:block;margin-top:18px;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)}
+.shot img{display:block;width:100%;height:auto}
+.gacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.demo{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid rgba(198,255,78,.35);background:rgba(198,255,78,.06);font-size:14.5px}
+.kpi{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0!important;padding:0!important}
+.kpi li{margin:0!important;color:var(--muted)}.kpi b{color:var(--ink);font-size:20px;margin-right:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--glass-brd);padding:5px 11px;border-radius:100px}
+@media(max-width:720px){.gacts .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a id="back" href="/#perso">‹ Accueil</a><span class="sp"></span>
+  <a class="lnk" href="/#projets">Projets</a>
+  <a class="lnk" href="/#contact">Contact</a>
+</nav>
+<script>
+(function(){var a=document.getElementById("back"),r,p="";try{r=new URL(document.referrer)}catch(e){r=null}
+var same=r&&r.origin===location.origin;if(same)p=r.pathname;
+if(same&&/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
+a.addEventListener("click",function(e){if(same&&history.length>1){e.preventDefault();history.back()}});})();
+</script>
+<main class="win">
+  <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">Caboche</div></div>
+  <div class="win-body">
+    <article class="legal-doc">
+      <div class="h-eyebrow">Jeu multijoueur en direct · Node.js</div>
+      <h1>Caboche</h1>
+      <p class="hook">Un quiz de culture générale qu'on lance en deux secondes avec ses potes, en direct, sans compte.</p>
+      <a class="shot" href="https://caboche.jimmybomy.fr" target="_blank" rel="noopener"><img src="/assets/shots/caboche.webp" alt="Partie de Caboche en cours : la question « Quelle chaîne de fast-food a un grand M jaune pour logo ? » du thème Marques et logos, le champ de réponse et le classement de quatre joueurs, Jimmy, Léa, Tony et Fanny" width="960" height="600"></a>
+      <div class="gacts">
+        <a class="btn" href="https://caboche.jimmybomy.fr" target="_blank" rel="noopener">Jouer <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a> <a class="btn ghost" href="https://github.com/JimmyBomy/caboche" target="_blank" rel="noopener">Code</a>
+      </div>
+      <p class="gnote" style="font-size:12.5px;color:var(--dim);margin-top:10px">S'ouvre dans un nouvel onglet : ferme-le pour revenir ici.</p>
+
+      <h2>Le projet</h2>
+      <p>Caboche, c'est un jeu de culture générale multijoueur en direct, à faire entre potes. On crée un salon, on partage un code de 4 lettres ou le lien, et tout le monde joue en même temps, sans créer de compte, sur PC comme sur téléphone. Plus de 700 questions dans 16 thèmes, et on tape sa réponse au clavier.</p>
+      <div class="tags"><span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Socket.IO</span><span class="tag">Temps réel</span><span class="tag">Serveur autoritaire</span><span class="tag">Vitest</span><span class="tag">Développement assisté par IA</span></div>
+      <h2>L'idée</h2>
+      <p>Je voulais un quiz à lancer en soirée ou en stream sans faire installer quoi que ce soit : un lien dans Discord, un pseudo, et c'est parti.</p>
+      <h2>Le jeu</h2>
+      <p>Plus de 700 questions à réponse libre dans 16 thèmes, des Ardennes au jeu vidéo. Le serveur accepte les petites fautes de frappe et répond « Presque ! » quand on est tout près. Le plus rapide marque le plus de points.</p>
+      <h2>Sous le capot</h2>
+      <p>Node.js et TypeScript côté serveur, Socket.IO pour le temps réel. Le serveur est autoritaire : il garde l'état de chaque salon, vérifie chaque message reçu et décide seul des points, donc on ne peut pas tricher depuis son navigateur.</p>
+      <h2>Tests et mise en ligne</h2>
+      <p>Tests Vitest pour la logique du jeu et le réseau. Le jeu tourne sur mon serveur : nginx avec WebSocket, service systemd qui redémarre tout seul, Cloudflare devant.</p>
+
+      <h2>Fiche</h2>
+      <dl><dt>Rôle</dt><dd>Game design, conception &amp; tests · développement assisté par IA</dd><dt>Année</dt><dd>2026</dd><dt>Contexte</dt><dd>Projet personnel · open source</dd></dl>
+      <p class="upd"><a href="/#perso">Retour à l'accueil</a> · <a href="/bomyos/#projet-caboche">Voir dans le portfolio BomyOS</a> · <a href="/en/projets/caboche/" hreflang="en">English version</a></p>
+    </article>
+  </div>
+</main>
+<p class="foot">© Jimmy Bomy · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
+</body>
+</html>

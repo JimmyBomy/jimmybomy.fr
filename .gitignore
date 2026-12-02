@@ -21,4 +21,7 @@ projets/*
 # … et la page projet du jeu Mandibules (le jeu lui-même est dans jeux/)
 !projets/mandibules/
 !projets/samiria/
+!projets/oupartmonplein/
+!projets/caboche/
+!projets/la-fournee/
 !cv-jimmy-bomy.pdf

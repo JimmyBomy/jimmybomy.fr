@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Où part mon plein ? : Site d'information, Node.js · Jimmy Bomy</title>
+<meta name="description" content="Où part mon plein montre ce que contient le prix d'un plein : taxes, carburant, transport et station, calculés depuis les chiffres publics. Le site donne…" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#05060a" />
+<link rel="canonical" href="https://jimmybomy.fr/projets/oupartmonplein/" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/projets/oupartmonplein/" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/projets/oupartmonplein/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jimmy Bomy" />
+<meta property="og:url" content="https://jimmybomy.fr/projets/oupartmonplein/" />
+<meta property="og:title" content="Où part mon plein ?" />
+<meta property="og:description" content="Ce que contient vraiment le prix d'un plein, d'après les chiffres officiels, et les stations les moins chères près de chez toi." />
+<meta property="og:image" content="https://jimmybomy.fr/assets/shots/oupartmonplein.jpg" />
+<meta property="og:image:alt" content="Où part mon plein ? : la page d'accueil" />
+<meta property="og:locale" content="fr_FR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Où part mon plein ?" />
+<meta name="twitter:description" content="Ce que contient vraiment le prix d'un plein, d'après les chiffres officiels, et les stations les moins chères près de chez toi." />
+<meta name="twitter:image" content="https://jimmybomy.fr/assets/shots/oupartmonplein.jpg" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/legal.css?v=1" />
+<style>
+.win{max-width:980px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 20px;border-radius:100px;background:var(--acc);color:#0a0b0e;font:600 14px "Space Grotesk",system-ui,sans-serif;border:0;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--glass-brd)}.btn.ghost:hover{background:rgba(255,255,255,.06)}
+.hook{font-size:17px;color:var(--ink);margin-bottom:4px}
+.shot{display:block;margin-top:18px;border-radius:12px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.12)}
+.shot img{display:block;width:100%;height:auto}
+.gacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.demo{margin-top:14px;padding:12px 16px;border-radius:12px;border:1px solid rgba(198,255,78,.35);background:rgba(198,255,78,.06);font-size:14.5px}
+.kpi{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:22px 0 0!important;padding:0!important}
+.kpi li{margin:0!important;color:var(--muted)}.kpi b{color:var(--ink);font-size:20px;margin-right:4px}
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+.tag{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);border:1px solid var(--glass-brd);padding:5px 11px;border-radius:100px}
+@media(max-width:720px){.gacts .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a id="back" href="/#perso">‹ Accueil</a><span class="sp"></span>
+  <a class="lnk" href="/#projets">Projets</a>
+  <a class="lnk" href="/#contact">Contact</a>
+</nav>
+<script>
+(function(){var a=document.getElementById("back"),r,p="";try{r=new URL(document.referrer)}catch(e){r=null}
+var same=r&&r.origin===location.origin;if(same)p=r.pathname;
+if(same&&/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
+a.addEventListener("click",function(e){if(same&&history.length>1){e.preventDefault();history.back()}});})();
+</script>
+<main class="win">
+  <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">Où part mon plein ?</div></div>
+  <div class="win-body">
+    <article class="legal-doc">
+      <div class="h-eyebrow">Site d'information · Node.js</div>
+      <h1>Où part mon plein ?</h1>
+      <p class="hook">Ce que contient vraiment le prix d'un plein, d'après les chiffres officiels, et les stations les moins chères près de chez toi.</p>
+      <a class="shot" href="https://oupartmonplein.fr" target="_blank" rel="noopener"><img src="/assets/shots/oupartmonplein.jpg" alt="Où part mon plein ? : la page d'accueil" width="960" height="600"></a>
+      <div class="gacts">
+        <a class="btn" href="https://oupartmonplein.fr" target="_blank" rel="noopener">Voir le site <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      </div>
+      <p class="gnote" style="font-size:12.5px;color:var(--dim);margin-top:10px">S'ouvre dans un nouvel onglet : ferme-le pour revenir ici.</p>
+      <ul class="kpi"><li><b>9 800</b> stations suivies</li><li><b>988</b> pages ville</li><li><b>139</b> tests automatiques</li></ul>
+
+      <h2>Le projet</h2>
+      <p>Où part mon plein montre ce que contient le prix d'un plein : taxes, carburant, transport et station, calculés depuis les chiffres publics. Le site donne aussi les stations les moins chères de 988 villes, la carte des pénuries par département et l'évolution des prix en France et en Europe. Il se met à jour tout seul, toutes les 10 minutes.</p>
+      <div class="tags"><span class="tag">Node.js 24</span><span class="tag">Express</span><span class="tag">SQLite</span><span class="tag">JavaScript sans framework</span><span class="tag">Données publiques</span><span class="tag">Accessibilité</span><span class="tag">Tests &amp; CI</span></div>
+      <h2>Ce que fait le site</h2>
+      <p>On entre le prix payé à la pompe et le site le découpe : TVA, accise, prix du carburant sur les marchés, puis transport et marge de la station. Chaque chiffre affiche sa source et son statut (officiel ou déduit), et le site ne prend pas parti.</p>
+      <h2>Les données</h2>
+      <p>Le flux officiel des prix (9 800 stations) est relu toutes les 10 minutes, avec un flux de secours si le premier tombe. Les notes de la DGEC et le bulletin pétrolier européen sont lus chaque semaine, et un nouveau taux de taxe n'est appliqué qu'après deux semaines de chiffres concordants.</p>
+      <h2>Sous le capot</h2>
+      <p>Node.js 24 et Express, base SQLite intégrée à Node, JavaScript sans framework côté navigateur. Les pages sont rendues par le serveur et restent lisibles sans JavaScript : 9 800 pages station, 988 pages ville, 96 pages département et un récit des prix écrit chaque lundi depuis les données.</p>
+      <h2>Un site qui tourne seul</h2>
+      <p>Tâches planifiées avec pm2, chien de garde qui relance le site, sauvegardes chiffrées chaque nuit copiées hors du serveur, surveillance par GitHub Actions. Mesure d'audience maison sans cookie, et 139 tests automatiques avant chaque mise en ligne.</p>
+
+      <h2>Fiche</h2>
+      <dl><dt>Rôle</dt><dd>Conception, développement et hébergement · développé avec l'aide de l'IA</dd><dt>Année</dt><dd>2026</dd><dt>Contexte</dt><dd>Projet personnel · site indépendant</dd></dl>
+      <p class="upd"><a href="/#perso">Retour à l'accueil</a> · <a href="/bomyos/#projet-oupartmonplein">Voir dans le portfolio BomyOS</a> · <a href="/en/projets/oupartmonplein/" hreflang="en">English version</a></p>
+    </article>
+  </div>
+</main>
+<p class="foot">© Jimmy Bomy · <a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a></p>
+</body>
+</html>

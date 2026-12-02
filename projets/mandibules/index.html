@@ -57,10 +57,16 @@
 </head>
 <body>
 <nav class="topbar" aria-label="Navigation">
-  <a href="/bomyos/#projets">‹ BomyOS</a><span class="sp"></span>
+  <a id="back" href="/#projets">‹ Accueil</a><span class="sp"></span>
   <a class="lnk" href="/#projets">Projets</a>
   <a class="lnk" href="/#contact">Contact</a>
 </nav>
+<script>
+(function(){var a=document.getElementById("back"),r;try{r=new URL(document.referrer)}catch(e){return}
+if(r.origin!==location.origin)return;var p=r.pathname;
+if(/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
+else if(/^\/en\//.test(p)){a.href="/en/#projets";a.textContent="\u2039 Home"}})();
+</script>
 <main class="win">
   <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">Mandibules.app</div></div>
   <div class="win-body">

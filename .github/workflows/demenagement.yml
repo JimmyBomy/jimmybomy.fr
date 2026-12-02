@@ -83,7 +83,9 @@ jobs:
             samiria-restaurer)
               envoyer_script
               ancien "bash /root/demenagement.sh samiria-export" | nouveau "bash /root/demenagement.sh samiria-restaurer" ;;
-            samiria-maj) nouveau "bash -s -- mettre-a-jour" < .github/scripts/samiria.sh ;;
+            samiria-maj)
+              nouveau "grep -q '^github.com ' /srv/samiria/.ssh/known_hosts 2>/dev/null || ssh-keyscan -t ed25519 github.com 2>/dev/null | runuser -u samiria -- tee -a /srv/samiria/.ssh/known_hosts >/dev/null; ls -la /srv/samiria/.ssh | awk '{print \$1, \$3, \$NF}'"
+              nouveau "bash -s -- mettre-a-jour" < .github/scripts/samiria.sh ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

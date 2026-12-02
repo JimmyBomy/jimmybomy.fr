@@ -91,6 +91,7 @@ jobs:
               nouveau "cd /srv/samiria/app && runuser -u samiria -- env HOME=/srv/samiria GIT_SSH_COMMAND='ssh -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/srv/samiria/.ssh/known_hosts' git ls-remote origin HEAD 2>&1 | tail -3" ;;
             samiria-pari) nouveau "bash -s" < .github/scripts/samiria-pari.sh ;;
             samiria-pari-ancien) ancien "node -e 'const s=JSON.parse(require(\"fs\").readFileSync(\"/var/lib/samiria/samiria.json\",\"utf8\"));const ps=Array.isArray(s.players)?s.players:Object.values(s.players||{});console.log(\"mises en cours dans la sauvegarde 23 h 01 :\",ps.flatMap((p,i)=>(p.paris||[]).map(b=>\"joueur n°\"+i+\" \"+b.stake+\" €\")).join(\", \")||\"aucune\")'" ;;
+            samiria-sauvegarde) nouveau "systemctl start samiria-sauvegarde.service; systemctl is-active samiria-sauvegarde.timer; systemctl list-timers samiria-sauvegarde.timer --no-pager | head -2; journalctl -u samiria-sauvegarde --since '-10min' --no-pager -o cat | tail -n 15" ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

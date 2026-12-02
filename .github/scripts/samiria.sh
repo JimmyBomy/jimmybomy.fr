@@ -65,6 +65,20 @@ cle() {
   fi
 }
 
+# Met la config nginx du jeu à jour ; si nginx la refuse, l'ancienne est remise telle quelle.
+nginx_maj() {
+  [ -f "$APP/deploy/nginx-samiria.conf" ] || return 0
+  if cmp -s "$APP/deploy/nginx-samiria.conf" "$SITE"; then echo "nginx : config déjà à jour"; return 0; fi
+  cp -a "$SITE" "$SITE.avant" 2>/dev/null || true
+  install -m 644 "$APP/deploy/nginx-samiria.conf" "$SITE"
+  if nginx -t 2>&1 | tail -2; [ "${PIPESTATUS[0]}" -eq 0 ]; then
+    systemctl reload nginx && echo "nginx : config mise à jour et rechargée"
+  else
+    [ -f "$SITE.avant" ] && mv -f "$SITE.avant" "$SITE"
+    echo "::warning::nginx refuse la nouvelle config : l'ancienne est remise, rien n'est rechargé"
+  fi
+}
+
 installer() {
   if ss -ltn | grep -q ":$PORT " && ! systemctl is-active -q samiria; then
     echo "::error::le port $PORT est déjà pris par autre chose"; exit 1
@@ -116,6 +130,6 @@ verifier() {
 case "$MODE" in
   diagnostic) diagnostic ;;
   installer) installer ;;
-  mettre-a-jour) node22; "$APP/deploy/mettre-a-jour.sh"; verifier ;;
+  mettre-a-jour) node22; "$APP/deploy/mettre-a-jour.sh"; nginx_maj; verifier ;;
   *) echo "::error::mode inconnu : $MODE"; exit 1 ;;
 esac

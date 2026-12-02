@@ -150,6 +150,7 @@ function runCmd(raw,out){const cmd=raw.toLowerCase();if(!cmd)return;
     ls:"projets/&nbsp;&nbsp;labs/&nbsp;&nbsp;services&nbsp;&nbsp;devis&nbsp;&nbsp;a-propos.txt&nbsp;&nbsp;cv.pdf&nbsp;&nbsp;reglages",
     contact:`email → <a href="mailto:${EMAIL}">${EMAIL}</a><br>tél/wa → <a href="tel:${TEL}">${PHONE}</a> · <a href="https://wa.me/33788021676" target="_blank" rel="noopener">WhatsApp</a>`,
     date:new Date().toLocaleString(LOC)};
+  if(NOEL&&(cmd==="noel"||cmd==="noël")){tOut(out,'<span>Joyeuses fêtes ❄ Pour arrêter la neige :</span> <a href="#" data-acces-open>Accessibilité</a>');return;}
   if(map[cmd]){tOut(out,map[cmd]);return;}
   tOut(out,`commande introuvable : ${esc(raw)}, tape <span class="acc">help</span>`);}
 
@@ -775,7 +776,9 @@ tick();setInterval(tick,10000);
 
 /* BOOT */
 const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches||document.documentElement.classList.contains("ax-still");
-/* fond d'écran vivant « Méandres » : une carte de relief dessinée en WebGL, qui dérive lentement et se soulève sous le pointeur */
+/* fond d'écran vivant « Méandres » : une carte de relief dessinée en WebGL, qui dérive lentement et se soulève sous le pointeur.
+   En décembre (thème de Noël, assets/js/noel.js), les sommets prennent des couleurs de neige. */
+const NOEL=document.documentElement.classList.contains("noel");
 const wallfx=(function(){
   const cv=document.createElement("canvas");cv.id="wallfx";cv.setAttribute("aria-hidden","true");document.getElementById("desktop").prepend(cv);
   const FS=`#extension GL_OES_standard_derivatives : enable
@@ -790,7 +793,7 @@ float noise(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 float fbm(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*noise(p);p=p*2.02+vec2(17.1,9.2);a*=.5;}return s;}
 vec3 ramp(float h){
-  vec3 c0=vec3(.04,.04,.19),c1=vec3(.21,.12,.60),c2=vec3(.10,.38,.95),c3=vec3(.12,.74,.88),c4=vec3(.70,.96,.36);
+  ${NOEL?`vec3 c0=vec3(.03,.04,.12),c1=vec3(.08,.13,.32),c2=vec3(.18,.34,.62),c3=vec3(.40,.60,.84),c4=vec3(.78,.87,.97);`:`vec3 c0=vec3(.04,.04,.19),c1=vec3(.21,.12,.60),c2=vec3(.10,.38,.95),c3=vec3(.12,.74,.88),c4=vec3(.70,.96,.36);`}
   vec3 c=mix(c0,c1,smoothstep(.0,.36,h));
   c=mix(c,c2,smoothstep(.3,.58,h));
   c=mix(c,c3,smoothstep(.56,.8,h));
@@ -810,7 +813,7 @@ void main(){
   float idx=mod(floor(n+.5),4.);
   float line=1.-smoothstep(0.,1.3,f);
   float major=step(idx,.5);
-  vec3 lc=mix(vec3(.55,.80,1.),vec3(.78,1.,.31),smoothstep(.25,.7,h));
+  ${NOEL?`vec3 lc=mix(vec3(.62,.80,1.),vec3(.95,.98,1.),smoothstep(.25,.7,h));`:`vec3 lc=mix(vec3(.55,.80,1.),vec3(.78,1.,.31),smoothstep(.25,.7,h));`}
   c+=lc*line*mix(.16,.42,major)*rev;
   c*=1.-.32*dot(p,p)*.6;
   c*=mix(.0,1.,smoothstep(0.,.5,k));

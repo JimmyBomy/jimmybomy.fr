@@ -202,6 +202,8 @@ recevoir_final() {   # sur le NOUVEAU serveur : dernières données, puis tout d
   mv /etc/nftables.conf /root/demenagement/nftables.ancien.conf 2>/dev/null || true   # appliqué à part (étape pare-feu)
   rm -f /etc/nginx/sites-enabled/default
   [ -f /root/demenagement/crontab-jimmy ] && crontab -u jimmy /root/demenagement/crontab-jimmy
+  command -v openvpn >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -q openvpn >/dev/null
+  [ -x /usr/bin/cloudflared ] || install -m 755 /usr/local/bin/cloudflared /usr/bin/cloudflared
   sysctl --system >/dev/null 2>&1 || true
   systemctl daemon-reload
   nginx -t && systemctl reload nginx

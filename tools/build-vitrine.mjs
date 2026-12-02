@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 13; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 14; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -87,6 +87,7 @@ function page(L) {
   const legal = en ? "/en/legal-notice/" : "/mentions-legales/";
   const privacy = en ? "/en/privacy/" : "/confidentialite/";
   const wa = waLink(L);
+  const waSite = "https://wa.me/33788021676?text=" + encodeURIComponent(en ? "Hi Jimmy, here is my website (or a photo of my shop front): " : "Bonjour Jimmy, voici l'adresse de mon site (ou une photo de ma vitrine) : ");
   const { head, foot } = chrome(L, "");
   const frame = (img, host, alt, cls = "") => `<figure class="frame${cls}"><div class="frame-bar"><span class="frame-url">${host}</span></div><img src="${img}" alt="${alt}" width="960" height="600"${cls ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async"></figure>`;
 
@@ -142,9 +143,9 @@ function page(L) {
   ];
 
   const steps = [
-    [t("On s'appelle 15 minutes", "We talk for 15 minutes"), t("Vous me parlez de votre activité et de ce qu'il vous faut, par téléphone, sur WhatsApp ou autour d'un café. Ça ne coûte rien.", "You tell me about your business and what you need, by phone, on WhatsApp or over a coffee. It costs nothing.")],
-    [t("Maquette et devis", "Mock-up and quote"), t("Je vous montre à quoi ressemblerait votre site, avec un devis détaillé. Ensuite, vous décidez si on continue.", "I show you what your website would look like, with a detailed quote. Then you decide whether we go ahead.")],
-    [t("On affine, je mets en ligne", "We fine-tune, I go live"), t("On ajuste ensemble jusqu'à ce que le site vous plaise, puis je le mets en ligne à votre nom.", "We adjust it together until you're happy with it, then I put it online in your name.")],
+    [t("On s'appelle 15 minutes", "We talk for 15 minutes"), t("Vous me parlez de votre activité et de ce qu'il vous faut, par téléphone, sur WhatsApp ou autour d'un café. Ça ne coûte rien, et je vous réponds sous 24 h.", "You tell me about your business and what you need, by phone, on WhatsApp or over a coffee. It costs nothing, and I reply within 24 hours.")],
+    [t("Maquette et devis", "Mock-up and quote"), t("Le devis détaillé arrive sous 48 h après l'appel, et la maquette en une semaine : vous voyez votre site avant de décider si on continue.", "The detailed quote arrives within 48 hours of the call, and the mock-up within a week: you see your website before deciding whether we go ahead.")],
+    [t("On affine, je mets en ligne", "We fine-tune, I go live"), t("Deux tours de retouches sont compris, puis je mets le site en ligne à votre nom, en 2 à 3 semaines une fois vos textes et photos reçus.", "Two rounds of changes are included, then I put the site online in your name, 2 to 3 weeks after receiving your texts and photos.")],
   ];
 
   const promises = [
@@ -153,6 +154,8 @@ function page(L) {
     [t("Paiement en deux fois.", "Pay in two instalments."), t("30 % à la signature du devis, 70 % à la mise en ligne, quand le site vous plaît.", "30% when you sign the quote, 70% when the site goes live and you're happy with it.")],
     [t("Le site est à vous.", "The website is yours."), t("Nom de domaine à votre nom, fichiers et accès remis. Vous n'êtes jamais prisonnier.", "Domain name in your name, files and access handed over. You're never locked in.")],
     [t("Maintenance au mois, si vous voulez.", "Monthly maintenance, if you want it."), t("Mises à jour, sauvegardes et petites retouches, sans engagement longue durée.", "Updates, backups and small edits, with no long-term commitment.")],
+    [t("30 jours de corrections offerts.", "30 days of free fixes."), t("Après la mise en ligne, je corrige sans supplément ce qui ne va pas.", "After launch, I fix anything that isn't right at no extra cost.")],
+    [t("Je me déplace gratuitement.", "I come to you for free."), t("À Sedan, Charleville-Mézières et alentours, je passe vous voir sans frais.", "In Sedan, Charleville-Mézières and nearby, I visit you at no charge.")],
     [t("Un seul interlocuteur : moi.", "One point of contact: me."), t("Du premier appel à la mise en ligne, et après.", "From the first call to launch, and afterwards.")],
   ];
 
@@ -164,24 +167,11 @@ function page(L) {
     { id: "boulangerie", name: "La Fournée de Sedan", url: ficheUrl("boulangerie", en ? "en" : "fr"), img: "/assets/shots/boulangerie.jpg?v=2", kind: t("Démo : le site d'une boulangerie", "Demo: a bakery's website"), alt: t("Démo La Fournée de Sedan : la vitrine d'une boulangerie avec sa carte et le click & collect", "La Fournée de Sedan demo: a bakery's shop front with its menu and click & collect"), cta: t("Voir la démo", "See the demo") },
   ];
 
-  // Tous les autres projets de BomyOS (même source que BomyOS, voir tools/projets.mjs).
-  const { PROJECTS, LABS, en: tr } = loadProjets();
+  // Les projets affichés existent bien dans BomyOS (même source, voir tools/projets.mjs).
+  // Les autres projets (jeux, école) restent dans BomyOS : l'accueil ne parle qu'aux clients.
+  const { PROJECTS, LABS } = loadProjets();
   const all = { ...PROJECTS, ...LABS };
-  const shown = new Set([...clients, ...side].map((x) => x.id));
-  for (const id of shown) if (!all[id] && !side.some((x) => x.id === id && x.fiche === false)) throw new Error(`projet ${id} absent de bomyos.js`);
-  const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  const tx = (s) => (en ? tr(s) : s);
-  const others = Object.entries(all).filter(([id]) => !shown.has(id)).map(([id, p]) => {
-    let href = id === "bomyos" ? os : p.link ? p.link.replace(/^https:\/\/jimmybomy\.fr/, "") : `${os}#projet-${id}`;
-    if (id === "bomyos") href = os;
-    return { id, name: tx(p.name), what: tx(p.cat).replace(/ · /g, ", "), year: p.year, href, ext: /^https?:/.test(href),
-      school: /BUT MMI|^TP |Turbofilm/.test(p.client || "") };
-  });
-  const byYear = (a, b) => b.year - a.year;
-  const groups = [
-    [t("Pour moi", "For myself"), others.filter((o) => !o.school).sort(byYear)],
-    [t("À l'IUT de Troyes (BUT MMI)", "At university (BUT MMI, Troyes)"), others.filter((o) => o.school).sort(byYear)],
-  ];
+  for (const x of [...clients, ...side]) if (!all[x.id] && x.fiche !== false) throw new Error(`projet ${x.id} absent de bomyos.js`);
 
   // Questions fréquentes : affichées dans la section #questions et reprises telles quelles
   // dans le balisage FAQPage (Google n'accepte que des questions visibles sur la page).
@@ -190,14 +180,14 @@ function page(L) {
      t("Je n'affiche pas de prix, parce que chaque site est différent : une page pour un artisan et un site avec réservation ne demandent pas le même travail. Après notre appel gratuit de 15 minutes, je vous envoie un devis sur mesure, et vous connaissez le montant exact avant que je commence.",
        "I don't list prices, because every website is different: a single page for a craftsperson and a site with bookings don't take the same work. After our free 15-minute call, I send you a tailored quote, and you know the exact amount before I start.")],
     [t("En combien de temps mon site est-il en ligne ?", "How long until my website is live?"),
-     t("Ça dépend de la taille du site et du temps qu'il faut pour réunir vos textes et vos photos. La date de mise en ligne est écrite dans le devis, donc vous la connaissez avant de vous engager. Si vous avez une échéance, une ouverture ou une saison, dites-le moi dès l'appel.",
-       "It depends on the size of the website and how long it takes to gather your texts and photos. The launch date is written in the quote, so you know it before you commit. If you have a deadline, an opening or a busy season, tell me on our first call.")],
+     t("Pour un site vitrine, comptez 2 à 3 semaines à partir du moment où j'ai vos textes et vos photos. Le devis arrive sous 48 h après notre appel, la maquette en une semaine, et la date de mise en ligne est écrite dans le devis. Si vous avez une échéance, une ouverture ou une saison, dites-le moi dès l'appel.",
+       "For a showcase website, allow 2 to 3 weeks from the moment I have your texts and photos. The quote arrives within 48 hours of our call, the mock-up within a week, and the launch date is written in the quote. If you have a deadline, an opening or a busy season, tell me on our first call.")],
     [t("Comment se passe le paiement ?", "How does payment work?"),
      t("En deux fois : 30 % à la signature du devis, puis 70 % à la mise en ligne, quand le site vous plaît. Je suis entrepreneur individuel, TVA non applicable, donc le montant du devis est celui que vous payez.",
        "In two instalments: 30% when you sign the quote, then 70% when the site goes live and you're happy with it. I'm a registered sole trader not subject to VAT, so the amount on the quote is what you pay.")],
     [t("Vous travaillez seulement à Sedan ?", "Do you only work in Sedan?"),
-     t("Non. J'habite à Sedan et mon entreprise est à Troyes, donc je me déplace dans les Ardennes (Sedan, Charleville-Mézières et alentours) et dans l'Aube. Pour le reste de la France, tout se fait très bien par téléphone, WhatsApp ou visio.",
-       "No. I live in Sedan and my business is registered in Troyes, so I travel around the Ardennes (Sedan, Charleville-Mézières and nearby) and the Aube. For the rest of France, everything works fine by phone, WhatsApp or video call.")],
+     t("Non. J'habite à Sedan et mon entreprise est à Troyes, donc je me déplace dans les Ardennes et dans l'Aube, gratuitement à Sedan, Charleville-Mézières et alentours. Pour le reste de la France, tout se fait très bien par téléphone, WhatsApp ou visio.",
+       "No. I live in Sedan and my business is registered in Troyes, so I travel around the Ardennes and the Aube, for free in Sedan, Charleville-Mézières and nearby. For the rest of France, everything works fine by phone, WhatsApp or video call.")],
     [t("Est-ce que mon site sortira sur Google ?", "Will my website show up on Google?"),
      t("Chaque page dit clairement ce que vous faites et dans quelle ville, pour que Google la montre aux gens qui cherchent près de chez vous. Je relie aussi le site à votre fiche Google, celle qui s'affiche sur Maps avec vos horaires et vos avis. Personne ne peut promettre honnêtement la première place, mais un site bien fait vous donne une bonne longueur d'avance.",
        "Every page says clearly what you do and in which town, so that Google shows it to people searching nearby. I also link the site to your Google Business Profile, the one that shows on Maps with your opening hours and reviews. Nobody can honestly promise the top spot, but a well-built site gives you a real head start.")],
@@ -284,6 +274,10 @@ ${head}
           <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
           <a class="b b-lg b-ghost" href="#projets">${t("Voir mes réalisations", "See my work")}</a>
         </div>
+        <div class="hero-me">
+          <img src="/assets/jimmy-avatar.jpg" alt="${t("Jimmy Bomy", "Jimmy Bomy")}" width="56" height="56" decoding="async">
+          <p><b>${t("Jimmy Bomy, à Sedan", "Jimmy Bomy, in Sedan")}</b> <span id="hero-g">${t("Avis clients sur Google", "Client reviews on Google")}</span>${t(", réponse sous 24 h, devis sous 48 h.", ", reply within 24 hours, quote within 48 hours.")}</p>
+        </div>
         <p class="proof">${t("Déjà en ligne : <b>DJ Tony</b> à Sedan, <b>Fanny Spirit</b> à Charleville-Mézières, <b>Amitié Artisan</b>.", "Already live: <b>DJ Tony</b> in Sedan, <b>Fanny Spirit</b> in Charleville-Mézières, <b>Amitié Artisan</b>.")}</p>
       </div>
       <div class="hero-art">
@@ -324,28 +318,7 @@ ${head}
         </article>`).join("\n        ")}
       </div>
 
-      <div class="side" id="perso">
-        <h3 class="side-h">${t("Et à côté, ce que je crée pour moi", "And on the side, what I build for myself")}</h3>
-        <div class="side-grid">
-          ${side.map((s) => `<a class="side-card" href="${s.url}"${s.ext ? ' target="_blank" rel="noopener"' : ""}>
-            <img src="${s.img}" alt="${s.alt}" width="960" height="600" loading="lazy" decoding="async">
-            <span class="side-name">${s.name}</span><span class="side-kind">${s.kind}</span><span class="side-cta">${s.cta}</span>
-          </a>`).join("\n          ")}
-        </div>
-      </div>
-
-      <div class="all" id="tous-les-projets">
-        <h3 class="side-h">${t("Tous mes autres projets", "All my other projects")}</h3>
-        <p class="all-intro">${t("Chacun a sa fiche détaillée dans", "Each one has a detailed page in")} <a href="${os}">BomyOS</a>.</p>
-        <div class="all-cols">
-          ${groups.map(([h, list]) => `<div class="all-col">
-            <h4>${h}</h4>
-            <ul>
-              ${list.map((o) => `<li><a href="${esc(o.href)}"${o.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(o.name)}</a><span class="all-what">${esc(o.what)}</span><span class="all-year">${o.year}</span></li>`).join("\n              ")}
-            </ul>
-          </div>`).join("\n          ")}
-        </div>
-      </div>
+      <p class="perso" id="perso">${t("À côté, je crée aussi pour moi : ", "On the side, I also build things for myself: ")}${side.map((x) => `<a href="${x.url}"${x.ext ? ' target="_blank" rel="noopener"' : ""}>${x.name}</a>`).join(", ")}. ${t("Tous mes autres projets, jeux et travaux d'école sont dans", "All my other projects, games and school work are in")} <a href="${os}">BomyOS</a>.</p>
     </div>
   </section>
 
@@ -445,18 +418,23 @@ ${head}
       <div class="contact-txt">
         <h2 id="h-contact">${t("Parlons de votre site.", "Let's talk about your website.")}</h2>
         <p class="sub">${t("Le mieux, c'est un appel de 15 minutes. C'est gratuit et ça ne vous engage à rien : vous m'expliquez votre activité, je vous dis ce que je ferais à votre place.", "The best way is a 15-minute call. It's free and commits you to nothing: you tell me about your business, I tell you what I'd do in your place.")}</p>
-        <div class="direct">
-          <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
-          <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
-          <!--email_off--><a class="line" href="mailto:${EMAIL}">${ic.mail}<span>${EMAIL}</span></a><!--/email_off-->
-        </div>
+        <p class="direct"><a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a></p>
+        <ul class="ways">
+          <li><a href="tel:${TEL}" data-track="call"><b>${t("Appeler", "Call")}</b><span>${PHONE}</span></a></li>
+          <li><a href="${waSite}" target="_blank" rel="noopener" data-track="call"><b>WhatsApp</b><span>${t("Envoyez-moi l'adresse de votre site ou une photo de votre vitrine", "Send me your website address or a photo of your shop front")}</span></a></li>
+          <li><a href="#cf"><b>${t("Être rappelé", "Get a call back")}</b><span>${t("Laissez votre numéro et un créneau dans le formulaire", "Leave your number and a time slot in the form")}</span></a></li>
+        </ul>
+        <p class="audit"><b>${t("Vous avez déjà un site ?", "Already have a website?")}</b> ${t("Envoyez-moi son adresse : je le regarde gratuitement et je vous dis 3 choses à corriger.", "Send me its address: I'll look at it for free and tell you 3 things to fix.")}</p>
+        <p class="direct-mail"><!--email_off--><a class="line" href="mailto:${EMAIL}">${ic.mail}<span>${EMAIL}</span></a><!--/email_off--></p>
       </div>
       <form class="form" id="cf" novalidate>
         <h3>${t("Ou écrivez-moi", "Or send me a message")}</h3>
         <label for="cf-name">${t("Nom", "Name")}</label>
         <input id="cf-name" name="name" autocomplete="name" maxlength="120" placeholder="${t("Votre nom", "Your name")}">
-        <label for="cf-email">${t("E-mail", "Email")} *</label>
-        <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="160" required placeholder="${t("vous@exemple.fr", "you@example.com")}">
+        <label for="cf-email">${t("E-mail ou téléphone", "Email or phone")} *</label>
+        <input id="cf-email" name="email" autocomplete="email" maxlength="160" required placeholder="${t("vous@exemple.fr ou 06 12 34 56 78", "you@example.com or +33 6 12 34 56 78")}">
+        <label for="cf-when">${t("Quand vous rappeler ?", "When should I call you?")} <span class="opt">${t("(facultatif)", "(optional)")}</span></label>
+        <input id="cf-when" name="when" maxlength="120" placeholder="${t("Par exemple : mardi après 18 h", "For example: Tuesday after 6 pm")}">
         <label for="cf-msg">${t("Votre projet", "Your project")} *</label>
         <textarea id="cf-msg" name="message" rows="5" maxlength="2000" required placeholder="${t("Votre activité, ce dont vous avez besoin, pour quand…", "Your business, what you need, by when…")}"></textarea>
         <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">

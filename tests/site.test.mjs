@@ -218,15 +218,13 @@ test("la page d'accueil (FR et EN) est à jour, sans tiret long, et mène à Bom
   }
 });
 
-test("l'accueil (FR et EN) montre tous les projets de BomyOS, sans liste à tenir à jour en double", async () => {
-  const { loadProjets } = await import("../tools/projets.mjs");
-  const { en } = loadProjets();
-  for (const [lang, file] of [["fr", "index.html"], ["en", "en/index.html"]]) {
-    const h = read(file).replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/[\u202F\u00A0]/g, " ");
-    for (const p of Object.values({ ...PROJECTS, ...LABS })) {
-      const name = lang === "en" ? en(p.name) : p.name;
-      assert.ok(h.includes(`>${name}<`), `${file} : le projet « ${name} » manque sur l'accueil`);
-    }
+test("l'accueil (FR et EN) parle aux clients : projets perso en une ligne, le reste dans BomyOS", () => {
+  for (const [file, os] of [["index.html", "/bomyos/"], ["en/index.html", "/en/bomyos/"]]) {
+    const h = read(file);
+    const perso = h.match(/<p class="perso" id="perso">([\s\S]*?)<\/p>/);
+    assert.ok(perso, `${file} : ligne des projets perso manquante`);
+    assert.ok(perso[1].includes(`href="${os}"`), `${file} : lien vers BomyOS manquant dans la ligne des projets perso`);
+    assert.ok(!/class="all-col"|class="side-card"/.test(h), `${file} : la liste complète des projets perso est revenue sur l'accueil`);
   }
 });
 

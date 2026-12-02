@@ -49,6 +49,8 @@
     var gurl = function (u) { return /^https:\/\/(www\.)?(google\.[a-z.]+|maps\.google\.[a-z.]+|maps\.app\.goo\.gl)\//.test(u || "") ? u : ""; };
     var note = d.rating.toFixed(1).replace(".", en ? "." : ",");
     var count = d.count + " " + (d.count > 1 ? T("avis", "reviews") : T("avis", "review"));
+    var hg = document.getElementById("hero-g");
+    if (hg) hg.textContent = T("Noté ", "Rated ") + note + T(" sur Google (", " on Google (") + count + ")";
     var month = function (s) { try { return new Date(s + "T12:00:00").toLocaleDateString(en ? "en-GB" : "fr-FR", { month: "long", year: "numeric" }); } catch (e) { return ""; } };
     var list = (d.reviews || []).slice().sort(function (a, b) { return (b.text ? 1 : 0) - (a.text ? 1 : 0); });
     if (gs && gurl(d.url)) gs.href = d.url;
@@ -73,13 +75,14 @@
     e.preventDefault();
     var g = function (n) { return (form.elements[n].value || "").trim(); };
     var name = g("name"), email = g("email"), message = g("message"), hp = g("website");
+    var when = form.elements.when ? g("when") : "", isTel = /^[+()0-9 .-]{8,20}$/.test(email);
     var status = form.querySelector(".status"), btn = form.querySelector("button[type=submit]");
     var err = function (m) { status.className = "status err"; status.textContent = m; };
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err(T("Indiquez une adresse e-mail valide.", "Please enter a valid email address.")); form.elements.email.focus(); return; }
+    if (!isTel && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err(T("Indiquez une adresse e-mail ou un numéro de téléphone valide.", "Please enter a valid email address or phone number.")); form.elements.email.focus(); return; }
     if (message.length < 5) { err(T("Écrivez-moi quelques mots sur votre projet.", "Write me a few words about your project.")); form.elements.message.focus(); return; }
     var label = btn.innerHTML;
     btn.disabled = true; btn.textContent = T("Envoi…", "Sending…"); status.className = "status"; status.textContent = "";
-    fetch("/api/devis.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, contact: email, message: message, website: hp, source: "contact" }) })
+    fetch("/api/devis.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, contact: email, message: when ? message + "\n\n" + T("À rappeler : ", "Call back: ") + when : message, website: hp, source: "contact" }) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j || !j.ok) throw j || {};
@@ -87,7 +90,7 @@
         var first = name ? " " + name.split(" ")[0] : "";
         form.innerHTML = '<div class="sent" role="status"><h3></h3><p></p></div>';
         form.querySelector("h3").textContent = T("Merci" + first + ", c'est envoyé.", "Thanks" + first + ", it's sent.");
-        form.querySelector("p").textContent = T("Je vous réponds très vite sur ", "I'll reply very soon at ") + email + ".";
+        form.querySelector("p").textContent = (isTel ? T("Je vous rappelle très vite au ", "I'll call you back very soon on ") : T("Je vous réponds très vite sur ", "I'll reply very soon at ")) + email + ".";
       })
       .catch(function (j) {
         err(j && j.error === "rate" ? T("Trop d'envois d'un coup, réessayez dans une heure.", "Too many messages at once, please try again in an hour.") : T("L'envoi a échoué. Réessayez, ou appelez-moi directement.", "Sending failed. Please try again, or call me directly."));

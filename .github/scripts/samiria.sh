@@ -25,6 +25,16 @@ diagnostic() {
   journalctl -u samiria --since "-4h" --no-pager -o short-iso 2>/dev/null \
     | grep -E 'Error|error|    at |exited|Failed|Started|Stopping|Stopped|status=|killed|oom|heap' \
     | sed -E "s/\"[^\"]*\"/\"…\"/g; s/'[^']*'/'…'/g" | tail -n 60 || true
+  echo "=== Processus node (CPU, mémoire) ==="; ps -o pid,etime,%cpu,%mem,rss,cmd -C node 2>/dev/null | cut -c1-120 || true
+  echo "=== Unité systemd ==="; systemctl show samiria -p MemoryMax -p MemoryCurrent -p WatchdogUSec -p NRestarts -p RuntimeMaxUSec 2>/dev/null || true
+  echo "=== Temps de réponse (local, via nginx) ==="
+  for u in / /api/version '/socket.io/?EIO=4&transport=polling'; do
+    curl -sk --max-time 8 --resolve samiria.jimmybomy.fr:443:127.0.0.1 -o /dev/null -w "$u %{http_code} %{time_total}s\n" "https://samiria.jimmybomy.fr$u" || echo "$u : pas de réponse en 8 s"
+  done
+  js=$(curl -sk --max-time 8 --resolve samiria.jimmybomy.fr:443:127.0.0.1 https://samiria.jimmybomy.fr/ | grep -o '/[a-z/]*main-[a-z0-9]*\.js' | head -1)
+  [ -n "$js" ] && curl -sk --max-time 8 --resolve samiria.jimmybomy.fr:443:127.0.0.1 -o /dev/null -w "$js %{http_code} %{size_download}o %{time_total}s\n" "https://samiria.jimmybomy.fr$js" || echo "pas de main.js trouvé"
+  echo "=== Direct sur le port $PORT ==="; curl -s --max-time 8 -o /dev/null -w "%{http_code} %{time_total}s\n" "http://127.0.0.1:$PORT/" || echo "pas de réponse en 8 s"
+  echo "=== nginx ==="; nginx -t 2>&1 | tail -2; systemctl is-active nginx
   echo "=== OOM noyau ==="; journalctl -k --since "-4h" --no-pager 2>/dev/null | grep -i -E 'out of memory|oom-kill' | tail -n 5 || true
 }
 

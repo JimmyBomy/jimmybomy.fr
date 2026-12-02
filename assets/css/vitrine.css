@@ -342,3 +342,24 @@ b{font-weight:600;color:var(--ink)}
   .all-year{grid-column:2;grid-row:1}
 }
 .promise-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line2)}
+
+/* haut de page : photo et ligne de confiance */
+.hero-me{display:flex;align-items:center;gap:14px;margin-top:26px}
+.hero-me img{width:56px;height:56px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px var(--line2);flex:none}
+.hero-me p{font-size:15px;color:var(--muted);line-height:1.45}
+.hero-me b{display:block;color:var(--ink);font-weight:600}
+.hero-me + .proof{margin-top:14px}
+/* projets perso : une ligne, le reste dans BomyOS */
+.perso{margin-top:90px;padding-top:28px;border-top:1px solid var(--line);color:var(--muted);font-size:16px;max-width:52em}
+.perso a{color:var(--ink);border-bottom:1px solid var(--line2)}
+.perso a:hover{border-color:var(--lime)}
+/* contact : trois façons de me joindre */
+.ways{list-style:none;margin-top:26px;border-top:1px solid var(--line)}
+.ways a{display:block;padding:16px 0;border-bottom:1px solid var(--line)}
+.ways a:hover b{color:var(--lime)}
+.ways b{display:block;font-size:17px;color:var(--ink)}
+.ways span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
+.audit{margin-top:22px;color:var(--muted);font-size:15.5px;max-width:34em}
+.audit b{color:var(--ink)}
+.direct-mail{margin-top:18px}
+.opt{font-weight:400;color:var(--muted)}

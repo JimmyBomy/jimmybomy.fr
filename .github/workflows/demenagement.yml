@@ -84,7 +84,7 @@ jobs:
               envoyer_script
               ancien "bash /root/demenagement.sh samiria-export" | nouveau "bash /root/demenagement.sh samiria-restaurer" ;;
             samiria-maj)
-              nouveau "ssh-keyscan github.com 2>/dev/null | runuser -u samiria -- tee -a /srv/samiria/.ssh/known_hosts >/dev/null; cd /srv/samiria/app && runuser -u samiria -- git remote get-url origin; runuser -u samiria -- env HOME=/srv/samiria ssh -o BatchMode=yes -T git@github.com 2>&1 | head -2 || true"
+              nouveau "h=\$(getent passwd samiria | cut -d: -f6); echo \"maison de samiria : \$h\"; if [ \"\$h\" != /srv/samiria ]; then usermod -d /srv/samiria samiria 2>&1 || { systemctl stop samiria; usermod -d /srv/samiria samiria; systemctl start samiria; }; echo \"maintenant : \$(getent passwd samiria | cut -d: -f6)\"; fi; cd /srv/samiria/app && runuser -u samiria -- env HOME=/srv/samiria ssh -o BatchMode=yes -T git@github.com 2>&1 | head -2 || true"
               nouveau "bash -s -- mettre-a-jour" < .github/scripts/samiria.sh ;;
             samiria-ssh)
               nouveau "getent passwd samiria | cut -d: -f6,7; id samiria; ls -la /srv/samiria/.ssh; grep -rhiE 'knownhosts|stricthost|identityfile|^host' /etc/ssh/ssh_config /etc/ssh/ssh_config.d /srv/samiria/.ssh/config 2>/dev/null; cd /srv/samiria/app && runuser -u samiria -- git config --get core.sshCommand; runuser -u samiria -- env HOME=/srv/samiria ssh -vT -o BatchMode=yes git@github.com 2>&1 | grep -iE 'known_hosts|host key|identity|Offering|Authenticated|denied|load|config' | head -30 || true"

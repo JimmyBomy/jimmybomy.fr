@@ -152,6 +152,7 @@ infos() {   # LECTURE SEULE sur l'ancien serveur, chiffré
 
 sauvegardes() {   # sur le NOUVEAU serveur : installe la sauvegarde de nuit et la lance une fois
   set -e
+  command -v age >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get install -y -q age >/dev/null
   install -m 755 /root/sauvegarde-vps.sh /usr/local/sbin/sauvegarde-vps
   cat > /etc/systemd/system/sauvegarde-vps.service <<'U'
 [Unit]

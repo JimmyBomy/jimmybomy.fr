@@ -43,10 +43,31 @@ jobs:
             local p; for p in 37882 22; do timeout 5 bash -c "</dev/tcp/$NEW_HOST/$p" 2>/dev/null && break; done
             ssh-keyscan -p "$p" "$NEW_HOST" >> ~/.ssh/known_hosts 2>/dev/null
             ssh -i ~/.ssh/deploy_key -p "$p" -o BatchMode=yes -o ServerAliveInterval=30 "root@$NEW_HOST" "$@"; }
+          envoyer_script() { ancien "cat > /root/demenagement.sh" < .github/scripts/demenagement.sh; nouveau "cat > /root/demenagement.sh" < .github/scripts/demenagement.sh; }
+          comparer() {
+            local ok=1 u h c1 c2
+            for u in $(curl -fsS https://jimmybomy.fr/sitemap.xml | grep -oE '<loc>[^<]+' | cut -c6-) https://jimmybomy.fr/bomyos/ https://jimmybomy.fr/api/avis.php https://caboche.jimmybomy.fr/ https://samiria.jimmybomy.fr/ https://oupartmonplein.fr/ https://oupartmonplein.fr/api/health; do
+              h=$(echo "$u" | cut -d/ -f3)
+              c1=$(curl -s -o /tmp/a -m 20 -w '%{http_code}' "$u")
+              c2=$(curl -sk -o /tmp/b -m 20 -w '%{http_code}' --resolve "$h:443:$NEW_HOST" "$u")
+              echo "$c1 / $c2  $u  ($(wc -c < /tmp/a) / $(wc -c < /tmp/b) octets)"
+              [ "$c1" = "$c2" ] || ok=0
+            done
+            [ $ok = 1 ] && echo "Tout pareil sur les deux serveurs." || { echo "::error::des pages diffèrent"; exit 1; }
+          }
           case "$ETAPE" in
             inventaire)
               ancien "bash -s -- inventaire $CERT" < .github/scripts/demenagement.sh
               nouveau "bash -s -- etat" < .github/scripts/demenagement.sh || echo "::warning::nouveau serveur pas encore joignable avec la clé" ;;
             etat) nouveau "bash -s -- etat" < .github/scripts/demenagement.sh ;;
+            preparer) nouveau "bash -s -- preparer" < .github/scripts/demenagement.sh ;;
+            copier|copier-tout)
+              T=; [ "$ETAPE" = copier-tout ] && T=tout
+              envoyer_script
+              ancien "bash /root/demenagement.sh emballer $T" | nouveau "bash /root/demenagement.sh recevoir $T"
+              ancien "bash /root/demenagement.sh base-export" | nouveau "bash /root/demenagement.sh base-import"
+              nouveau "bash /root/demenagement.sh verifier"
+              comparer ;;
+            comparer) comparer ;;
             *) echo "::error::étape inconnue"; exit 1 ;;
           esac

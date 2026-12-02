@@ -69,8 +69,82 @@ etat() {
   echo "Ports en écoute :"; ss -ltnH | awk '{print "  " $4}'
 }
 
+preparer() {   # sur le NOUVEAU serveur : paquets, utilisateurs, SSH sur 37882, swap. Rejouable.
+  set -e
+  export DEBIAN_FRONTEND=noninteractive
+  timedatectl set-timezone Europe/Paris
+  apt-get update -q
+  apt-get -y -q -o Dpkg::Options::=--force-confold full-upgrade
+  apt-get -y -q -o Dpkg::Options::=--force-confold install nginx php8.4-fpm php8.4-mysql php8.4-mbstring mariadb-server \
+    certbot python3-certbot-nginx git curl rsync nftables sudo openssl sqlite3 nodejs npm cron logrotate unattended-upgrades restic htop
+  for u in plein caboche samiria; do id "$u" >/dev/null 2>&1 || useradd -r -m -s /bin/bash "$u"; done
+  id jimmy >/dev/null 2>&1 || useradd -m -s /bin/bash jimmy
+  if [ ! -f /swapfile ]; then fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap -q /swapfile && swapon /swapfile && echo '/swapfile none swap sw 0 0' >> /etc/fstab; fi
+  # SSH : même port que l'ancien serveur (37882). Le 22 reste ouvert jusqu'à la fin du déménagement.
+  printf 'Port 22\nPort 37882\nPermitRootLogin prohibit-password\nPubkeyAuthentication yes\n' > /etc/ssh/sshd_config.d/10-jimmybomy.conf
+  sshd -t && systemctl restart ssh
+  # mises à jour de sécurité automatiques
+  printf 'APT::Periodic::Update-Package-Lists "1";\nAPT::Periodic::Unattended-Upgrade "1";\n' > /etc/apt/apt.conf.d/20auto-upgrades
+  echo "Prêt :"; etat
+}
+
+LISTE_SITES="var/www etc/portfolio etc/nginx etc/letsencrypt srv var/lib/caboche var/lib/samiria etc/samiria opt/node22 opt/node24 home/plein
+  etc/php/8.4/fpm/conf.d/99-securite.ini root/.ssh/oupartmonplein_depot root/.ssh/oupartmonplein_depot.pub
+  etc/systemd/system/caboche.service etc/systemd/system/samiria.service etc/systemd/system/samiria-sauvegarde.service etc/systemd/system/samiria-sauvegarde.timer etc/systemd/system/pm2-plein.service"
+LISTE_JIMMY="home/jimmy usr/local/lib/node_modules usr/local/bin etc/systemd/system/pm2-jimmy.service etc/cloudflared etc/systemd/system/cloudflared.service etc/systemd/system/cloudflared-update.service etc/systemd/system/cloudflared-update.timer etc/openvpn var/spool/cron/crontabs/jimmy"
+
+emballer() {   # sur l'ANCIEN serveur : archive tar sur la sortie standard (rien dans les journaux)
+  cd /
+  local L="$LISTE_SITES"; [ "${1:-}" = tout ] && L="$L $LISTE_JIMMY"
+  local F=""; for x in $L; do [ -e "/$x" ] && F="$F $x"; done
+  F="$F $(ls -d etc/ssl/certs/*-selfsigned.crt etc/ssl/private/*-selfsigned.key 2>/dev/null | tr '\n' ' ')"
+  tar --exclude='home/*/.cache' --exclude='*/node_modules/.cache' -czf - $F
+}
+
+base_export() {   # sur l'ANCIEN serveur : base portfolio + utilisateur, sur la sortie standard
+  echo "CREATE DATABASE IF NOT EXISTS portfolio CHARACTER SET utf8mb4;"
+  mysql -N -e "SHOW CREATE USER 'portfolio'@'localhost'" | sed -E 's/^CREATE USER/CREATE USER IF NOT EXISTS/; s/$/;/'
+  mysql -N -e "SHOW GRANTS FOR 'portfolio'@'localhost'" | sed 's/$/;/'
+  echo "USE portfolio;"
+  mysqldump --single-transaction --routines --triggers portfolio
+}
+
+recevoir() {   # sur le NOUVEAU serveur : déballe l'archive puis relance les services
+  set -e
+  tar -C / -xzpf -
+  systemctl daemon-reload
+  systemctl enable --now php8.4-fpm mariadb >/dev/null
+  nginx -t && systemctl reload nginx || systemctl restart nginx
+  for s in caboche samiria pm2-plein; do systemctl enable -q "$s"; systemctl restart "$s" || echo "::warning::$s ne démarre pas"; done
+  systemctl enable -q samiria-sauvegarde.timer 2>/dev/null && systemctl start samiria-sauvegarde.timer || true
+  if [ "${1:-}" = tout ]; then
+    for s in pm2-jimmy cloudflared openvpn-server@jimmy; do systemctl enable -q "$s" 2>/dev/null; done
+    systemctl restart pm2-jimmy || echo "::warning::pm2-jimmy ne démarre pas"
+    chown jimmy:crontab /var/spool/cron/crontabs/jimmy 2>/dev/null || true
+    # tunnel et VPN démarrés seulement à la bascule (un seul serveur à la fois)
+  fi
+  echo "Copie reçue. Services :"
+  systemctl is-active nginx php8.4-fpm mariadb caboche samiria pm2-plein | paste -sd' '
+}
+
+base_import() { mysql; echo "Base importée : $(mysql -N -e 'SELECT COUNT(*) FROM information_schema.tables WHERE table_schema="portfolio"') tables."; }
+
+verifier_local() {   # sur le NOUVEAU serveur : chaque site répond en local
+  for h in jimmybomy.fr caboche.jimmybomy.fr samiria.jimmybomy.fr oupartmonplein.fr; do
+    for u in / /mentions-legales/ /api/avis.php /api/health; do
+      c=$(curl -sk -o /dev/null -m 15 -w '%{http_code}' --resolve "$h:443:127.0.0.1" "https://$h$u"); echo "$h$u -> $c"
+    done
+  done
+}
+
 case "$MODE" in
   inventaire) inventaire "${2:-}" ;;
   etat) etat ;;
+  preparer) preparer ;;
+  emballer) emballer "${2:-}" ;;
+  base-export) base_export ;;
+  recevoir) recevoir "${2:-}" ;;
+  base-import) base_import ;;
+  verifier) verifier_local ;;
   *) echo "mode inconnu : $MODE"; exit 1 ;;
 esac

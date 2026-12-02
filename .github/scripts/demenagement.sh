@@ -182,6 +182,53 @@ U
 
 derniere_sauvegarde() { f=$(ls -1 /var/backups/vps/vps-*.tar.age | sort | tail -1); cat "$f"; }
 
+arreter_ancien() {   # sur l'ANCIEN serveur : plus aucune écriture de données (nginx reste allumé)
+  for u in caboche samiria pm2-plein pm2-jimmy samiria-sauvegarde.timer; do systemctl stop "$u" 2>/dev/null || true; done
+  runuser -u plein -- env PATH=/opt/node24/bin:$PATH HOME=/home/plein pm2 kill >/dev/null 2>&1 || true
+  runuser -u jimmy -- env HOME=/home/jimmy pm2 kill >/dev/null 2>&1 || true
+  crontab -l -u jimmy > /root/crontab-jimmy.avant-demenagement 2>/dev/null && crontab -r -u jimmy || true
+  echo "Ancien serveur : services arrêtés ($(systemctl is-active caboche samiria pm2-plein pm2-jimmy | paste -sd' ' || true))"
+}
+
+emballer_recent() {   # sur l'ANCIEN serveur : seulement ce qui a changé depuis la première copie
+  cd /
+  local F=""; for x in $LISTE_SITES $LISTE_JIMMY etc/nftables.conf etc/sysctl.d; do [ -e "/$x" ] && F="$F $x"; done
+  tar --newer-mtime="$1" --exclude='*/node_modules' --exclude='*/venv' -czf - $F
+}
+
+recevoir_final() {   # sur le NOUVEAU serveur : dernières données, puis tout démarre ici
+  set -e
+  tar -C / -xzpf -
+  mv /etc/nftables.conf /root/demenagement/nftables.ancien.conf 2>/dev/null || true   # appliqué à part (étape pare-feu)
+  rm -f /etc/nginx/sites-enabled/default
+  [ -f /root/demenagement/crontab-jimmy ] && crontab -u jimmy /root/demenagement/crontab-jimmy
+  sysctl --system >/dev/null 2>&1 || true
+  systemctl daemon-reload
+  nginx -t && systemctl reload nginx
+  for u in caboche samiria pm2-plein pm2-jimmy samiria-sauvegarde.timer openvpn-server@jimmy cloudflared; do
+    systemctl enable -q "$u" 2>/dev/null || true; systemctl restart "$u" || echo "::warning::$u ne démarre pas"
+  done
+  sleep 8
+  echo "Nouveau serveur : $(systemctl is-active nginx php8.4-fpm mariadb caboche samiria pm2-plein pm2-jimmy cloudflared openvpn-server@jimmy | paste -sd' ' || true)"
+  runuser -u jimmy -- env HOME=/home/jimmy pm2 jlist 2>/dev/null | python3 -c 'import json,sys;[print(" pm2:",p["name"],p["pm2_env"]["status"]) for p in json.load(sys.stdin)]' || true
+}
+
+couper_ancien() {   # sur l'ANCIEN serveur : tunnel et VPN arrêtés, rien ne redémarre au reboot. Fichiers gardés.
+  for u in cloudflared openvpn-server@jimmy caboche samiria pm2-plein pm2-jimmy samiria-sauvegarde.timer; do systemctl disable -q --now "$u" 2>/dev/null || true; done
+  echo "Ancien serveur en veille : $(systemctl is-active cloudflared openvpn-server@jimmy | paste -sd' ' || true) (nginx garde les sites en lecture seule)"
+}
+
+pare_feu() {   # sur le NOUVEAU serveur : comme l'ancien (80/443 seulement depuis Cloudflare), SSH 37882 seulement, mot de passe coupé
+  set -e
+  local IF; IF=$(ip route show default | awk '{print $5; exit}')
+  sed "s/oifname \"ens18\"/oifname \"$IF\"/" /root/demenagement/nftables.ancien.conf > /etc/nftables.conf
+  nft -c -f /etc/nftables.conf
+  systemctl enable -q nftables && systemctl restart nftables
+  printf 'Port 37882\nPermitRootLogin prohibit-password\nPasswordAuthentication no\nKbdInteractiveAuthentication no\nPubkeyAuthentication yes\n' > /etc/ssh/sshd_config.d/10-jimmybomy.conf
+  sshd -t && systemctl restart ssh
+  echo "Pare-feu en place (interface $IF). SSH : $(sshd -T | grep -iE '^(port|passwordauthentication) ' | tr '\n' ' ')"
+}
+
 case "$MODE" in
   inventaire) inventaire "${2:-}" ;;
   etat) etat ;;
@@ -194,6 +241,11 @@ case "$MODE" in
   pause) pause ;;
   infos) infos "${2:-}" ;;
   sauvegardes) sauvegardes ;;
+  arreter-ancien) arreter_ancien ;;
+  emballer-recent) emballer_recent "$2" ;;
+  recevoir-final) recevoir_final ;;
+  couper-ancien) couper_ancien ;;
+  pare-feu) pare_feu ;;
   derniere-sauvegarde) derniere_sauvegarde ;;
   *) echo "mode inconnu : $MODE"; exit 1 ;;
 esac

@@ -318,7 +318,7 @@ b{font-weight:600;color:var(--ink)}
 .review-ask b{color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:900px){
-  .avis-in{grid-template-columns:1fr;grid-template-areas:"lead" "sum" "list" "ask"}
+  .avis-in{grid-template-columns:1fr;grid-template-rows:auto;grid-template-areas:"lead" "sum" "list" "ask"}
   .avis-lead{padding-right:0}
   .gsum{border-left:0;padding-left:0;margin-top:48px;border-bottom:1px solid var(--line)}
   .review-ask{border-left:0;padding-left:0;margin-top:28px}

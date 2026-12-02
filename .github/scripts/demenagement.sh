@@ -236,6 +236,27 @@ pare_feu() {   # sur le NOUVEAU serveur : comme l'ancien (80/443 seulement depui
   echo "Pare-feu en place (interface $IF). SSH : $(sshd -T | grep -iE '^(port|passwordauthentication) ' | tr '\n' ' ')"
 }
 
+samiria_export() {   # sur l'ANCIEN serveur (Samiria arrêté depuis la bascule) : la vraie partie à jour
+  cd /var/lib/samiria
+  local F=""; for x in samiria.json chat.json photos; do [ -e "$x" ] && F="$F $x"; done
+  echo "Ancien : samiria.json du $(date -r samiria.json '+%F %T %Z'), $(stat -c %s samiria.json) octets" >&2
+  tar -czf - $F
+}
+
+samiria_restaurer() {   # sur le NOUVEAU serveur : on arrête d'abord (l'arrêt réécrit le fichier), puis on remet
+  set -e
+  local T; T=$(date +%Y%m%d-%H%M%S)
+  systemctl stop samiria
+  tar -C /var/lib -czf "/root/samiria-avant-restauration-$T.tar.gz" samiria
+  echo "Nouveau : état remplacé gardé dans /root/samiria-avant-restauration-$T.tar.gz"
+  tar -C /var/lib/samiria -xzf -
+  chown -R samiria:samiria /var/lib/samiria
+  echo "Nouveau : samiria.json du $(date -r /var/lib/samiria/samiria.json '+%F %T %Z'), $(stat -c %s /var/lib/samiria/samiria.json) octets"
+  systemctl start samiria
+  sleep 5
+  echo "Nouveau : samiria $(systemctl is-active samiria), HTTP local $(curl -s -o /dev/null -m 5 -w '%{http_code}' http://127.0.0.1:3471/)"
+}
+
 case "$MODE" in
   inventaire) inventaire "${2:-}" ;;
   etat) etat ;;
@@ -254,5 +275,7 @@ case "$MODE" in
   couper-ancien) couper_ancien ;;
   pare-feu) pare_feu ;;
   derniere-sauvegarde) derniere_sauvegarde ;;
+  samiria-export) samiria_export ;;
+  samiria-restaurer) samiria_restaurer ;;
   *) echo "mode inconnu : $MODE"; exit 1 ;;
 esac

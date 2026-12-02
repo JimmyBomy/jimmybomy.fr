@@ -60,6 +60,7 @@ function avis_fetch(array $c): ?array {
             'text'   => mb_substr($text, 0, 600),
             'date'   => substr((string)($r['publishTime'] ?? ''), 0, 10),
             'url'    => (string)($r['googleMapsUri'] ?? ''),
+            'photo'  => preg_replace('#^//#', 'https://', (string)($r['authorAttribution']['photoUri'] ?? '')),
         ];
     }
     return [

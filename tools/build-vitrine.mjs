@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 11; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 12; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -318,18 +318,6 @@ ${head}
         </article>`).join("\n        ")}
       </div>
 
-      <figure class="quote">
-        <blockquote><p>${t("« Les commerçants à qui je l'ai montrée ont adoré. C'est du bon travail, Amitié Artisan reprend vie. »", "“The shopkeepers I showed it to loved it. It's good work, Amitié Artisan is coming back to life.”")}</p></blockquote>
-        <figcaption><b>Christophe</b>, ${t("président d'Amitié Artisan", "chairman of Amitié Artisan")}</figcaption>
-      </figure>
-
-      <div class="greviews" id="greviews" hidden></div>
-
-      <div class="review-ask">
-        <p><b>${t("Vous êtes client ?", "Already a client?")}</b> ${t("Laissez un avis sur Google : ça prend une minute et ça m'aide énormément.", "Leave a Google review: it takes a minute and helps me a lot.")}</p>
-        <a class="b b-ghost" href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">${t("Laisser un avis", "Leave a review")}</a>
-      </div>
-
       <div class="side">
         <h3 class="side-h">${t("Et à côté, ce que je crée pour moi", "And on the side, what I build for myself")}</h3>
         <div class="side-grid">
@@ -350,6 +338,36 @@ ${head}
               ${list.map((o) => `<li><a href="${esc(o.href)}"${o.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(o.name)}</a><span class="all-what">${esc(o.what)}</span><span class="all-year">${o.year}</span></li>`).join("\n              ")}
             </ul>
           </div>`).join("\n          ")}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec avis" id="avis" aria-labelledby="h-avis">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-avis">${t("Ce qu'en disent ceux qui m'ont fait confiance.", "What the people who trusted me say.")}</h2>
+      </div>
+      <div class="avis-in">
+        <figure class="avis-lead">
+          <span class="avis-mark" aria-hidden="true">“</span>
+          <blockquote><p>${t("Les commerçants à qui je l'ai montrée ont adoré. C'est du bon travail, Amitié Artisan reprend vie.", "The shopkeepers I showed it to loved it. It's good work, Amitié Artisan is coming back to life.")}</p></blockquote>
+          <figcaption>
+            <a class="avis-who" href="${t("/realisations/amitie-artisan/", "/en/realisations/amitie-artisan/")}">
+              <span><b>Christophe</b>${t("Président d'Amitié Artisan", "Chairman of Amitié Artisan")}<em>${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</em></span>
+            </a>
+          </figcaption>
+        </figure>
+        <div class="avis-g">
+          <a class="gsum" id="gsum" href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">
+            <svg class="glogo" viewBox="0 0 48 48" aria-hidden="true"><path fill="#ffc107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#ff3d00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4caf50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976d2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>
+            <span class="gsum-t"><b>${t("Avis Google", "Google reviews")}</b><span class="gsum-n" id="gsum-n">${t("Voir la fiche", "See the profile")}</span></span>
+          </a>
+          <ul class="glist" id="greviews" hidden></ul>
+          <div class="review-ask">
+            <p><b>${t("Vous êtes client ?", "Already a client?")}</b> ${t("Laissez un avis sur Google : ça prend une minute et ça m'aide énormément.", "Leave a Google review: it takes a minute and helps me a lot.")}</p>
+            <a class="b b-ghost" href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">${t("Laisser un avis", "Leave a review")}</a>
+          </div>
         </div>
       </div>
     </div>

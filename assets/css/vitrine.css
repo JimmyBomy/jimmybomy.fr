@@ -272,28 +272,53 @@ b{font-weight:600;color:var(--ink)}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
-/* Demande d'avis Google, sous la citation client */
-.review-ask{margin:36px 0 0;max-width:860px;display:flex;align-items:center;gap:14px 20px;flex-wrap:wrap;color:var(--muted)}
-.review-ask p{margin:0}
-.review-ask b{color:var(--ink)}
-/* Avis Google (remplis par vitrine.js depuis api/avis.php) */
-.greviews{margin:40px 0 0;max-width:960px}
-.gsum{display:inline-flex;align-items:center;gap:12px}
-.gsum:hover .gcount{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
-.gnote{font:800 26px/1 var(--fd)}
-.gstars{display:inline-flex;gap:2px;font-size:18px;line-height:1;color:rgba(255,255,255,.18)}
+/* Avis : la citation de Christophe à gauche, les avis Google (vitrine.js, api/avis.php) à droite */
+.avis{padding-top:40px}
+.avis-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+.avis-lead{padding-right:64px}
+.avis-mark{display:block;height:64px;margin-bottom:8px;font:800 128px/1 var(--fd);color:var(--lime);overflow:hidden}
+.avis-lead p{font:700 clamp(27px,3.1vw,42px)/1.2 var(--fd);letter-spacing:-.02em;text-wrap:balance}
+.avis-who{display:inline-block;margin-top:34px;padding-top:20px;border-top:1px solid var(--line2)}
+.avis-who span{display:flex;flex-direction:column;line-height:1.4;color:var(--muted);font-size:15px}
+.avis-who b{font-size:17px}
+.avis-who em{font-style:normal;font-weight:600;font-size:14px;color:var(--lime);margin-top:3px}
+.avis-who:hover em{text-decoration:underline;text-underline-offset:3px}
+.avis-g{border-left:1px solid var(--line);padding:6px 0 0 48px}
+.gsum{display:flex;align-items:center;gap:14px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.glogo{width:34px;height:34px;flex:none}
+.gsum-t{display:flex;flex-direction:column;gap:3px;line-height:1.25}
+.gsum-t>b{font-size:17px}
+.gsum-n{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;color:var(--muted);font-size:15px}
+.gsum:hover .gcount{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.gnote{font:800 19px/1 var(--fd);color:var(--ink)}
+.gstars{display:inline-flex;gap:2px;font-size:16px;line-height:1;color:rgba(255,255,255,.18)}
 .gstars .on{color:#ffc857}
-.gcount{color:var(--muted);font-size:15px}
-.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px;text-align:left}
-.gcard{padding-top:18px;border-top:1px solid var(--line)}
-.gcard-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
-.gcard-top span:last-child{display:flex;flex-direction:column;line-height:1.3}
-.gcard small{color:var(--dim);font-size:13px}
-.gav{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--ink);background:rgba(255,255,255,.1)}
-.gcard .gstars{font-size:15px}
-.gcard blockquote{margin-top:10px;color:var(--muted);font-size:15px;line-height:1.6}
+.glist{list-style:none}
+.grev{padding:22px 0;border-bottom:1px solid var(--line)}
+.grev-top{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:13px;align-items:center}
+.gav{width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;background:rgba(255,255,255,.08)}
+.grev-who{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+.grev-who b{text-transform:capitalize;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.grev-who a:hover b{text-decoration:underline;text-underline-offset:3px}
+.grev-who small{color:var(--dim);font-size:13px}
+.grev-txt{margin-top:13px;color:#c4c6d4;line-height:1.6;white-space:pre-line}
+.grev-none{margin-top:9px;color:var(--dim);font-size:14px}
+.review-ask{margin-top:28px;color:var(--muted)}
+.review-ask p{margin-bottom:16px}
+.review-ask b{color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:560px){.gsum{flex-wrap:wrap;gap:8px 12px}}
+@media (max-width:900px){
+  .avis-in{grid-template-columns:1fr}
+  .avis-lead{padding-right:0}
+  .avis-g{border-left:0;padding:0;margin-top:60px}
+}
+@media (max-width:760px){
+  .avis{padding-top:20px}
+  .avis-mark{height:50px;font-size:100px}
+  .avis-who{margin-top:28px}
+  .avis-g{margin-top:48px}
+  .review-ask .b{width:100%}
+}
 
 /* Tous les autres projets : la même liste que BomyOS (tools/projets.mjs) */
 .all{margin-top:72px}

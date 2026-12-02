@@ -74,7 +74,7 @@ test("chaque projet vitrine est aussi dans le HTML lu par Google et les lecteurs
 test("les fichiers locaux référencés par BomyOS existent", () => {
   const refs = [...html.matchAll(/(?:src|href)="(?!https?:|mailto:|tel:|data:|#)([^"]+)"/g)].map((m) => m[1]);
   for (const r of refs) {
-    if (r.endsWith("/") || r.startsWith("/#")) continue; // pages servies par Apache
+    if (r.endsWith("/") || r.startsWith("/#")) continue; // pages servies par nginx
     assert.ok(exists(r), `fichier manquant : ${r}`);
   }
 });

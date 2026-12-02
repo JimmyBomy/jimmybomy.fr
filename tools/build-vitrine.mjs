@@ -1317,6 +1317,100 @@ ${study}
 }
 export function buildFiche(id, lang) { return fin(lang, fichePage(id, lang)); }
 
+
+// Pages liste /projets/ et /realisations/ (fr, en) : elles remplacent le 403 du dossier brut.
+function listePage(kind, L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const { PROJECTS, LABS, en: tr } = loadProjets();
+  const all = { ...PROJECTS, ...LABS };
+  const tx = (s) => (en ? tr(s) : s);
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const pre = en ? "/en" : "";
+  const isReal = kind === "realisations";
+  const ids = isReal ? ["amitie", "tonybedja", "fannyspirit"] : ["mandibules", "samiria", "oupartmonplein", "caboche", "sillenbach", "boulangerie"];
+  const href = (id) => {
+    if (id === "amitie") return pre + "/realisations/amitie-artisan/";
+    if (FICHES[id]) return ficheUrl(id, L);
+    if (isReal) return all[id].link;
+    return "/projets/" + id + "/";
+  };
+  const path = pre + "/" + kind + "/";
+  const url = "https://jimmybomy.fr" + path;
+  const title = isReal ? t("Réalisations", "Client work") : t("Projets", "Projects");
+  const hook = isReal
+    ? t("Les sites que j'ai faits ou repris pour des clients, avec ce qui a été fait pour chacun.", "The websites I built or took over for clients, with what was done for each.")
+    : t("Mes jeux et mes sites perso : ce que j'ai construit, comment, et où y jouer.", "My games and personal sites: what I built, how, and where to try them.");
+  const cards = ids.map((id) => {
+    const p = all[id];
+    const ext = /^https?:/.test(href(id));
+    return `      <a class="card" href="${href(id)}"${ext ? ' target="_blank" rel="noopener"' : ""}>
+        <img src="${p.img}" alt="" width="480" height="300" loading="lazy">
+        <span class="ct"><b>${esc(tx(p.name))}</b><i>${esc(tx(p.cat))}</i><span>${esc(tx(p.hook || p.desc))}</span></span>
+      </a>`;
+  }).join("\n");
+  return `<!DOCTYPE html>
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${title} · Jimmy Bomy</title>
+<meta name="description" content="${esc(hook)}" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#05060a" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/${kind}/" />
+<link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/${kind}/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Jimmy Bomy" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${title}" />
+<meta property="og:description" content="${esc(hook)}" />
+<meta property="og:image" content="https://jimmybomy.fr/og.png" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/legal.css?v=1" />
+<style>
+.win{max-width:980px}
+.hook{font-size:17px;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px;margin-top:22px}
+.card{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid var(--glass-brd);background:rgba(255,255,255,.03);text-decoration:none;color:var(--ink)}
+.card:hover{background:rgba(255,255,255,.07)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover}
+.ct{display:flex;flex-direction:column;gap:6px;padding:14px 16px 18px}
+.ct b{font-size:17px}.ct i{font-style:normal;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ct span{font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Navigation">
+  <a id="back" href="${en ? "/en/" : "/"}">${t("‹ Accueil", "‹ Home")}</a><span class="sp"></span>
+  <a class="lnk" href="${en ? "/en/" : "/"}#contact">Contact</a>
+</nav>
+<main class="win">
+  <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">${title}</div></div>
+  <div class="win-body">
+    <article class="legal-doc">
+      <h1>${title}</h1>
+      <p class="hook">${esc(hook)}</p>
+      <div class="cards">
+${cards}
+      </div>
+      <p class="upd"><a href="${en ? "/en/" : "/"}">${t("Retour à l'accueil", "Back to the home page")}</a> · <a href="${en ? "/en/" : "/"}bomyos/">${t("Voir le portfolio BomyOS", "See the BomyOS portfolio")}</a> · <a href="${en ? "/" + kind + "/" : "/en/" + kind + "/"}" hreflang="${en ? "fr" : "en"}">${t("English version", "Version française")}</a></p>
+    </article>
+  </div>
+</main>
+<p class="foot">© Jimmy Bomy · <a href="${t("/mentions-legales/", "/en/legal-notice/")}">${t("Mentions légales", "Legal notice")}</a> · <a href="${t("/confidentialite/", "/en/privacy/")}">${t("Confidentialité", "Privacy")}</a></p>
+</body>
+</html>
+`;
+}
+export function buildListe(kind, lang) { return fin(lang, listePage(kind, lang)); }
+
 export function buildSedan(lang) { return fin(lang, sedanPage(lang)); }
 
 export function buildMetier(id, lang) { return fin(lang, metierPage(id, lang)); }
@@ -1343,6 +1437,11 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     for (const id of Object.keys(METIERS)) {
       mkdirSync(new URL(METIERS[id][L].slice(1), root), { recursive: true });
       writeFileSync(new URL(METIERS[id][L].slice(1) + "index.html", root), buildMetier(id, L));
+    }
+    for (const kind of ["projets", "realisations"]) {
+      const dir = (L === "en" ? "en/" : "") + kind + "/";
+      mkdirSync(new URL(dir, root), { recursive: true });
+      writeFileSync(new URL(dir + "index.html", root), buildListe(kind, L));
     }
     for (const id of Object.keys(FICHES)) {
       const dir = ficheUrl(id, L).slice(1);

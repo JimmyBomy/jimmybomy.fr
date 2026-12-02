@@ -52,5 +52,5 @@ les fichiers référencés, les textes alternatifs des images, le service worker
 
 ## Déploiement
 
-Hébergé sur mon VPS Linux (Apache). Chaque fusion sur `main` déclenche la GitHub Action `Déploiement VPS`,
+Hébergé sur mon VPS Linux (nginx). Chaque fusion sur `main` déclenche la GitHub Action `Déploiement VPS`,
 qui se connecte en SSH et fait un `git pull` dans `/var/www/jimmybomy.fr`.

@@ -55,15 +55,14 @@ b{font-weight:600;color:var(--ink)}
 .lede{font-size:clamp(17px,1.5vw,19px);color:#c9cbd9;max-width:36em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 18px}
 .proof{font-size:14.5px;color:var(--muted)}
-.hero-art{position:relative;display:flex;flex-direction:column;min-height:0}
+.hero-art{position:relative;aspect-ratio:1.18;min-height:0}
 .frame{border-radius:14px;overflow:hidden;background:#101226;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 70px -20px rgba(0,0,0,.7)}
 .frame-bar{height:30px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);border-bottom:1px solid var(--line)}
 .frame-url{font-size:11.5px;color:var(--muted);padding:3px 14px;border-radius:7px;background:rgba(255,255,255,.06);letter-spacing:.01em}
 .frame img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
-/* deux aperçus en escalier : celui du dessous ne cache que le bas de l'autre */
-.hero-art .frame{position:relative;width:76%}
-.f-back{align-self:flex-start}
-.f-front{align-self:flex-end;margin-top:-7%;z-index:1}
+.hero-art .frame{position:absolute;width:82%}
+.f-back{right:0;top:0}
+.f-front{left:0;bottom:0}
 
 /* sections */
 .sec{padding:110px 0}

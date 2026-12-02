@@ -17,12 +17,14 @@ jobs:
       - name: Mise à jour et audit sur le VPS
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-          VPS_HOST: ${{ secrets.VPS_HOST }}
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_KEY" | tr -d '\r' > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
+          # adresse du serveur chiffrée pour la clé des Actions (dépôt public, Cloudflare la cache)
+          command -v age >/dev/null || sudo apt-get install -y -qq age >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null; }
+          VPS_HOST=$(age -d -i ~/.ssh/deploy_key .github/vps-host.age); echo "::add-mask::$VPS_HOST"
           ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes -o ServerAliveInterval=30 \
             "root@$VPS_HOST" 'bash -s' < .github/scripts/securite-php.sh

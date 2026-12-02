@@ -318,7 +318,7 @@ ${head}
         </article>`).join("\n        ")}
       </div>
 
-      <div class="side">
+      <div class="side" id="perso">
         <h3 class="side-h">${t("Et à côté, ce que je crée pour moi", "And on the side, what I build for myself")}</h3>
         <div class="side-grid">
           ${side.map((s) => `<a class="side-card" href="${s.url}"${s.ext ? ' target="_blank" rel="noopener"' : ""}>

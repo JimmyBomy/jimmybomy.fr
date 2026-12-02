@@ -57,15 +57,17 @@
 </head>
 <body>
 <nav class="topbar" aria-label="Navigation">
-  <a id="back" href="/#projets">‹ Accueil</a><span class="sp"></span>
+  <a id="back" href="/#perso">‹ Accueil</a><span class="sp"></span>
   <a class="lnk" href="/#projets">Projets</a>
   <a class="lnk" href="/#contact">Contact</a>
 </nav>
 <script>
-(function(){var a=document.getElementById("back"),r;try{r=new URL(document.referrer)}catch(e){return}
-if(r.origin!==location.origin)return;var p=r.pathname;
-if(/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
-else if(/^\/en\//.test(p)){a.href="/en/#projets";a.textContent="\u2039 Home"}})();
+(function(){var a=document.getElementById("back"),r,p="/";try{r=new URL(document.referrer)}catch(e){r=null}
+var same=r&&r.origin===location.origin;if(same)p=r.pathname;
+if(same&&/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
+else if(same&&/^\/en\//.test(p)){a.href="/en/#perso";a.textContent="\u2039 Home"}
+else a.href="/#perso";
+a.addEventListener("click",function(e){if(same&&history.length>1){e.preventDefault();history.back()}});})();
 </script>
 <main class="win">
   <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">Samiria.app</div></div>
@@ -100,7 +102,7 @@ else if(/^\/en\//.test(p)){a.href="/en/#projets";a.textContent="\u2039 Home"}})(
 
       <h2>Fiche</h2>
       <dl><dt>Rôle</dt><dd>Idée, game design &amp; tests · développement assisté par IA</dd><dt>Année</dt><dd>2026</dd><dt>Contexte</dt><dd>Projet personnel</dd></dl>
-      <p class="upd"><a href="/#projets">Retour à l'accueil</a> · <a href="/#contact">Me contacter</a></p>
+      <p class="upd"><a href="/#perso">Retour à l'accueil</a> · <a href="/#contact">Me contacter</a></p>
     </article>
   </div>
 </main>

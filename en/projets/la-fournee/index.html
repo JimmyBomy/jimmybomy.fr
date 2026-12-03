@@ -50,12 +50,7 @@
   <a class="lnk" href="/en/#projets">Projects</a>
   <a class="lnk" href="/en/#contact">Contact</a>
 </nav>
-<script>
-(function(){var a=document.getElementById("back"),r,p="";try{r=new URL(document.referrer)}catch(e){r=null}
-var same=r&&r.origin===location.origin;if(same)p=r.pathname;
-if(same&&/^\/(en\/)?bomyos\//.test(p)){a.href=p+"#projets";a.textContent="\u2039 BomyOS"}
-a.addEventListener("click",function(e){if(same&&history.length>1){e.preventDefault();history.back()}});})();
-</script>
+<script src="/assets/js/retour.js?v=1"></script>
 <main class="win">
   <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">La Fournée de Sedan</div></div>
   <div class="win-body">

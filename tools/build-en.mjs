@@ -37,7 +37,7 @@ export function buildEn() {
       '"description": "Websites for shops, craftspeople and independent businesses in the Ardennes and the Aube, France: business websites, booking, redesigns, maintenance and hosting. Free 15-minute call, tailored quote."');
 
   // 3. Liens vers le site
-  // (plus de bouton de langue : la langue suit celle du navigateur, voir tools/langue-auto.js)
+  // (plus de bouton de langue : la langue suit celle du navigateur, voir assets/js/langue.js)
   rep('<a href="/" class="icb mb-site"', '<a href="/en/" class="icb mb-site"');
   rep('<a href="/">Revenir au site</a>', '<a href="/en/">Revenir au site</a>');
 

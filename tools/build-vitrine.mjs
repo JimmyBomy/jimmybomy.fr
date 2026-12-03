@@ -248,7 +248,7 @@ function page(L) {
 <meta name="twitter:image" content="https://jimmybomy.fr/og.png?v=3" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script src="/assets/js/langue.js?v=1"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -514,7 +514,7 @@ function amitiePage(L) {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script src="/assets/js/langue.js?v=1"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -655,7 +655,7 @@ function sedanPage(L) {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script src="/assets/js/langue.js?v=1"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -969,7 +969,7 @@ function metierPage(id, L) {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script src="/assets/js/langue.js?v=1"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1099,7 +1099,7 @@ function naruklaPage(L) {
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="/icon-192.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
+<script src="/assets/js/langue.js?v=1"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1279,12 +1279,7 @@ function fichePage(id, L) {
   <a class="lnk" href="${en ? "/en/" : "/"}#projets">${t("Projets", "Projects")}</a>
   <a class="lnk" href="${en ? "/en/" : "/"}#contact">Contact</a>
 </nav>
-<script>
-(function(){var a=document.getElementById("back"),r,p="";try{r=new URL(document.referrer)}catch(e){r=null}
-var same=r&&r.origin===location.origin;if(same)p=r.pathname;
-if(same&&/^\\/(en\\/)?bomyos\\//.test(p)){a.href=p+"#projets";a.textContent="\\u2039 BomyOS"}
-a.addEventListener("click",function(e){if(same&&history.length>1){e.preventDefault();history.back()}});})();
-</script>
+<script src="/assets/js/retour.js?v=1"></script>
 <main class="win">
   <div class="win-bar" aria-hidden="true"><div class="lights"><i></i><i></i><i></i></div><div class="wtitle">${esc(name)}</div></div>
   <div class="win-body">

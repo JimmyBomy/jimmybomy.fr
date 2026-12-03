@@ -1,7 +1,7 @@
 // Tests automatiques du portfolio BomyOS — sans dépendance : `node --test tests/`
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
 import vm from "node:vm";
 
 const root = new URL("../", import.meta.url);
@@ -229,10 +229,10 @@ test("l'accueil (FR et EN) parle aux clients : projets perso en une ligne, le re
 });
 
 test("la langue suit celle du navigateur, sans bouton de langue", () => {
-  const js = read("tools/langue-auto.js").trim();
+  assert.ok(exists("assets/js/langue.js"));
   for (const f of ["index.html", "en/index.html", "bomyos/index.html", "en/bomyos/index.html"]) {
     const h = read(f);
-    assert.ok(h.includes(`<script>${js}</script>`), `${f} : redirection de langue manquante ou pas à jour`);
+    assert.match(h, /<script src="\/assets\/js\/langue\.js\?v=\d+"><\/script>/, `${f} : redirection de langue manquante`);
     assert.ok(!/>(EN|FR|English|Français)<\/a>/.test(h), `${f} : il reste un bouton de langue`);
   }
 });
@@ -335,4 +335,17 @@ test("les fiches des projets perso sont à jour, reliées depuis l'accueil, sans
     if (FICHES[id].demo) assert.match(h, /noindex/, `${file} : une démo reste en noindex`);
     else assert.ok(read("sitemap.xml").includes(`<loc>https://jimmybomy.fr${url}</loc>`), `sitemap : ${url} manquant`);
   }
+});
+
+test("aucun script inline sur le site (CSP sans unsafe-inline)", () => {
+  const libres = /^(jeux|projets\/(sillenbach|demo-boulangerie)|tools|tests|node_modules|\.git)(\/|$)/;
+  const pages = [];
+  const walk = (d) => { for (const n of readdirSync(new URL(d, root))) { const p = d + n; if (libres.test(p)) continue; const st = statSync(new URL(p, root)); if (st.isDirectory()) walk(p + "/"); else if (/\.(html|php)$/.test(n)) pages.push(p); } };
+  walk("");
+  for (const f of pages) {
+    const h = read(f);
+    assert.ok(!/<script(?![^>]*\bsrc=)(?![^>]*type="application\/ld\+json")(?![^>]*\bnonce=)[^>]*>/.test(h), `${f} : script inline`);
+    assert.ok(!/\son[a-z]+="/.test(h), `${f} : attribut on... inline`);
+  }
+  assert.ok(!/\son[a-z]+="/.test(js), "bomyos.js : attribut on... inline");
 });

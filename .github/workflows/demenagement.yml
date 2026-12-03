@@ -124,6 +124,8 @@ jobs:
               nouveau "mkdir -p /root/enq && cat > /root/enq/suppr.mjs" < .github/scripts/suppr.mjs
               nouveau "MB=$MB bash -s" < .github/scripts/suppr-run.sh 2>&1 | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
               echo "Sortie chiffrée ($(wc -c < /tmp/sortie.b64) octets) :"; echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
+            bourse-lecture)
+              nouveau "node -" < .github/scripts/marche.mjs ;;
             presence)
               M=$(age -d -i ~/.ssh/deploy_key .github/enquete-motif.age); echo "::add-mask::$M"
               MB=$(printf %s "$M" | base64 -w0); echo "::add-mask::$MB"

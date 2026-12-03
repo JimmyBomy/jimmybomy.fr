@@ -210,6 +210,7 @@ function gameFrame(box){let f=box.querySelector("iframe");if(f)return f;
   f.setAttribute("allow","fullscreen; autoplay");f.setAttribute("allowfullscreen","");box.innerHTML="";box.appendChild(f);
   setTimeout(()=>{try{f.focus()}catch(e){}},300);return f;}
 document.addEventListener("click",e=>{
+  if(e.target.closest("[data-print]")){window.print();return;}
   const pl=e.target.closest("[data-gplay]");if(pl){gameFrame(pl.closest(".gframe"));return;}
   const fs=e.target.closest("[data-gfs]");if(!fs)return;
   const box=(fs.closest(".win-body,#msheetBody")||document).querySelector(".gframe");if(!box)return;
@@ -426,7 +427,7 @@ function content(app){
     <div class="sec">Compétences</div><div class="li"><span>Back</span><span class="muted">PHP · MySQL · Node.js · Linux/nginx (VPS)</span></div><div class="li"><span>Front</span><span class="muted">JavaScript · HTML/CSS · HTML5 Canvas</span></div>
     <div class="sec">Contact</div><div class="li"><span>${EMAIL} · ${PHONE}</span><span class="muted">Sedan / Troyes</span></div></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="/cv-jimmy-bomy.pdf" target="_blank" rel="noopener">Télécharger le CV (PDF) ↓</a>
-    <button class="btn ghost" onclick="window.print()" style="margin-top:24px">Imprimer</button></div>`;
+    <button class="btn ghost" data-print style="margin-top:24px">Imprimer</button></div>`;
   return "";
 }
 const titleFor=a=>a.startsWith("project:")?ALL[a.split(":")[1]].name:(APPS[a]?.title||a);

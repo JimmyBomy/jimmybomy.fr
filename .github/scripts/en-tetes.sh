@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# En-têtes de sécurité de jimmybomy.fr (et www), posés par nginx.
+# Un seul fichier, au niveau http : les valeurs sont vides pour les autres
+# sites du serveur (Caboche, Où part mon plein...), et nginx n'envoie pas un
+# en-tête vide. /admin et /api envoient déjà leurs propres en-têtes en PHP.
+# Usage : en-tetes.sh verifier | test | bloquant | retirer
+set -euo pipefail
+MODE="${1:-verifier}"
+CONF=/etc/nginx/conf.d/zz-en-tetes-jimmybomy.conf
+
+echo "=== add_header déjà présents dans la config nginx ==="
+nginx -T 2>/dev/null | grep -nE '^\s*(server_name|add_header|location|# configuration file)\b' | grep -vE 'zz-en-tetes-jimmybomy' || true
+
+case "$MODE" in
+  verifier) [ -f "$CONF" ] && { echo "=== $CONF ==="; cat "$CONF"; }; exit 0;;
+  retirer)
+    rm -f "$CONF"; nginx -t && systemctl reload nginx; echo "OK : en-têtes retirés, nginx rechargé"; exit 0;;
+  test) RO="Content-Security-Policy-Report-Only";;
+  bloquant) RO="Content-Security-Policy";;
+  *) echo "::error::mode inconnu : $MODE"; exit 1;;
+esac
+
+ANC="frame-ancestors 'self' https://jimmybomy.fr https://www.jimmybomy.fr"
+STRICT="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self'; frame-src 'self' https://samiria.jimmybomy.fr; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; $ANC"
+LIBRE="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; $ANC"
+
+PREV=""; [ -f "$CONF" ] && PREV=$(cat "$CONF")
+cat > "$CONF" <<CONFEOF
+# En-têtes de sécurité de jimmybomy.fr, mode : $MODE ($(date +%F))
+map \$host \$jb_site { hostnames; default 0; jimmybomy.fr 1; www.jimmybomy.fr 1; }
+map "\$jb_site:\$uri" \$jb_zone {
+  default "";
+  "~^1:/(admin|api)(/|\$)" "";
+  "~^1:/(jeux|travaux|projets/(sillenbach|demo-boulangerie|rois|lumina|backrooms))/" libre;
+  "~^1:" strict;
+}
+map \$jb_zone \$jb_csp { default ""; strict "$STRICT"; libre "$LIBRE"; }
+map \$jb_zone \$jb_hsts { default "max-age=15552000"; "" ""; }
+map \$jb_zone \$jb_xfo { default "SAMEORIGIN"; "" ""; }
+map \$jb_zone \$jb_nosniff { default "nosniff"; "" ""; }
+map \$jb_zone \$jb_ref { default "strict-origin-when-cross-origin"; "" ""; }
+map \$jb_zone \$jb_pp { default "camera=(), microphone=(), geolocation=(), payment=(), usb=()"; "" ""; }
+add_header Strict-Transport-Security \$jb_hsts always;
+add_header X-Frame-Options \$jb_xfo always;
+add_header X-Content-Type-Options \$jb_nosniff always;
+add_header Referrer-Policy \$jb_ref always;
+add_header Permissions-Policy \$jb_pp always;
+add_header $RO \$jb_csp always;
+CONFEOF
+
+if ! nginx -T 2>/dev/null | grep -q "$CONF"; then
+  rm -f "$CONF"; echo "::error::conf.d n'est pas inclus dans la config nginx : rien n'a été changé"; exit 1
+fi
+if nginx -t; then
+  systemctl reload nginx
+  echo "OK : $CONF posé (mode $MODE), nginx rechargé"; cat "$CONF" | head -3
+else
+  if [ -n "$PREV" ]; then printf '%s\n' "$PREV" > "$CONF"; else rm -f "$CONF"; fi
+  echo "::error::nginx refuse la config : retour à l'état d'avant, rien n'a été changé"; exit 1
+fi

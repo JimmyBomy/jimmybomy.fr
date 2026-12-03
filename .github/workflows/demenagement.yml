@@ -132,6 +132,7 @@ jobs:
               nouveau "cat > /root/enq/bourse.sh" < .github/scripts/bourse.sh
               nouveau "bash -s" < .github/scripts/bourse-run.sh | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
               echo "Sortie chiffrée ($(wc -c < /tmp/sortie.b64) octets) :"; echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
+            verif-sauvegarde) nouveau "bash -s" < .github/scripts/verif-sauvegarde.sh ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

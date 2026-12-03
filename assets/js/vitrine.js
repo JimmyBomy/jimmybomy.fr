@@ -1,4 +1,4 @@
-/* jimmybomy.fr : page d'accueil (site vitrine) : menu, formulaire de contact, statistiques de visite */
+/* jimmybomy.fr : page d'accueil (site vitrine) : barre du haut, formulaire de contact, statistiques de visite */
 (function () {
   var en = document.documentElement.lang === "en";
   var T = function (fr, e) { return en ? e : fr; };
@@ -16,27 +16,19 @@
   track("pageview");
   document.querySelectorAll("[data-track]").forEach(function (a) { a.addEventListener("click", function () { track(a.dataset.track); }); });
 
-  /* en-tête : fond dès qu'on défile ; bouton flottant caché en haut et sur le contact */
-  var top = document.getElementById("top"), fab = document.querySelector(".fab"), contact = document.getElementById("contact");
+  /* barre du haut : le verre se densifie dès qu'on défile ; l'entrée de menu de la section visible est marquée */
+  var top = document.getElementById("top"), contact = document.getElementById("contact");
+  var spy = [].slice.call(document.querySelectorAll("#nav a[href*='#'], .dock a[href*='#']")).map(function (a) {
+    var id = a.getAttribute("href").split("#")[1], el = id && document.getElementById(id);
+    return el && a.pathname === location.pathname ? { a: a, el: el } : null;
+  }).filter(Boolean);
   function onScroll() {
-    top.classList.toggle("solid", scrollY > 12 || nav.classList.contains("open"));
-    if (fab) {
-      var r = contact.getBoundingClientRect();
-      fab.classList.toggle("hide", scrollY < 400 || r.top < innerHeight);
-    }
+    top.classList.toggle("solid", scrollY > 12);
+    var cur = null;
+    spy.forEach(function (s) { if (s.el.getBoundingClientRect().top <= 140) cur = s.el; });
+    if (contact && contact.getBoundingClientRect().bottom <= innerHeight + 2) cur = contact;
+    spy.forEach(function (s) { if (s.el === cur) s.a.setAttribute("aria-current", "true"); else s.a.removeAttribute("aria-current"); });
   }
-
-  /* menu téléphone */
-  var nav = document.getElementById("nav"), burger = document.getElementById("burger");
-  function setMenu(open) {
-    nav.classList.toggle("open", open);
-    burger.setAttribute("aria-expanded", open ? "true" : "false");
-    burger.setAttribute("aria-label", open ? T("Fermer le menu", "Close the menu") : T("Ouvrir le menu", "Open the menu"));
-    onScroll();
-  }
-  burger.addEventListener("click", function () { setMenu(!nav.classList.contains("open")); });
-  nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
-  addEventListener("keydown", function (e) { if (e.key === "Escape" && nav.classList.contains("open")) { setMenu(false); burger.focus(); } });
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 

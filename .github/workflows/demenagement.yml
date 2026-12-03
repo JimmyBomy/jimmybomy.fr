@@ -121,6 +121,11 @@ jobs:
               M=$(age -d -i ~/.ssh/deploy_key .github/enquete-motif.age); echo "::add-mask::$M"
               MB=$(printf %s "$M" | base64 -w0); echo "::add-mask::$MB"
               nouveau "MB=$MB node -e 'const m=Buffer.from(process.env.MB,\"base64\").toString().split(\"|\");const s=JSON.parse(require(\"fs\").readFileSync(\"/var/lib/samiria/samiria.json\",\"utf8\"));const ps=Object.values(s.players);console.log(\"joueurs\",ps.length);for(const [i,n] of m.entries())console.log(\"nom n°\"+i,\"exact:\",ps.filter(p=>p.pseudo.toLowerCase()===n.toLowerCase()).length,\"approchant:\",ps.filter(p=>p.pseudo.toLowerCase().includes(n.toLowerCase())).length,\"alias:\",Object.keys(s.aliases||{}).filter(k=>k===n.toLowerCase()).length)'" ;;
+            enquete-vivant)
+              M=$(age -d -i ~/.ssh/deploy_key .github/enquete-motif.age); echo "::add-mask::$M"
+              nouveau "cat > /root/enq/enquete.mjs" < .github/scripts/enquete.mjs
+              nouveau "node /root/enq/enquete.mjs '$M' /var/lib/samiria/samiria.json" | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
+              echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

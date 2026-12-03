@@ -26,9 +26,10 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>(function(){var p=location.pathname,h=location.hash,en=p.indexOf("/en/")===0,w=(navigator.languages&&navigator.languages[0])||navigator.language||"fr",fr=/^fr/i.test(w);if(/bot|crawl|spider|slurp|lighthouse|headless|preview|facebookexternalhit/i.test(navigator.userAgent))fr=!en;var t=fr?(en?p.slice(3):p):(en?p:"/en"+p),s=decodeURIComponent(h.slice(1)).toLowerCase();if(/^\/(en\/)?$/.test(p)&&s&&!/^(services|projets|methode|apropos|contact|perso)$/.test(s))t=(fr?"/":"/en/")+"bomyos/";if(t!==p)location.replace(t+location.search+h);})();</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://jimmybomy.fr/creation-site-internet-artisan/#page","url":"https://jimmybomy.fr/creation-site-internet-artisan/","name":"Création de site internet pour artisans et commerçants | Jimmy Bomy","description":"Un site pour artisans et commerçants, partout en France : horaires, photos, produits, demandes de devis et fiche Google. J'ai remis en route Amitié Artisan, 76 artisans et 2 183 produits.","inLanguage":"fr","isPartOf":{"@id":"https://jimmybomy.fr/#site"},"about":{"@id":"https://jimmybomy.fr/creation-site-internet-artisan/#offre"}},{"@type":"Service","@id":"https://jimmybomy.fr/creation-site-internet-artisan/#offre","name":"Création de site internet pour artisans et commerçants","serviceType":"Création de site internet","url":"https://jimmybomy.fr/creation-site-internet-artisan/","provider":{"@id":"https://jimmybomy.fr/#service"},"areaServed":{"@type":"Country","name":"France"}},{"@type":"FAQPage","@id":"https://jimmybomy.fr/creation-site-internet-artisan/#questions","inLanguage":"fr","mainEntity":[{"@type":"Question","name":"Je n'ai pas de belles photos, c'est un problème ?","acceptedAnswer":{"@type":"Answer","text":"Non. Des photos prises avec un téléphone récent, à la lumière du jour, suffisent souvent. Je vous dis lesquelles prendre pendant l'appel, puis je les recadre et je les allège pour le site."}},{"@type":"Question","name":"Mon site peut prendre des commandes ou des demandes de devis ?","acceptedAnswer":{"@type":"Answer","text":"Oui, si vous en avez besoin : demande de devis, réservation ou click & collect. On en parle pendant l'appel, et ce qui est prévu est écrit dans le devis."}},{"@type":"Question","name":"J'ai déjà un site, vous pouvez le refaire ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Je regarde ce qui marche, je garde votre nom de domaine pour ne pas repartir de zéro sur Google, et je reprends le reste. Amitié Artisan était à l'arrêt quand je l'ai repris."}},{"@type":"Question","name":"Vous travaillez avec des artisans hors des Ardennes ?","acceptedAnswer":{"@type":"Answer","text":"Oui, partout en France. Tout se fait par téléphone, WhatsApp ou visio : pas besoin de se rencontrer pour que votre site soit en ligne."}},{"@type":"Question","name":"Combien coûte un site pour un artisan ou un commerce ?","acceptedAnswer":{"@type":"Answer","text":"Je n'affiche pas de prix, parce qu'une page pour un artisan et un site avec click & collect ne demandent pas le même travail. Après l'appel gratuit de 15 minutes, je vous envoie un devis sur mesure, et vous connaissez le montant exact avant que je commence. Le paiement se fait en deux fois : 30 % à la signature, 70 % à la mise en ligne."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://jimmybomy.fr/"},{"@type":"ListItem","position":2,"name":"Création de site internet pour artisans et commerçants","item":"https://jimmybomy.fr/creation-site-internet-artisan/"}]},{"@type":"ProfessionalService","@id":"https://jimmybomy.fr/#service","name":"Jimmy Bomy, création de sites internet","url":"https://jimmybomy.fr/","hasMap":"https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM"}]}</script>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/vitrine.css?v=20" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vitrine.css?v=19" />
 <script src="/assets/js/acces.js?v=2"></script>
 </head>
 <body>
@@ -36,7 +37,7 @@
 
 <header class="top" id="top">
   <div class="top-in">
-    <a class="brand" href="/" aria-label="Jimmy Bomy, accueil">Jimmy Bomy<i>.</i></a>
+    <a class="brand" href="/" aria-label="Jimmy Bomy, accueil"><span class="brand-mark" aria-hidden="true">JB</span><span>Jimmy Bomy</span></a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="/#services">Services</a>
       <a href="/#projets">Réalisations</a>
@@ -46,8 +47,9 @@
       <a class="nav-os" href="/bomyos/">Ouvrir BomyOS</a>
     </nav>
     <div class="top-r">
-      <a class="b b-ghost b-sm hide-s" href="/bomyos/">Ouvrir BomyOS</a>
-      <a class="b b-sm" href="/#contact">Me contacter</a>
+      <a class="b b-glass b-sm hide-s" href="/bomyos/">Ouvrir BomyOS</a>
+      <a class="b b-sm hide-s" href="/#contact">Me contacter</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
     </div>
   </div>
 </header>
@@ -130,14 +132,8 @@
   <p class="wrap copy">© 2026 Jimmy Bomy</p>
 </footer>
 
-<nav class="dock" aria-label="Navigation">
-  <a href="/#services"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg><span>Services</span></a>
-  <a href="/#projets"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18"/></svg><span>Réalisations</span></a>
-  <a href="/#methode"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 16V9.5A3.5 3.5 0 0 1 9.5 6H16"/></svg><span>Méthode</span></a>
-  <a href="/bomyos/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7.5 10 3 2-3 2M13 14.5h3.5"/></svg><span>BomyOS</span></a>
-  <a href="/#contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg><span>Contact</span></a>
-</nav>
+<a class="fab" href="https://wa.me/33788021676?text=Bonjour%20Jimmy%2C%20je%20voudrais%20un%20appel%20gratuit%20de%2015%20minutes%20pour%20mon%20site." target="_blank" rel="noopener" data-track="call" aria-label="Appel gratuit de 15 min sur WhatsApp"><span>Appel gratuit</span></a>
 
-<script src="/assets/js/vitrine.js?v=20"></script>
+<script src="/assets/js/vitrine.js?v=19"></script>
 </body>
 </html>

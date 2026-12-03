@@ -103,6 +103,13 @@ jobs:
               nouveau "mkdir -p /root/enq && cat > /root/enq/enquete.mjs" < .github/scripts/enquete.mjs
               nouveau "MB=$MB bash -s" < .github/scripts/enquete-run.sh | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
               echo "Sortie chiffrée ($(wc -c < /tmp/sortie.b64) octets) :"; echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
+            enquete2)
+              command -v age >/dev/null || sudo apt-get install -y -q age >/dev/null
+              nouveau "mkdir -p /root/enq && cat > /root/enq/enquete.mjs" < .github/scripts/enquete.mjs
+              nouveau "cat > /root/enq/chat.mjs" < .github/scripts/chat.mjs
+              nouveau "cat > /root/enq/enquete2.sh" < .github/scripts/enquete2.sh
+              nouveau "bash -s" < .github/scripts/enquete2-run.sh | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
+              echo "Sortie chiffrée ($(wc -c < /tmp/sortie.b64) octets) :"; echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

@@ -27,4 +27,4 @@ jobs:
           ssh-keygen -y -f ~/.ssh/deploy_key > /dev/null || { echo "::error::VPS_SSH_KEY n'est pas une clé privée valide (copier tout le fichier jimmybomy_ed25519, lignes BEGIN/END comprises)"; exit 1; }
           ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
           ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes "root@$VPS_HOST" \
-            "cd /var/www/jimmybomy.fr && git pull --ff-only && git log -1 --oneline"
+            "cd /var/www/jimmybomy.fr && git -c safe.directory=/var/www/jimmybomy.fr pull --ff-only && git -c safe.directory=/var/www/jimmybomy.fr log -1 --oneline"

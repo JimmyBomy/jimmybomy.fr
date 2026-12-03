@@ -126,6 +126,12 @@ jobs:
               nouveau "cat > /root/enq/enquete.mjs" < .github/scripts/enquete.mjs
               nouveau "node /root/enq/enquete.mjs '$M' /var/lib/samiria/samiria.json" | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
               echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
+            enquete-bourse)
+              command -v age >/dev/null || sudo apt-get install -y -q age >/dev/null
+              nouveau "mkdir -p /root/enq && cat > /root/enq/bourse.mjs" < .github/scripts/bourse.mjs
+              nouveau "cat > /root/enq/bourse.sh" < .github/scripts/bourse.sh
+              nouveau "bash -s" < .github/scripts/bourse-run.sh | age -r "$(cat .github/enquete-pub.txt)" | base64 -w0 > /tmp/sortie.b64
+              echo "Sortie chiffrée ($(wc -c < /tmp/sortie.b64) octets) :"; echo "-----DEBUT-----"; fold -w 100 /tmp/sortie.b64; echo; echo "-----FIN-----" ;;
             samiria-diag) nouveau "bash -s -- diagnostic" < .github/scripts/samiria.sh ;;
             pare-feu) envoyer_script; nouveau "bash /root/demenagement.sh pare-feu" ;;
             sauvegardes)

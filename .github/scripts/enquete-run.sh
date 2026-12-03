@@ -14,5 +14,5 @@ done
 echo "## fichiers : sauvegarde actuelle puis archives dans l'ordre ci-dessus"
 "$NODE" /root/enq/enquete.mjs "$M" $FILES
 echo; echo "### journal du service (50 dernières lignes)"
-journalctl -u samiria --since 2026-12-02 --no-pager -o short-iso 2>/dev/null | grep -i -- "$M" | tail -n 50
+journalctl -u samiria --since 2026-12-02 --no-pager -o short-iso 2>/dev/null | grep -iE -- "$M" | tail -n 50
 rm -rf "$D"

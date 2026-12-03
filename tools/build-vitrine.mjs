@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { loadProjets } from "./projets.mjs";
 
 const root = new URL("../", import.meta.url);
-const V = 20; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
+const V = 19; // version des fichiers vitrine.css / vitrine.js (contourne le cache)
 const JOB = (t) => t("Développeur web indépendant", "Freelance web developer");
 const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfTCt1FFM";
 // Adresse de la page locale « Création de site internet à Sedan » (voir sedanPage).
@@ -21,13 +21,6 @@ const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.
 const ic = {
   phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg>',
   mail: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>',
-  grid: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>',
-  window: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 9.5h18"/></svg>',
-  route: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 16V9.5A3.5 3.5 0 0 1 9.5 6H16"/></svg>',
-  term: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="m7.5 10 3 2-3 2M13 14.5h3.5"/></svg>',
-  refresh: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4.5v4h-4"/></svg>',
-  tool: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3.5 17.5l3 3 5.8-5.8a4 4 0 0 0 5.4-5.4l-2.4 2.4-2.6-.6-.6-2.6z"/></svg>',
-  globe: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg>',
   menu: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>',
 };
 
@@ -44,7 +37,7 @@ function chrome(L, p) {
   return {
     head: `<header class="top" id="top">
   <div class="top-in">
-    <a class="brand" href="${home}" aria-label="${t("Jimmy Bomy, accueil", "Jimmy Bomy, home")}">Jimmy Bomy<i>.</i></a>
+    <a class="brand" href="${home}" aria-label="${t("Jimmy Bomy, accueil", "Jimmy Bomy, home")}"><span class="brand-mark" aria-hidden="true">JB</span><span>Jimmy Bomy</span></a>
     <nav class="nav" id="nav" aria-label="${t("Navigation principale", "Main navigation")}">
       <a href="${p}#services">${t("Services", "Services")}</a>
       <a href="${p}#projets">${t("Réalisations", "Work")}</a>
@@ -54,8 +47,9 @@ function chrome(L, p) {
       <a class="nav-os" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
     </nav>
     <div class="top-r">
-      <a class="b b-ghost b-sm hide-s" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
-      <a class="b b-sm" href="${p}#contact">${t("Me contacter", "Contact me")}</a>
+      <a class="b b-glass b-sm hide-s" href="${os}">${t("Ouvrir BomyOS", "Open BomyOS")}</a>
+      <a class="b b-sm hide-s" href="${p}#contact">${t("Me contacter", "Contact me")}</a>
+      <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="${t("Ouvrir le menu", "Open the menu")}">${ic.menu}</button>
     </div>
   </div>
 </header>`,
@@ -78,13 +72,7 @@ function chrome(L, p) {
   <p class="wrap copy">© 2026 Jimmy Bomy</p>
 </footer>
 
-<nav class="dock" aria-label="${t("Navigation", "Navigation")}">
-  <a href="${p}#services">${ic.grid}<span>${t("Services", "Services")}</span></a>
-  <a href="${p}#projets">${ic.window}<span>${t("Réalisations", "Work")}</span></a>
-  <a href="${p}#methode">${ic.route}<span>${t("Méthode", "Method")}</span></a>
-  <a href="${os}">${ic.term}<span>BomyOS</span></a>
-  <a href="${p}#contact">${ic.phone}<span>Contact</span></a>
-</nav>`,
+<a class="fab" href="${wa}" target="_blank" rel="noopener" data-track="call" aria-label="${t("Appel gratuit de 15 min sur WhatsApp", "Free 15-minute call on WhatsApp")}"><span>${t("Appel gratuit", "Free call")}</span></a>`,
   };
 }
 
@@ -151,7 +139,7 @@ function page(L) {
   const services = [
     [t("Site vitrine", "Showcase website"), t("Qui vous êtes, ce que vous proposez, vos horaires, vos photos et comment venir. Réservation ou click & collect si vous en avez besoin.", "Who you are, what you offer, your opening hours, your photos and how to find you. Booking or click & collect if you need it.")],
     [t("Refonte", "Redesign"), t("Votre site a vieilli, il est lent ou illisible sur téléphone ? Je le remets au goût du jour, sans perdre ce qui marche.", "Your website looks dated, is slow or hard to read on a phone? I bring it up to date without losing what works.")],
-    [t("Maintenance", "Maintenance"), t("Mises à jour, sauvegardes et petites modifications au mois, si vous le souhaitez.", "Updates, backups and small changes, month by month, if you wish.")],
+    [t("Maintenance", "Maintenance"), t("Mises à jour, sauvegardes et petites modifications au mois. C'est une option, pas une obligation.", "Updates, backups and small changes, month by month. It is an option, not an obligation.")],
     [t("Mise en ligne et hébergement", "Launch and hosting"), t("Nom de domaine, hébergement, adresse e-mail : je m'occupe de la technique, vous n'avez rien à installer.", "Domain name, hosting, email address: I handle the technical side, you have nothing to set up.")],
   ];
 
@@ -262,8 +250,9 @@ function page(L) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
 <script src="/assets/js/noel.js?v=1"></script>
 <script src="/assets/js/acces.js?v=2"></script>
@@ -278,7 +267,7 @@ ${head}
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-txt">
-        <h1>${t("Un site clair pour votre commerce, <span class=\"soft\">fait par quelqu'un que vous pouvez appeler.</span>", "A clear website for your business, <span class=\"soft\">made by someone you can actually call.</span>")}</h1>
+        <h1>${t("Un site clair pour votre commerce, fait par quelqu'un que vous pouvez appeler.", "A clear website for your business, made by someone you can actually call.")}</h1>
         <p class="lede">${t(
           `Je m'appelle Jimmy Bomy, je suis <a href="${SEDAN.fr}">développeur web à Sedan</a>. Je fais les sites des commerces, artisans et indépendants du coin, des Ardennes jusqu'à Troyes, et je m'occupe de tout, de la maquette à la mise en ligne.`,
           `I'm Jimmy Bomy, a <a href="${SEDAN.en}">web developer in Sedan</a>, France. I build websites for local shops, craftspeople and independent businesses, from the Ardennes down to Troyes, and I take care of everything, from the mock-up to going live.`
@@ -289,8 +278,9 @@ ${head}
         </div>
         <div class="hero-me">
           <img src="/assets/jimmy-avatar.jpg" alt="${t("Jimmy Bomy", "Jimmy Bomy")}" width="56" height="56" decoding="async">
-          <p><b>${t("Jimmy Bomy, à Sedan", "Jimmy Bomy, in Sedan")}</b><span class="hero-g-row"><span class="stars" aria-hidden="true">★★★★★</span><span id="hero-g">${t("Avis clients sur Google", "Client reviews on Google")}</span></span></p>
+          <p><b>${t("Jimmy Bomy, à Sedan", "Jimmy Bomy, in Sedan")}</b> <span id="hero-g">${t("Avis clients sur Google", "Client reviews on Google")}</span>${t(", réponse sous 24 h, devis sous 48 h.", ", reply within 24 hours, quote within 48 hours.")}</p>
         </div>
+        <p class="proof">${t("Déjà en ligne : <b>DJ Tony</b> à Sedan, <b>Fanny Spirit</b> à Charleville-Mézières, <b>Amitié Artisan</b>.", "Already live: <b>DJ Tony</b> in Sedan, <b>Fanny Spirit</b> in Charleville-Mézières, <b>Amitié Artisan</b>.")}</p>
       </div>
       <div class="hero-art">
         ${frame("/assets/shots/fannyspirit.jpg", "fannyspirit.fr", t("Le site de Fanny Spirit, que j'ai créé", "The Fanny Spirit website, which I built"), " f-back")}
@@ -306,7 +296,7 @@ ${head}
         <p class="sub">${t("Un site qui dit clairement qui vous êtes, qui se lit bien sur téléphone et qui sort quand on vous cherche sur Google, près de chez vous.", "A website that clearly says who you are, reads well on a phone and shows up when people nearby look for you on Google.")}</p>
       </div>
       <ul class="svc">
-        ${services.map(([h, p], i) => `<li><span class="sv-ic" aria-hidden="true">${[ic.window, ic.refresh, ic.tool, ic.globe][i]}</span><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
+        ${services.map(([h, p], i) => `<li><h3>${h}</h3><p>${p}</p></li>`).join("\n        ")}
       </ul>
       <p class="promise-note">${t(`Vous êtes loin des Ardennes ? Je travaille aussi à distance, partout en France. Voir ce que je fais pour <a href="${METIERS.dj.fr}">les DJ et les animateurs</a> et pour <a href="${METIERS.artisan.fr}">les artisans et les commerçants</a>.`, `Far from the Ardennes? I also work remotely, anywhere in France. See what I do for <a href="${METIERS.dj.en}">DJs and entertainers</a> and for <a href="${METIERS.artisan.en}">craftspeople and shops</a>.`)}</p>
     </div>
@@ -420,7 +410,7 @@ ${head}
         <span class="os-txt">
           <span class="os-h">${t("BomyOS : mon site, comme un ordinateur.", "BomyOS: my website, as a computer.")}</span>
           <span class="os-p">${t("Fenêtres, dock, terminal et tous mes projets d'école, jeux et outils. C'est là que je m'amuse. Pour les curieux, les profs et les recruteurs.", "Windows, a dock, a terminal and all my school projects, games and tools. That's where I have fun. For the curious, teachers and recruiters.")}</span>
-          <span class="b b-ghost">${t("Ouvrir BomyOS", "Open BomyOS")}</span>
+          <span class="b b-glass">${t("Ouvrir BomyOS", "Open BomyOS")}</span>
         </span>
       </a>
     </div>
@@ -526,8 +516,9 @@ function amitiePage(L) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
 <script src="/assets/js/acces.js?v=2"></script>
 </head>
@@ -666,8 +657,9 @@ function sedanPage(L) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
 <script src="/assets/js/acces.js?v=2"></script>
 </head>
@@ -979,8 +971,9 @@ function metierPage(id, L) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
 <script src="/assets/js/acces.js?v=2"></script>
 </head>
@@ -1108,8 +1101,9 @@ function naruklaPage(L) {
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <script>${readFileSync(new URL("tools/langue-auto.js", root), "utf8").trim()}</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
 <script src="/assets/js/acces.js?v=2"></script>
 </head>
@@ -1259,8 +1253,9 @@ function fichePage(id, L) {
 <meta name="twitter:description" content="${esc(hook)}" />
 <meta name="twitter:image" content="https://jimmybomy.fr${img}" />
 <link rel="icon" href="/icon-192.png" />
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/legal.css?v=1" />
 <style>
 .win{max-width:980px}
@@ -1375,8 +1370,9 @@ function listePage(kind, L) {
 <meta property="og:image" content="https://jimmybomy.fr/og.png" />
 <meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
 <link rel="icon" href="/icon-192.png" />
-<link rel="preload" href="/assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Archivo:wght@800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/legal.css?v=1" />
 <style>
 .win{max-width:980px}

@@ -3,7 +3,8 @@
 # Les valeurs (map) sont au niveau http, les add_header dans un snippet inclus
 # dans le bloc server de jimmybomy.fr (qui a déjà son add_header Cache-Control,
 # donc n'hérite pas des add_header du niveau http). Valeurs vides pour /admin
-# et /api, qui envoient déjà leurs propres en-têtes en PHP.
+# et /api, qui envoient déjà leurs propres en-têtes en PHP. Lumina (export
+# WordPress) a des fichiers .js?ver= servis sans type : pas de nosniff là.
 # Usage : en-tetes.sh verifier | test | bloquant | retirer
 set -euo pipefail
 MODE="${1:-verifier}"
@@ -26,8 +27,8 @@ case "$MODE" in
 esac
 
 ANC="frame-ancestors 'self' https://jimmybomy.fr https://www.jimmybomy.fr"
-STRICT="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self'; frame-src 'self' https://samiria.jimmybomy.fr; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; $ANC"
-LIBRE="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; $ANC"
+STRICT="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com; connect-src 'self' https://cloudflareinsights.com; frame-src 'self' https://samiria.jimmybomy.fr; media-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; $ANC"
+LIBRE="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data: https:; connect-src 'self' https:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; form-action 'self'; $ANC"
 
 BAK=$(mktemp -d); cp -a "$SITE" "$BAK/site"; [ -f "$CONF" ] && cp -a "$CONF" "$BAK/conf"; [ -f "$SNIP" ] && cp -a "$SNIP" "$BAK/snip"
 restaure() { cp -a "$BAK/site" "$SITE"; rm -f "$CONF" "$SNIP"; [ -f "$BAK/conf" ] && cp -a "$BAK/conf" "$CONF"; [ -f "$BAK/snip" ] && cp -a "$BAK/snip" "$SNIP"; true; }
@@ -37,13 +38,14 @@ map \$host \$jb_site { hostnames; default 0; jimmybomy.fr 1; www.jimmybomy.fr 1;
 map "\$jb_site:\$uri" \$jb_zone {
   default "";
   "~^1:/(admin|api)(/|\$)" "";
+  "~^1:/projets/lumina/" archive;
   "~^1:/(jeux|travaux|projets/(sillenbach|demo-boulangerie|rois|lumina|backrooms))/" libre;
   "~^1:" strict;
 }
-map \$jb_zone \$jb_csp { default ""; strict "$STRICT"; libre "$LIBRE"; }
+map \$jb_zone \$jb_csp { default ""; strict "$STRICT"; libre "$LIBRE"; archive "$LIBRE"; }
 map \$jb_zone \$jb_hsts { default "max-age=15552000"; "" ""; }
 map \$jb_zone \$jb_xfo { default "SAMEORIGIN"; "" ""; }
-map \$jb_zone \$jb_nosniff { default "nosniff"; "" ""; }
+map \$jb_zone \$jb_nosniff { default "nosniff"; "" ""; archive ""; }
 map \$jb_zone \$jb_ref { default "strict-origin-when-cross-origin"; "" ""; }
 map \$jb_zone \$jb_pp { default "camera=(), microphone=(), geolocation=(), payment=(), usb=()"; "" ""; }
 CONFEOF

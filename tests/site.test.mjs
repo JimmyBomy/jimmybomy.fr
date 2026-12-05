@@ -252,6 +252,20 @@ test("l'étude de cas Amitié Artisan est à jour et dans le sitemap", async () 
   assert.match(read("sitemap.xml"), /realisations\/amitie-artisan\//);
 });
 
+test("les études de cas DJ Tony et Fanny Spirit sont à jour, sans prix ni tiret long, reliées depuis l'accueil et dans le sitemap", async () => {
+  const { buildClient, clientUrl, CLIENT_PAGES } = await import("../tools/build-vitrine.mjs");
+  for (const id of Object.keys(CLIENT_PAGES)) for (const L of ["fr", "en"]) {
+    const f = clientUrl(id, L).slice(1) + "index.html";
+    const h = read(f);
+    assert.equal(h, buildClient(id, L), `${f} pas à jour : lancer node tools/build-vitrine.mjs`);
+    assert.ok(!/[\u2014\u2013]/.test(h), `${f} : pas de tiret long`);
+    assert.ok(!/\d\s?(€|euros?)/i.test(h.replace(/<script[\s\S]*?<\/script>/g, "")), `${f} : aucun prix affiché`);
+    for (const m of h.matchAll(/(?:src|href)="(\/assets\/[^"?]+)/g)) assert.ok(exists(m[1]), `fichier manquant : ${m[1]}`);
+    assert.match(read("sitemap.xml"), new RegExp(clientUrl(id, L).replace(/\//g, "\\/")));
+    assert.ok(read(L === "en" ? "en/index.html" : "index.html").includes(clientUrl(id, L)), `${f} : pas relié depuis l'accueil`);
+  }
+});
+
 test("aucune page du sitemap n'est en noindex, et les démos le sont", () => {
   for (const [, loc] of read("sitemap.xml").matchAll(/<loc>https:\/\/jimmybomy\.fr\/([^<]*)<\/loc>/g)) {
     assert.doesNotMatch(read((loc || "") + "index.html"), /noindex/, `${loc} est dans le sitemap mais en noindex`);
@@ -315,7 +329,7 @@ test("en français, la ponctuation haute ne passe jamais seule à la ligne", asy
   const { typoFr } = await import("../tools/build-vitrine.mjs");
   assert.equal(typoFr('<p class="a:b">Vos projets ! Prix : « oui » ?</p><script>a ? b : c</script>'),
     '<p class="a:b">Vos projets\u202F! Prix\u00A0: «\u202Foui\u202F» ?</p><script>a ? b : c</script>'.replace("» ?", "»\u202F?"));
-  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "creation-site-internet-sedan/index.html", "narukla/index.html", "creation-site-internet-dj/index.html", "creation-site-internet-artisan/index.html"]) {
+  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "realisations/dj-tony/index.html", "realisations/fanny-spirit/index.html", "creation-site-internet-sedan/index.html", "narukla/index.html", "creation-site-internet-dj/index.html", "creation-site-internet-artisan/index.html"]) {
     const txt = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>/g, "");
     assert.ok(!/ [!?;:»]|« /.test(txt), `${f} : espace sécable avant une ponctuation`);
   }

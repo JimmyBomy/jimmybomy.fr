@@ -139,6 +139,42 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://jimmybomy.fr/realisations/dj-tony/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/dj-tony/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/dj-tony/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/dj-tony/" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jimmybomy.fr/en/realisations/dj-tony/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/dj-tony/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/dj-tony/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/dj-tony/" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://jimmybomy.fr/realisations/fanny-spirit/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/fanny-spirit/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/fanny-spirit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/fanny-spirit/" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jimmybomy.fr/en/realisations/fanny-spirit/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/fanny-spirit/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/fanny-spirit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/fanny-spirit/" />
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jimmybomy.fr/creation-site-internet-sedan/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-sedan/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-sedan/" />

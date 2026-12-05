@@ -360,3 +360,17 @@ test("le sitemap déclare les pages FR et EN l'une pour l'autre (hreflang)", () 
     }
   }
 });
+
+test("sécurité : IP Cloudflare vérifiée, admin durci, diagnostics sans liste de ports", () => {
+  const db = read("lib/db.php");
+  assert.match(db, /from_cloudflare\(\$remote\)/, "CF-Connecting-IP doit être cru seulement depuis Cloudflare");
+  const adm = read("admin/index.php");
+  assert.doesNotMatch(adm, /\$_GET\['action'\]/, "les actions admin passent en POST");
+  assert.match(adm, /action === 'logout' && csrf_ok\(\)/, "déconnexion en POST avec jeton");
+  assert.match(adm, /admin_setup_token/, "création du mot de passe protégée par une clé serveur");
+  assert.match(adm, /lock_global/, "verrou global des tentatives");
+  assert.doesNotMatch(adm, /strlen\(\$(p|new)\) < 8/, "12 caractères minimum");
+  for (const f of [".github/scripts/caboche.sh", ".github/scripts/plein.sh"]) {
+    assert.doesNotMatch(read(f), /ss -ltnp/, `${f} ne doit pas lister les ports dans les journaux publics`);
+  }
+});

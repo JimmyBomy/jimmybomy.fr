@@ -7,12 +7,14 @@ MODE="${1:-diagnostic}"
 diagnostic() {
   echo "=== Système ==="; . /etc/os-release; echo "$PRETTY_NAME"; uname -r
   echo "=== Node ==="; command -v node && node -v || echo "pas de node"; command -v npm && npm -v || true
-  echo "=== Ports en écoute ==="; ss -ltnp | sed 's/users:.*//' 
-  echo "=== nginx ==="; nginx -v 2>&1; ls -la /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null || true
+  # Journaux des Actions publics : on ne liste pas les ports du serveur,
+  # on dit seulement si celui de Caboche répond.
+  echo "=== Port de Caboche ==="; ss -ltn | grep -q ':3200 ' && echo "3200 : en écoute" || echo "3200 : libre"
+  echo "=== nginx ==="; nginx -v 2>&1; ls /etc/nginx/sites-enabled 2>/dev/null | grep -i caboche || echo "pas de site caboche dans sites-enabled"
   echo "=== Blocs server (listen, server_name, certificats) ==="
-  nginx -T 2>/dev/null | grep -nE '^\s*(# configuration file|server_name|listen|ssl_certificate|proxy_pass|include\s+/etc/letsencrypt)' || true
+  nginx -T 2>/dev/null | grep -nE '^\s*(server_name|proxy_pass)\b.*caboche|proxy_pass.*:3200' || true
   echo "=== Certbot ==="; command -v certbot && certbot certificates 2>/dev/null | grep -E 'Certificate Name|Domains|Expiry' || echo "pas de certbot"
-  echo "=== Dossiers ==="; ls -la /var/www /srv 2>/dev/null || true
+  echo "=== Dossier ==="; ls -d /var/www/caboche* /srv/caboche* 2>/dev/null || echo "pas de dossier caboche"
   echo "=== Services caboche ==="; systemctl status caboche --no-pager 2>&1 | head -5 || true
   echo "=== DNS ==="; getent hosts caboche.jimmybomy.fr || echo "caboche.jimmybomy.fr ne résout pas encore"
   echo "=== Disque et mémoire ==="; df -h / | tail -1; free -m | head -2

@@ -88,11 +88,11 @@ function markSvg(int $s = 32): string {
 }
 
 $adminHash = setting('admin_hash');
-$action = $_POST['action'] ?? $_GET['action'] ?? '';
+$action = (string)($_POST['action'] ?? '');
 $err = '';
 
-/* ---- Déconnexion ---- */
-if ($action === 'logout') {
+/* ---- Déconnexion (POST + jeton CSRF seulement) ---- */
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'logout' && csrf_ok()) {
     $_SESSION = [];
     session_destroy();
     header('Location: /admin/');
@@ -100,11 +100,27 @@ if ($action === 'logout') {
 }
 
 /* ---- Premier accès : création du mot de passe ---- */
+/* Sans mot de passe en base, seul celui qui connaît admin_setup_token
+   (rangé dans /etc/portfolio/config.php, hors du site) peut en créer un. */
 if (!$adminHash) {
+    $setupToken = (string)(cfg('admin_setup_token') ?? '');
+    if ($setupToken === '') {
+        http_response_code(503);
+        render_shell('Espace privé', function () { ?>
+            <div class="card auth">
+                <div class="logo"><?= markSvg(58) ?></div>
+                <h1>Espace privé</h1>
+                <p class="muted">Accès non initialisé. Ajoute une clé admin_setup_token dans la configuration du serveur pour créer le mot de passe.</p>
+            </div>
+        <?php });
+        exit;
+    }
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'setup' && csrf_ok()) {
         $p = (string)($_POST['password'] ?? '');
-        if (strlen($p) < 8) {
-            $err = 'Mot de passe : 8 caractères minimum.';
+        if (!hash_equals($setupToken, (string)($_POST['token'] ?? ''))) {
+            $err = "Clé d'installation incorrecte.";
+        } elseif (strlen($p) < 12) {
+            $err = 'Mot de passe : 12 caractères minimum.';
         } else {
             setSetting('admin_hash', password_hash($p, PASSWORD_DEFAULT));
             $_SESSION['auth'] = true;
@@ -119,11 +135,12 @@ if (!$adminHash) {
             <div class="logo"><?= markSvg(58) ?></div>
             <h1>Espace privé</h1>
             <div class="sub">BomyOS · première connexion</div>
-            <p class="muted">Choisis ton mot de passe. Il protège l'accès à tes leads (8 caractères minimum). Personne d'autre ne peut le définir tant qu'il n'existe pas.</p>
+            <p class="muted">Choisis ton mot de passe. Il protège l'accès à tes leads (12 caractères minimum).</p>
             <?php if ($err): ?><div class="alert"><?= h($err) ?></div><?php endif; ?>
             <input type="hidden" name="action" value="setup">
             <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
-            <input type="password" name="password" placeholder="Nouveau mot de passe" autofocus required minlength="8">
+            <input type="password" name="token" placeholder="Clé d'installation" autofocus required autocomplete="off">
+            <input type="password" name="password" placeholder="Nouveau mot de passe" required minlength="12" autocomplete="new-password">
             <button class="btn" type="submit">Créer mon accès</button>
         </form>
     <?php });
@@ -133,7 +150,7 @@ if (!$adminHash) {
 /* ---- Connexion (anti-brute-force par IP) ---- */
 if (empty($_SESSION['auth'])) {
     $sfx = ipKeySuffix();
-    $lockUntil = (int)setting("lock_$sfx", 0);
+    $lockUntil = max((int)setting("lock_$sfx", 0), (int)setting('lock_global', 0));
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'login' && csrf_ok()) {
         if (time() < $lockUntil) {
             $err = 'Trop de tentatives. Réessaie dans quelques minutes.';
@@ -145,6 +162,18 @@ if (empty($_SESSION['auth'])) {
             header('Location: /admin/');
             exit;
         } else {
+            // Verrou global : plus de 20 échecs en 15 min, toutes IP confondues,
+            // ferme la connexion 15 min (parade aux essais depuis beaucoup d'IP).
+            $now = time();
+            $gStart = (int)setting('gfail_start', 0);
+            $gCount = ($now - $gStart > 900) ? 0 : (int)setting('gfail_n', 0);
+            if ($gCount === 0) setSetting('gfail_start', (string)$now);
+            $gCount++;
+            setSetting('gfail_n', (string)$gCount);
+            if ($gCount >= 20) {
+                setSetting('lock_global', (string)($now + 900));
+                setSetting('gfail_n', '0');
+            }
             $f = (int)setting("fail_$sfx", 0) + 1;
             setSetting("fail_$sfx", (string)$f);
             if ($f >= 5) {
@@ -195,8 +224,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && csrf_ok()) {
         $new = (string)($_POST['new'] ?? '');
         if (!password_verify($cur, $adminHash)) {
             $err = 'Mot de passe actuel incorrect.';
-        } elseif (strlen($new) < 8) {
-            $err = 'Nouveau mot de passe : 8 caractères minimum.';
+        } elseif (strlen($new) < 12) {
+            $err = 'Nouveau mot de passe : 12 caractères minimum.';
         } else {
             setSetting('admin_hash', password_hash($new, PASSWORD_DEFAULT));
             $err = 'ok';
@@ -374,7 +403,7 @@ render_shell('Dashboard', function () use (
             <input type="hidden" name="action" value="chpass">
             <input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
             <input type="password" name="current" placeholder="Mot de passe actuel" required>
-            <input type="password" name="new" placeholder="Nouveau (8+ car.)" required minlength="8">
+            <input type="password" name="new" placeholder="Nouveau (12+ car.)" required minlength="12">
             <button class="btn" type="submit">Changer</button>
         </form>
     </div>

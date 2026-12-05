@@ -7,7 +7,8 @@ MODE="${1:-diagnostic}"
 diagnostic() {
   echo "=== Système ==="; . /etc/os-release; echo "$PRETTY_NAME"; uname -r
   echo "=== Node ==="; command -v node && node -v || echo "pas de node système"; ls -d /opt/node* 2>/dev/null || true
-  echo "=== Ports en écoute ==="; ss -ltnp | sed 's/users:.*//'
+  # Journaux des Actions publics : seulement le port de l'appli, pas la liste.
+  echo "=== Port de l'appli ==="; ss -ltn | grep -q ':3300 ' && echo "3300 : en écoute" || echo "3300 : libre"
   echo "=== nginx ==="; nginx -v 2>&1; ls -la /etc/nginx/sites-enabled /etc/nginx/conf.d 2>/dev/null || true
   nginx -T 2>/dev/null | grep -nE '^\s*(# configuration file|server_name|listen|ssl_certificate|proxy_pass|return|root)\b' || true
   echo "=== Apache ==="; command -v apache2ctl >/dev/null && apache2ctl -S 2>&1 | head -30 || echo "pas d'Apache"

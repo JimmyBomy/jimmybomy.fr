@@ -267,7 +267,7 @@ ${head}
     <div class="hero-bg" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-txt">
-        <h1>${t("Un site clair pour votre commerce, fait par quelqu'un que vous pouvez appeler.", "A clear website for your business, made by someone you can actually call.")}</h1>
+        <h1>${t("Création de site internet à Sedan : un site clair, fait par quelqu'un que vous pouvez appeler.", "Website design in Sedan: a clear website, made by someone you can actually call.")}</h1>
         <p class="lede">${t(
           `Je m'appelle Jimmy Bomy, je suis <a href="${SEDAN.fr}">développeur web à Sedan</a>. Je fais les sites des commerces, artisans et indépendants du coin, des Ardennes jusqu'à Troyes, et je m'occupe de tout, de la maquette à la mise en ligne.`,
           `I'm Jimmy Bomy, a <a href="${SEDAN.en}">web developer in Sedan</a>, France. I build websites for local shops, craftspeople and independent businesses, from the Ardennes down to Troyes, and I take care of everything, from the mock-up to going live.`
@@ -615,9 +615,31 @@ function sedanPage(L) {
     "Jimmy Bomy, développeur web indépendant à Sedan, crée les sites internet des commerces, artisans et indépendants des Ardennes. Déjà en ligne : DJ Tony à Sedan, Fanny Spirit à Charleville. Appel gratuit de 15 min, devis sur mesure.",
     "Jimmy Bomy, freelance web developer in Sedan, France, builds websites for shops, craftspeople and independent businesses in the Ardennes. Already live: DJ Tony in Sedan, Fanny Spirit in Charleville. Free 15-minute call, tailored quote."
   );
+  const faq = [
+    [t("Combien coûte la création d'un site internet à Sedan ?", "How much does a website cost in Sedan?"),
+     t("Je n'affiche pas de prix, parce que chaque site est différent : une page pour un artisan et un site avec réservation ne demandent pas le même travail. Après notre appel gratuit de 15 minutes, je vous envoie un devis sur mesure, et vous connaissez le montant exact avant que je commence.",
+       "I don't list prices, because every website is different: a single page for a craftsperson and a site with bookings don't take the same work. After our free 15-minute call, I send you a tailored quote, and you know the exact amount before I start.")],
+    [t("En combien de temps mon site est-il en ligne ?", "How long until my website is live?"),
+     t("Pour un site vitrine, comptez 2 à 3 semaines à partir du moment où j'ai vos textes et vos photos. Le devis arrive sous 48 h après notre appel, la maquette en une semaine, et la date de mise en ligne est écrite dans le devis.",
+       "For a showcase website, allow 2 to 3 weeks from the moment I have your texts and photos. The quote arrives within 48 hours of our call, the mock-up within a week, and the launch date is written in the quote.")],
+    [t("Vous déplacez-vous à Sedan et à Charleville-Mézières ?", "Do you come to Sedan and Charleville-Mézières?"),
+     t("Oui, j'habite à Sedan et je me déplace gratuitement à Sedan, Charleville-Mézières et alentours pour voir votre commerce et parler de votre site. Pour le reste de la France, tout se fait très bien par téléphone, WhatsApp ou visio.",
+       "Yes, I live in Sedan and I travel for free in Sedan, Charleville-Mézières and nearby to see your business and talk about your website. For the rest of France, everything works fine by phone, WhatsApp or video call.")],
+    [t("Mon site sortira-t-il sur Google quand on cherche à Sedan ?", "Will my website show up on Google when people search in Sedan?"),
+     t("Chaque page dit clairement ce que vous faites et dans quelle ville, pour que Google la montre aux gens qui cherchent près de chez vous. Je relie aussi le site à votre fiche Google, celle qui s'affiche sur Maps avec vos horaires et vos avis. Personne ne peut promettre honnêtement la première place, mais un site bien fait vous donne une bonne longueur d'avance.",
+       "Every page says clearly what you do and in which town, so that Google shows it to people searching nearby. I also link the site to your Google Business Profile, the one that shows on Maps with your opening hours and reviews. Nobody can honestly promise the top spot, but a well-built site gives you a real head start.")],
+    [t("Comment se passe le paiement ?", "How does payment work?"),
+     t("En deux fois : 30 % à la signature du devis, puis 70 % à la mise en ligne, quand le site vous plaît. Je suis entrepreneur individuel, TVA non applicable, donc le montant du devis est celui que vous payez.",
+       "In two instalments: 30% when you sign the quote, then 70% when the site goes live and you're happy with it. I'm a registered sole trader not subject to VAT, so the amount on the quote is what you pay.")],
+    [t("Et une fois le site en ligne ?", "And once the website is live?"),
+     t("Le site et le nom de domaine sont à votre nom, et je vous remets les fichiers et les accès. Si vous voulez, je m'occupe ensuite des mises à jour, des sauvegardes et des petites retouches au mois, sans engagement longue durée.",
+       "The website and the domain name are in your name, and I hand over the files and access. If you want, I then take care of updates, backups and small edits month by month, with no long-term commitment.")],
+  ];
   const ld = {
     "@context": "https://schema.org",
     "@graph": [
+      { "@type": "FAQPage", "@id": url + "#questions", inLanguage: L,
+        mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
       { "@type": "WebPage", "@id": url + "#page", url, name: title, description: desc, inLanguage: L, isPartOf: { "@id": "https://jimmybomy.fr/#site" }, about: { "@id": url + "#offre" } },
       { "@type": "Service", "@id": url + "#offre", name: t("Création de site internet à Sedan", "Website design in Sedan"), serviceType: t("Création de site internet", "Website design and development"), url,
         provider: { "@id": "https://jimmybomy.fr/#service" },
@@ -690,11 +712,11 @@ ${head}
         "When you look for someone to build your website, you quickly end up with online platforms or agencies you'll never meet. I'm in Sedan. We can meet in your shop or over a coffee, I look at how you work, and once the site is live, you know who to call."
       )}</p>
       <p>${t(
-        "Je partage mon temps entre Sedan, où je vis, et Troyes, où je suis en deuxième année de BUT MMI à l'IUT et où mon entreprise est déclarée. Pour un rendez-vous dans les Ardennes, on trouve une date qui vous arrange.",
-        "I split my time between Sedan, where I live, and Troyes, where I'm in the second year of a BUT MMI degree and where my business is registered. For a meeting in the Ardennes, we find a date that suits you."
+        "J'habite à Sedan et je me déplace gratuitement à Sedan, Charleville-Mézières et alentours. Pour un rendez-vous, on trouve une date qui vous arrange.",
+        "I live in Sedan and I travel for free in Sedan, Charleville-Mézières and nearby. For a meeting, we find a date that suits you."
       )}</p>
 
-      <h2>${t("Des sites que j'ai faits, déjà en ligne", "Websites I built, already live")}</h2>
+      <h2>${t("Des sites internet réalisés dans les Ardennes, déjà en ligne", "Websites built in the Ardennes, already live")}</h2>
       <h3>${t("DJ Tony, DJ à Sedan", "DJ Tony, a DJ in Sedan")}</h3>
       <p>${t(
         "Tony Bedja anime des mariages, des anniversaires, des soirées en bar, des soirées orientales et des garden parties, à Sedan et dans tout le Grand Est. Son site montre ses soirées et ses photos, a une page à part pour les mariages à Sedan, et on le réserve en un clic.",
@@ -722,7 +744,7 @@ ${head}
       </figure>
       <p class="study-link"><a class="more" href="${study}">${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a></p>
 
-      <h2>${t("Ce que je peux faire pour votre commerce", "What I can do for your business")}</h2>
+      <h2>${t("Création, refonte et suivi de site internet pour commerces et artisans", "Website creation, redesign and upkeep for shops and craftspeople")}</h2>
       <p>${t(
         "Un site vitrine qui dit qui vous êtes, ce que vous proposez, vos horaires, vos photos et comment venir. Si vous en avez besoin, j'ajoute la prise de rendez-vous, la réservation ou le click & collect.",
         "A showcase website that says who you are, what you offer, your opening hours, your photos and how to find you. If you need it, I add appointments, bookings or click & collect."
@@ -736,13 +758,17 @@ ${head}
         "All the technical side: domain name, hosting, email address. The website and the domain are in your name. After that, if you want, I handle updates and small edits month by month, with no long-term commitment."
       )}</p>
 
-      <h2>${t("Être trouvé quand on vous cherche à Sedan", "Getting found when people look for you in Sedan")}</h2>
+      <h2>${t("Référencement local à Sedan : être trouvé sur Google et Google Maps", "Local SEO in Sedan: getting found on Google and Google Maps")}</h2>
       <p>${t(
         "Un beau site ne sert pas à grand-chose si personne ne le trouve. Chaque page que je fais dit clairement ce que vous faites et où vous êtes, pour que Google la montre aux gens qui cherchent près de chez vous. Je relie aussi votre site à votre fiche Google, celle qui s'affiche sur Maps avec vos horaires et vos avis.",
         "A good-looking website isn't worth much if nobody finds it. Every page I build says clearly what you do and where you are, so that Google shows it to people searching nearby. I also link your website to your Google Business Profile, the one that shows on Maps with your opening hours and reviews."
       )}</p>
+      <p>${t(
+        `Vous pouvez voir ma propre fiche et les avis de mes clients <a href="${MAP}" target="_blank" rel="noopener">sur Google Maps</a>. Si vous avez travaillé avec moi, vous pouvez aussi <a href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">laisser un avis</a>.`,
+        `You can see my own profile and my clients' reviews <a href="${MAP}" target="_blank" rel="noopener">on Google Maps</a>. If you've worked with me, you can also <a href="https://g.page/r/CUpJX0wrdRRTECE/review" target="_blank" rel="noopener">leave a review</a>.`
+      )}</p>
 
-      <h2>${t("Comment ça se passe", "How it goes")}</h2>
+      <h2>${t("De l'appel gratuit à la mise en ligne de votre site, étape par étape", "From the free call to your website going live, step by step")}</h2>
       <p>${t(
         "Tout commence par un appel gratuit de 15 minutes, par téléphone ou sur WhatsApp, où vous me parlez de votre activité. Je vous montre ensuite une maquette de votre site avec un devis sur mesure, et vous décidez si on continue. On ajuste ensemble jusqu'à ce que le site vous plaise, puis je le mets en ligne.",
         "It all starts with a free 15-minute call, by phone or on WhatsApp, where you tell me about your business. I then show you a mock-up of your website with a tailored quote, and you decide whether we go ahead. We fine-tune it together until you're happy, then I put it online."
@@ -751,6 +777,11 @@ ${head}
         "Je n'affiche pas de prix, parce que chaque projet est différent : vous connaissez le montant exact avant que je commence. Le paiement se fait en deux fois, 30 % à la signature du devis et 70 % à la mise en ligne.",
         "I don't list prices, because every project is different: you know the exact amount before I start. You pay in two instalments, 30% when you sign the quote and 70% when the site goes live."
       )}</p>
+
+      <h2 id="questions">${t("Questions fréquentes sur la création de site internet à Sedan", "Frequently asked questions about website design in Sedan")}</h2>
+      <div class="faq">
+        ${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("\n        ")}
+      </div>
     </div>
   </article>
 

@@ -349,3 +349,14 @@ test("aucun script inline sur le site (CSP sans unsafe-inline)", () => {
   }
   assert.ok(!/\son[a-z]+="/.test(js), "bomyos.js : attribut on... inline");
 });
+
+test("le sitemap déclare les pages FR et EN l'une pour l'autre (hreflang)", () => {
+  const sm = read("sitemap.xml");
+  for (const [fr, en] of [["/", "/en/"], ["/creation-site-internet-sedan/", "/en/creation-site-internet-sedan/"]]) {
+    for (const loc of [fr, en]) {
+      const bloc = sm.split("<url>").find((b) => b.includes(`<loc>https://jimmybomy.fr${loc}</loc>`));
+      assert.ok(bloc, `${loc} absent du sitemap`);
+      assert.ok(bloc.includes(`hreflang="fr" href="https://jimmybomy.fr${fr}"`) && bloc.includes(`hreflang="en" href="https://jimmybomy.fr${en}"`), `${loc} : hreflang manquant dans le sitemap`);
+    }
+  }
+});

@@ -100,7 +100,7 @@ function page(L) {
 
   const clients = [
     {
-      id: "tonybedja", name: "DJ Tony Bedja", host: "djtonybedja.fr", url: "https://djtonybedja.fr", img: "/assets/shots/tonybedja.jpg",
+      id: "tonybedja", name: "DJ Tony Bedja", host: "djtonybedja.fr", url: "https://djtonybedja.fr", img: "/assets/shots/tonybedja.jpg", study: t("/realisations/dj-tony/", "/en/realisations/dj-tony/"), studyLabel: t("Lire l'étude de cas", "Read the case study"),
       place: t("DJ à Sedan", "DJ in Sedan"),
       alt: t("Page d'accueil du site de DJ Tony : son nom en grand à côté d'une photo de lui derrière ses platines", "Home page of DJ Tony's website: his name in large letters next to a photo of him at his decks"),
       text: t(
@@ -112,7 +112,7 @@ function page(L) {
       tags: [t("Site vitrine", "Showcase website"), t("Réservation", "Booking"), t("Référencement local", "Local SEO")],
     },
     {
-      id: "fannyspirit", name: "Fanny Spirit", host: "fannyspirit.fr", url: "https://fannyspirit.fr", img: "/assets/shots/fannyspirit.jpg",
+      id: "fannyspirit", name: "Fanny Spirit", host: "fannyspirit.fr", url: "https://fannyspirit.fr", img: "/assets/shots/fannyspirit.jpg", study: t("/realisations/fanny-spirit/", "/en/realisations/fanny-spirit/"), studyLabel: t("Lire l'étude de cas", "Read the case study"),
       place: t("Reiki à Charleville-Mézières", "Reiki in Charleville-Mézières"),
       alt: t("Page d'accueil du site Fanny Spirit : un fond étoilé violet et le titre des soins Reiki et LaHoChi", "Home page of the Fanny Spirit website: a starry purple background and the title of the Reiki and LaHoChi treatments"),
       text: t(
@@ -316,7 +316,7 @@ ${head}
             <p>${c.text}</p>
             <p class="proof">${c.proof}${c.checked ? ` <span class="proof-date">${t("Vérifié sur Google le 2 décembre 2026.", "Checked on Google on 2 December 2026.")}</span>` : ""}</p>
             <p class="tags">${c.tags.join(", ")}.</p>
-            ${c.study ? `<a class="more" href="${c.study}">${t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a>` : ""}<a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit")} ${c.host}</a>
+            ${c.study ? `<a class="more" href="${c.study}">${c.studyLabel || t("Lire comment j'ai repris le projet", "Read how I took over the project")}</a>` : ""}<a class="more" href="${c.url}" target="_blank" rel="noopener">${t("Voir le site", "Visit")} ${c.host}</a>
           </div>
         </article>`).join("\n        ")}
       </div>
@@ -596,6 +596,195 @@ ${foot}
 `;
 }
 
+// Études de cas DJ Tony et Fanny Spirit : /realisations/dj-tony/ et /realisations/fanny-spirit/ (+ /en/ même chemin).
+// Une page écrite à la main par client, avec des faits lisibles sur leur site et vérifiés sur Google. Pas de modèle recopié.
+export const CLIENT_PAGES = { tonybedja: "dj-tony", fannyspirit: "fanny-spirit" };
+export const clientUrl = (id, L) => (L === "en" ? "/en" : "") + "/realisations/" + CLIENT_PAGES[id] + "/";
+
+function clientPage(id, L) {
+  const en = L === "en";
+  const t = (fr, e) => (en ? e : fr);
+  const home = en ? "/en/" : "/";
+  const url = "https://jimmybomy.fr" + clientUrl(id, L);
+  const wa = waLink(L);
+  const { head, foot } = chrome(L, home);
+  const shot = (src, alt, w, h) => `<img src="${src}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  const checked = `<span class="proof-date">${t("Vérifié sur Google le 2 décembre 2026.", "Checked on Google on 2 December 2026.")}</span>`;
+  const C = {
+    tonybedja: {
+      name: "DJ Tony Bedja", host: "djtonybedja.fr", site: "https://djtonybedja.fr",
+      hero: "/assets/shots/tonybedja-1-mariages.jpg", pic2: "/assets/shots/tonybedja.jpg", phone: "/assets/shots/tonybedja-telephone.jpg", color: "#ece5d3",
+      title: t("DJ Tony Bedja : le site d'un DJ de Sedan pour les mariages et les soirées | Jimmy Bomy", "DJ Tony Bedja: the website of a Sedan DJ for weddings and parties | Jimmy Bomy"),
+      desc: t(
+        "Le site de DJ Tony Bedja, DJ à Sedan dans les Ardennes, conçu par Jimmy Bomy : soirées, page mariages, photos, dates et réservation par WhatsApp. Son site sort en premier sur Google quand on cherche « DJ Tony Bedja ».",
+        "The website of DJ Tony Bedja, a DJ in Sedan in the French Ardennes, built by Jimmy Bomy: events, a wedding page, photos, dates and booking on WhatsApp. It comes up first on Google for «DJ Tony Bedja»."
+      ),
+      h1: t("DJ Tony Bedja : un site pour se faire réserver depuis Sedan", "DJ Tony Bedja: a website to get booked from Sedan"),
+      lede: t(
+        "Tony Bedja, que beaucoup connaissent sous le nom de DJ Tony, est basé à Sedan. Il mixe au Goulden à Sedan et à L'Instant à Charleville, il anime des mariages, des anniversaires et des garden parties, et il se déplace dans tout le Grand Est et partout en France. J'ai conçu et développé son site.",
+        "Tony Bedja, whom many people know as DJ Tony, is based in Sedan. He plays at the Goulden in Sedan and at L'Instant in Charleville, he hosts weddings, birthdays and garden parties, and he travels all over the Grand Est region and across France. I designed and built his website."
+      ),
+      heroAlt: t("Page mariages du site de DJ Tony : le titre « DJ pour votre mariage à Sedan et dans les Ardennes » à côté d'une photo de Tony dans une salle de réception", "The wedding page of DJ Tony's website: the title «DJ for your wedding in Sedan and the Ardennes» next to a photo of Tony in a reception hall"),
+      pic2Alt: t("Page d'accueil du site de DJ Tony : son nom en grand à côté d'une photo de lui derrière ses platines", "Home page of DJ Tony's website: his name in large letters next to a photo of him at his decks"),
+      phoneAlt: t("Le site de DJ Tony sur téléphone : le logo DJ Tony, « Sedan, Grand Est » et un bouton « Me réserver »", "DJ Tony's website on a phone: the DJ Tony logo, «Sedan, Grand Est» and a «Book me» button"),
+      body: t(`
+      <h2>Ce que le site doit faire</h2>
+      <p>Tony est réservé par des particuliers qui préparent une fête. Ils connaissent son nom, ou ils cherchent un DJ à Sedan, et ce qu'ils veulent savoir tient en trois choses : où il joue, à quoi ressemblent ses soirées, et comment lui écrire. Chez Tony, la réservation se fait en un message : on lui envoie la date et l'adresse de la fête, il répond s'il est libre et donne son prix.</p>
+      <h2>Ce que j'ai fait</h2>
+      <p>Le site présente ses soirées en photos et en vidéo, avec une section pour les prochaines dates. Les mariages ont leur propre page, « DJ mariage à Sedan », qui explique comment il anime la soirée et ce dont il a besoin avant le jour J : la date et le lieu de la salle.</p>
+      <p>Chaque bouton de réservation ouvre WhatsApp avec le message déjà écrit. Le téléphone, Messenger et l'e-mail sont à côté, pour ceux qui préfèrent un autre moyen. Un petit espace d'administration permet à Tony d'ajouter lui-même ses dates, ses photos et ses vidéos.</p>
+      <p>Sa ville et les zones où il se déplace sont écrites clairement, à la fois dans le texte et dans les données que lit Google : Sedan, Charleville-Mézières, les Ardennes, le Grand Est.</p>`,
+      `
+      <h2>What the website has to do</h2>
+      <p>Tony is booked by people planning a party. They know his name, or they are looking for a DJ in Sedan, and what they want to know comes down to three things: where he plays, what his nights look like, and how to write to him. With Tony, booking takes one message: you send the date and the address of the party, he tells you whether he is free and gives his price.</p>
+      <h2>What I did</h2>
+      <p>The website shows his nights in photos and video, with a section for upcoming dates. Weddings have their own page, «DJ for weddings in Sedan», which explains how he runs the evening and what he needs before the big day: the date and the venue.</p>
+      <p>Every booking button opens WhatsApp with the message already written. Phone, Messenger and email sit next to it for people who prefer another way. A small admin area lets Tony add his own dates, photos and videos.</p>
+      <p>His town and the areas he travels to are written plainly, both in the text and in the data Google reads: Sedan, Charleville-Mézières, the Ardennes, the Grand Est.</p>`),
+      result: t("Quand on cherche « DJ Tony Bedja » sur Google, son site sort en premier.", "Search «DJ Tony Bedja» on Google and his website comes up first."),
+      links: `<a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a> <a class="more" href="https://djtonybedja.fr/dj-mariage-sedan" target="_blank" rel="noopener">${t("Voir la page mariages", "See the wedding page")}</a> <a class="more" href="${en ? "/en/creation-site-internet-dj/" : "/creation-site-internet-dj/"}">${t("Mon offre pour les DJ", "My offer for DJs")}</a>`,
+      cta: t("Vous êtes DJ ou artiste et vous voulez être réservé en un message ?", "Are you a DJ or performer and want to be booked in one message?"),
+      ctaSub: t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Je regarde ce que vous avez aujourd'hui et je vous dis ce que je ferais à votre place.", "Give me 15 minutes on the phone, free and with no commitment. I'll look at what you have today and tell you what I'd do in your place."),
+      ld: { "@type": "Person", name: "Tony Bedja", alternateName: "DJ Tony", url: "https://djtonybedja.fr" },
+      crumb: "DJ Tony Bedja", date: "2026-12-05",
+    },
+    fannyspirit: {
+      name: "Fanny Spirit", host: "fannyspirit.fr", site: "https://fannyspirit.fr",
+      hero: "/assets/shots/fannyspirit-1-reiki.jpg", pic2: "/assets/shots/fannyspirit.jpg", phone: "/assets/shots/fannyspirit-telephone.jpg", color: "#1d1a33",
+      title: t("Fanny Spirit : le site d'une praticienne Reiki à Charleville-Mézières | Jimmy Bomy", "Fanny Spirit: the website of a Reiki practitioner in Charleville-Mézières | Jimmy Bomy"),
+      desc: t(
+        "Le site de Fanny Spirit, praticienne Reiki et LaHoChi à Charleville-Mézières, conçu par Jimmy Bomy : une page par soin, tarifs, soin à distance, chèque cadeau et rendez-vous. Son site sort en premier sur « Fanny Spirit Reiki ».",
+        "The website of Fanny Spirit, a Reiki and LaHoChi practitioner in Charleville-Mézières, built by Jimmy Bomy: one page per treatment, prices, remote treatment, gift vouchers and appointments. It comes up first for «Fanny Spirit Reiki»."
+      ),
+      h1: t("Fanny Spirit : un site pour faire connaître le Reiki et le LaHoChi à Charleville-Mézières", "Fanny Spirit: a website to introduce Reiki and LaHoChi in Charleville-Mézières"),
+      lede: t(
+        "Fanny est praticienne Reiki certifiée, Maître LaHoChi de la 13e Octave et magnétiseuse. Elle reçoit sur rendez-vous à Charleville-Mézières, et à distance partout en France. J'ai conçu et développé son site.",
+        "Fanny is a certified Reiki practitioner, a LaHoChi Master of the 13th Octave and a magnetiser. She sees clients by appointment in Charleville-Mézières, and remotely anywhere in France. I designed and built her website."
+      ),
+      heroAlt: t("Page Reiki du site de Fanny Spirit : le titre « Reiki à Charleville-Mézières » sur fond violet sombre, à côté de deux mains qui portent une lumière", "The Reiki page of the Fanny Spirit website: the title «Reiki in Charleville-Mézières» on a dark purple background, next to two hands holding a light"),
+      pic2Alt: t("Page d'accueil du site Fanny Spirit : un fond étoilé violet et le titre des soins Reiki et LaHoChi", "Home page of the Fanny Spirit website: a starry purple background and the title of the Reiki and LaHoChi treatments"),
+      phoneAlt: t("Le site de Fanny Spirit sur téléphone : le titre des soins, le bouton « Prendre rendez-vous » et, en bas, les boutons Appeler et WhatsApp", "The Fanny Spirit website on a phone: the treatments title, the «Book an appointment» button and, at the bottom, the Call and WhatsApp buttons"),
+      body: t(`
+      <h2>Ce que le site doit faire</h2>
+      <p>Reiki et LaHoChi sont des mots que beaucoup de gens n'ont jamais entendus. Quelqu'un qui arrive sur le site doit comprendre ce qu'est un soin, combien de temps il dure, ce qu'il coûte et comment en prendre un, sans avoir à poser la question. Et il faut que Fanny soit trouvée par les personnes qui cherchent un soin énergétique à Charleville-Mézières.</p>
+      <h2>Ce que j'ai fait</h2>
+      <p>L'accueil présente les soins, les moments où l'on pousse la porte (stress, fatigue, sommeil agité, changements de vie), le déroulement d'une séance et qui est Fanny. Puis chaque soin a sa page : le Reiki à Charleville-Mézières, le LaHoChi à Charleville-Mézières, le soin à distance, la relaxation pour le stress et le burn-out. Chaque page répond à une recherche précise, avec un texte écrit pour elle.</p>
+      <p>Les soins, leur durée et leurs tarifs sont écrits sur le site, ainsi que les moyens de paiement. Le chèque cadeau est proposé toute l'année, et le soin à distance a sa propre explication, étape par étape. Sur téléphone, les boutons Appeler et WhatsApp restent en bas de l'écran.</p>
+      <p>Les données lues par Google indiquent Charleville-Mézières, Sedan, les Ardennes et le Grand Est, avec ses coordonnées, ses réseaux et la liste de ses soins.</p>`,
+      `
+      <h2>What the website has to do</h2>
+      <p>Reiki and LaHoChi are words many people have never heard. Someone arriving on the website has to understand what a treatment is, how long it lasts, what it costs and how to book one, without having to ask. And Fanny has to be found by people searching for an energy treatment in Charleville-Mézières.</p>
+      <h2>What I did</h2>
+      <p>The home page presents the treatments, the moments when people come in (stress, exhaustion, restless sleep, life changes), how a session goes and who Fanny is. Then each treatment has its own page: Reiki in Charleville-Mézières, LaHoChi in Charleville-Mézières, the remote treatment, and relaxation for stress and burn-out. Each page answers one precise search, with a text written for it.</p>
+      <p>The treatments, their length and their prices are written on the website, along with the payment methods. A gift voucher is offered all year round, and the remote treatment has its own step-by-step explanation. On a phone, the Call and WhatsApp buttons stay at the bottom of the screen.</p>
+      <p>The data Google reads names Charleville-Mézières, Sedan, the Ardennes and the Grand Est, with her contact details, her social networks and the list of her treatments.</p>`),
+      result: t("Sur Google, son site sort en premier quand on cherche « Fanny Spirit Reiki », et devant tous les autres praticiens pour « LaHoChi Charleville-Mézières ».", "On Google, her website comes up first for «Fanny Spirit Reiki», and ahead of every other practitioner for «LaHoChi Charleville-Mézières»."),
+      links: `<a class="more" href="https://fannyspirit.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} fannyspirit.fr</a> <a class="more" href="https://fannyspirit.fr/lahochi-charleville-mezieres" target="_blank" rel="noopener">${t("Voir la page LaHoChi", "See the LaHoChi page")}</a>`,
+      cta: t("Vous proposez des soins ou du bien-être sur rendez-vous ?", "Do you offer treatments or wellbeing sessions by appointment?"),
+      ctaSub: t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Je regarde votre site ou votre projet et je vous dis ce que je ferais à votre place.", "Give me 15 minutes on the phone, free and with no commitment. I'll look at your website or your project and tell you what I'd do in your place."),
+      ld: { "@type": "Person", name: "Fanny", url: "https://fannyspirit.fr" },
+      crumb: "Fanny Spirit", date: "2026-12-05",
+    },
+  }[id];
+
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Article", "@id": url + "#etude", headline: C.h1, description: C.desc, inLanguage: L, url,
+        image: "https://jimmybomy.fr" + C.hero, datePublished: C.date, author: { "@id": "https://jimmybomy.fr/#jimmy" }, publisher: { "@id": "https://jimmybomy.fr/#jimmy" },
+        about: { "@type": "Organization", name: C.name, url: C.site } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: t("Accueil", "Home"), item: "https://jimmybomy.fr" + home },
+        { "@type": "ListItem", position: 2, name: t("Réalisations", "Work"), item: "https://jimmybomy.fr" + home + "#projets" },
+        { "@type": "ListItem", position: 3, name: C.crumb, item: url } ] },
+      { "@type": "Person", "@id": "https://jimmybomy.fr/#jimmy", name: "Jimmy Bomy", jobTitle: JOB(t), url: "https://jimmybomy.fr/" },
+    ],
+  };
+  const frUrl = "https://jimmybomy.fr" + clientUrl(id, "fr"), enUrl = "https://jimmybomy.fr" + clientUrl(id, "en");
+
+  return `<!DOCTYPE html>
+<!-- Généré par tools/build-vitrine.mjs, ne pas modifier à la main. -->
+<html lang="${L}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>${C.title}</title>
+<meta name="description" content="${C.desc}" />
+<meta name="robots" content="index,follow" />
+<meta name="author" content="Jimmy Bomy" />
+<meta name="theme-color" content="#070818" />
+<link rel="canonical" href="${url}" />
+<link rel="alternate" hreflang="fr" href="${frUrl}" />
+<link rel="alternate" hreflang="en" href="${enUrl}" />
+<link rel="alternate" hreflang="x-default" href="${frUrl}" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="${url}" />
+<meta property="og:title" content="${C.title}" />
+<meta property="og:description" content="${C.desc}" />
+<meta property="og:image" content="https://jimmybomy.fr${C.hero}" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="800" />
+<meta property="og:locale" content="${t("fr_FR", "en_GB")}" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="/icon-192.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<script src="/assets/js/langue.js?v=1"></script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/vitrine.css?v=${V}" />
+<script src="/assets/js/acces.js?v=2"></script>
+</head>
+<body>
+<a class="skip" href="#contenu">${t("Aller au contenu", "Skip to content")}</a>
+
+${head}
+
+<main id="contenu" class="study">
+  <article>
+    <header class="wrap study-top">
+      <p class="crumb"><a href="${home}#projets">${t("Retour aux réalisations", "Back to my work")}</a></p>
+      <h1>${C.h1}</h1>
+      <p class="lede">${C.lede}</p>
+      <figure class="frame study-hero"><div class="frame-bar"><span class="frame-url">${C.host}</span></div><img src="${C.hero}" alt="${C.heroAlt}" width="1280" height="800" fetchpriority="high" decoding="async"></figure>
+    </header>
+
+    <div class="wrap study-body">${C.body}
+      <figure class="study-pic frame"><div class="frame-bar"><span class="frame-url">${C.host}</span></div>${shot(C.pic2, C.pic2Alt, 960, 600)}</figure>
+
+      <h2>${t("Le résultat", "The result")}</h2>
+      <div class="study-split">
+        <div>
+          <p class="proof">${C.result} ${checked}</p>
+          <p>${t("C'est un constat fait sur Google à une date précise, pas une promesse : les résultats bougent, et je les revérifie de temps en temps.", "This is what Google showed on a given date, not a promise: results move, and I check them again from time to time.")}</p>
+          <p class="study-link">${C.links}</p>
+        </div>
+        <figure class="device" style="--ecran:${C.color}">${shot(C.phone, C.phoneAlt, 600, 1298)}</figure>
+      </div>
+    </div>
+  </article>
+
+  <section class="sec contact" id="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <h2 id="h-contact">${C.cta}</h2>
+      <p class="sub">${C.ctaSub}</p>
+      <div class="direct">
+        <a class="b b-lg" href="${wa}" target="_blank" rel="noopener" data-track="call">${t("Appel gratuit de 15 min", "Free 15-minute call")}</a>
+        <a class="line" href="tel:${TEL}">${ic.phone}<span>${PHONE}</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+${foot}
+
+<script src="/assets/js/vitrine.js?v=${V}"></script>
+</body>
+</html>
+`;
+}
+
 // Page « Création de site internet à Sedan » : /creation-site-internet-sedan/ et /en/creation-site-internet-sedan/.
 // Même chemin en anglais sous /en/ (la redirection de langue ajoute ou retire /en). Une seule page locale, écrite à la main, avec les clients déjà en ligne. Pas de série de pages par ville.
 
@@ -723,7 +912,7 @@ ${head}
         "Tony Bedja plays weddings, birthdays, bar nights, oriental parties and garden parties, in Sedan and all over the Grand Est region. His website shows his events and photos, has its own page for weddings in Sedan, and you can book him in one click."
       )}</p>
       ${pic("/assets/shots/tonybedja.jpg", "djtonybedja.fr", t("Page d'accueil du site de DJ Tony : son nom en grand à côté d'une photo de lui derrière ses platines", "Home page of DJ Tony's website: his name in large letters next to a photo of him at his decks"))}
-      <p class="study-link"><a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a></p>
+      <p class="study-link"><a class="more" href="${clientUrl("tonybedja", L)}">${t("Lire l'étude de cas", "Read the case study")}</a> <a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a></p>
 
       <h3>${t("Fanny Spirit, Reiki à Charleville-Mézières", "Fanny Spirit, Reiki in Charleville-Mézières")}</h3>
       <p>${t(
@@ -731,7 +920,7 @@ ${head}
         "Fanny is a Reiki and LaHoChi practitioner in Charleville-Mézières. Her website sets a calm mood, presents her treatments in person and remote, her prices and gift vouchers, and lets people book an appointment."
       )}</p>
       ${pic("/assets/shots/fannyspirit.jpg", "fannyspirit.fr", t("Page d'accueil du site Fanny Spirit : un fond étoilé violet et le titre des soins Reiki et LaHoChi", "Home page of the Fanny Spirit website: a starry purple background and the title of the Reiki and LaHoChi treatments"))}
-      <p class="study-link"><a class="more" href="https://fannyspirit.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} fannyspirit.fr</a></p>
+      <p class="study-link"><a class="more" href="${clientUrl("fannyspirit", L)}">${t("Lire l'étude de cas", "Read the case study")}</a> <a class="more" href="https://fannyspirit.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} fannyspirit.fr</a></p>
 
       <h3>Amitié Artisan</h3>
       <p>${t(
@@ -859,7 +1048,7 @@ function metierData(id, t, L) {
       )}</p>
       ${pic("/assets/shots/tonybedja.jpg", "djtonybedja.fr", t("Page d'accueil du site de DJ Tony : son nom en grand à côté d'une photo de lui derrière ses platines", "Home page of DJ Tony's website: his name in large letters next to a photo of him at his decks"))}
       <p class="proof study-link">${t("Quand on cherche « DJ Tony Bedja » sur Google, son site sort en premier.", "Search «DJ Tony Bedja» on Google and his website comes up first.")} ${checked}</p>
-      <p class="study-link"><a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a></p>`,
+      <p class="study-link"><a class="more" href="${clientUrl("tonybedja", L)}">${t("Lire l'étude de cas", "Read the case study")}</a> <a class="more" href="https://djtonybedja.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} djtonybedja.fr</a></p>`,
     faq: [
       [t("Je peux mettre mes dates et mes photos à jour moi-même ?", "Can I update my dates and photos myself?"),
        t("Oui. Votre site peut avoir un petit espace d'administration où vous ajoutez vos prochaines dates, vos photos et vos vidéos, sans toucher au code et sans passer par moi. C'est ce qu'a DJ Tony.",
@@ -1357,6 +1546,7 @@ function listePage(kind, L) {
   const ids = isReal ? ["amitie", "tonybedja", "fannyspirit"] : ["mandibules", "samiria", "oupartmonplein", "caboche", "sillenbach", "boulangerie"];
   const href = (id) => {
     if (id === "amitie") return pre + "/realisations/amitie-artisan/";
+    if (CLIENT_PAGES[id]) return clientUrl(id, L);
     if (FICHES[id]) return ficheUrl(id, L);
     if (isReal) return all[id].link;
     return "/projets/" + id + "/";
@@ -1445,6 +1635,8 @@ export function buildNarukla(lang) { return fin(lang, naruklaPage(lang)); }
 
 export function buildAmitie(lang) { return fin(lang, amitiePage(lang)); }
 
+export function buildClient(id, lang) { return fin(lang, clientPage(id, lang)); }
+
 export function buildVitrine(lang) { return fin(lang, page(lang)); }
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop())) {
@@ -1456,6 +1648,10 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     writeFileSync(new URL(dir + "index.html", root), buildAmitie(L));
   }
   for (const L of ["fr", "en"]) {
+    for (const id of Object.keys(CLIENT_PAGES)) {
+      mkdirSync(new URL(clientUrl(id, L).slice(1), root), { recursive: true });
+      writeFileSync(new URL(clientUrl(id, L).slice(1) + "index.html", root), buildClient(id, L));
+    }
     mkdirSync(new URL(SEDAN[L].slice(1), root), { recursive: true });
     writeFileSync(new URL(SEDAN[L].slice(1) + "index.html", root), buildSedan(L));
     mkdirSync(new URL(NARUKLA[L].slice(1), root), { recursive: true });

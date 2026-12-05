@@ -1,37 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jimmybomy.fr/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/" />
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/" />
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/bomyos/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/bomyos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/bomyos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/bomyos/" />
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/bomyos/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/bomyos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/bomyos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/bomyos/" />
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/mentions-legales/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/legal-notice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/mentions-legales/" />
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/confidentialite/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/confidentialite/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/confidentialite/" />
     <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
@@ -50,96 +68,144 @@
   </url>
   <url>
     <loc>https://jimmybomy.fr/projets/oupartmonplein/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/projets/oupartmonplein/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/projets/oupartmonplein/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/projets/oupartmonplein/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/projets/oupartmonplein/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/projets/oupartmonplein/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/projets/oupartmonplein/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/projets/oupartmonplein/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/projets/caboche/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/projets/caboche/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/projets/caboche/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/projets/caboche/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/projets/caboche/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/projets/caboche/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/projets/caboche/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/projets/caboche/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/legal-notice/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/mentions-legales/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/legal-notice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/mentions-legales/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/confidentialite/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/confidentialite/" />
     <lastmod>2026-11-26</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/realisations/amitie-artisan/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/amitie-artisan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/amitie-artisan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/amitie-artisan/" />
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/realisations/amitie-artisan/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/amitie-artisan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/amitie-artisan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/amitie-artisan/" />
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/creation-site-internet-sedan/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-sedan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-sedan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/creation-site-internet-sedan/" />
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/creation-site-internet-sedan/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-sedan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-sedan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/creation-site-internet-sedan/" />
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/narukla/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/narukla/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/narukla/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/narukla/" />
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/narukla/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/narukla/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/narukla/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/narukla/" />
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/creation-site-internet-dj/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-dj/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-dj/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/creation-site-internet-dj/" />
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/creation-site-internet-dj/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-dj/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-dj/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/creation-site-internet-dj/" />
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/creation-site-internet-artisan/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-artisan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-artisan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/creation-site-internet-artisan/" />
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://jimmybomy.fr/en/creation-site-internet-artisan/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-artisan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-artisan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/creation-site-internet-artisan/" />
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

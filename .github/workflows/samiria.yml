@@ -17,15 +17,19 @@ concurrency:
   group: deploy
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   samiria:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: ${{ inputs.action }} sur le VPS
         env:
           SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           set -euo pipefail
           install -m 700 -d ~/.ssh
@@ -34,6 +38,7 @@ jobs:
           # adresse du serveur chiffrée pour la clé des Actions (dépôt public, Cloudflare la cache)
           command -v age >/dev/null || sudo apt-get install -y -qq age >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq age >/dev/null; }
           VPS_HOST=$(age -d -i ~/.ssh/deploy_key .github/vps-host.age); echo "::add-mask::$VPS_HOST"
-          ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Empreinte du serveur figée dans le secret VPS_KNOWN_HOSTS (sinon relevée à la volée).
+          if [ -n "${VPS_KNOWN_HOSTS:-}" ]; then printf '%s\n' "$VPS_KNOWN_HOSTS" > ~/.ssh/known_hosts; else ssh-keyscan -p 37882 "$VPS_HOST" >> ~/.ssh/known_hosts 2>/dev/null; fi
           ssh -i ~/.ssh/deploy_key -p 37882 -o BatchMode=yes -o ServerAliveInterval=30 \
             "root@$VPS_HOST" "bash -s -- ${{ inputs.action }}" < .github/scripts/samiria.sh

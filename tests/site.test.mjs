@@ -252,7 +252,7 @@ test("l'étude de cas Amitié Artisan est à jour et dans le sitemap", async () 
   assert.match(read("sitemap.xml"), /realisations\/amitie-artisan\//);
 });
 
-test("les études de cas DJ Tony et Fanny Spirit sont à jour, sans prix ni tiret long, reliées depuis l'accueil et dans le sitemap", async () => {
+test("les études de cas DJ Tony, Fanny Spirit et Le 55 sont à jour, sans prix ni tiret long, reliées depuis l'accueil et dans le sitemap", async () => {
   const { buildClient, clientUrl, CLIENT_PAGES } = await import("../tools/build-vitrine.mjs");
   for (const id of Object.keys(CLIENT_PAGES)) for (const L of ["fr", "en"]) {
     const f = clientUrl(id, L).slice(1) + "index.html";
@@ -329,7 +329,7 @@ test("en français, la ponctuation haute ne passe jamais seule à la ligne", asy
   const { typoFr } = await import("../tools/build-vitrine.mjs");
   assert.equal(typoFr('<p class="a:b">Vos projets ! Prix : « oui » ?</p><script>a ? b : c</script>'),
     '<p class="a:b">Vos projets\u202F! Prix\u00A0: «\u202Foui\u202F» ?</p><script>a ? b : c</script>'.replace("» ?", "»\u202F?"));
-  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "realisations/dj-tony/index.html", "realisations/fanny-spirit/index.html", "creation-site-internet-sedan/index.html", "narukla/index.html", "creation-site-internet-dj/index.html", "creation-site-internet-artisan/index.html"]) {
+  for (const f of ["index.html", "realisations/amitie-artisan/index.html", "realisations/dj-tony/index.html", "realisations/fanny-spirit/index.html", "realisations/le-55-brasserie/index.html", "creation-site-internet-sedan/index.html", "narukla/index.html", "creation-site-internet-dj/index.html", "creation-site-internet-artisan/index.html"]) {
     const txt = read(f).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]*>/g, "");
     assert.ok(!/ [!?;:»]|« /.test(txt), `${f} : espace sécable avant une ponctuation`);
   }

@@ -175,6 +175,24 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://jimmybomy.fr/realisations/le-55-brasserie/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/le-55-brasserie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/le-55-brasserie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/le-55-brasserie/" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jimmybomy.fr/en/realisations/le-55-brasserie/</loc>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/realisations/le-55-brasserie/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/realisations/le-55-brasserie/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jimmybomy.fr/realisations/le-55-brasserie/" />
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://jimmybomy.fr/creation-site-internet-sedan/</loc>
     <xhtml:link rel="alternate" hreflang="fr" href="https://jimmybomy.fr/creation-site-internet-sedan/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://jimmybomy.fr/en/creation-site-internet-sedan/" />

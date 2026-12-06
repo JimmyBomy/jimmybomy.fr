@@ -52,6 +52,8 @@ window.BOMY_EN = {
   "Design & développement from scratch":"Design & development from scratch","Développement":"Development","Intégration HTML/CSS/JS":"HTML/CSS/JS build",
   "Intégration HTML/CSS":"HTML/CSS build","Développement JavaScript":"JavaScript development","Intégration & JS":"Front-end build & JS",
   "Amitié Artisan · client, en ligne":"Amitié Artisan · client, live","DJ Tony (Tony Bedja) · client, en ligne":"DJ Tony (Tony Bedja) · client, live",
+  "Le 55 Brasserie · client, en ligne":"Le 55 Brasserie · client, live","Client · Brasserie à Sedan":"Client · Brasserie in Sedan","Carte modifiable":"Editable menu",
+  "Site du 55, brasserie, bar et restaurant en face de la gare de Sedan : noir et doré, carte modifiable par le restaurant, horaires, menu du réveillon et bouton pour appeler et réserver sur chaque page. Projet client, en ligne sur le55sedan.fr.":"Website for Le 55, a brasserie, bar and restaurant opposite Sedan station: black and gold, a menu the restaurant edits itself, opening hours, the New Year's Eve menu and a button to call and book on every page. Client project, live at le55sedan.fr.",
   "Fanny Spirit · client, en ligne":"Fanny Spirit · client, live","Démonstration":"Demo","SAÉ 203 · BUT MMI":"University project SAÉ 203 · BUT MMI",
   "SAÉ 202 · BUT MMI":"University project SAÉ 202 · BUT MMI","SAÉ 105 · BUT MMI":"University project SAÉ 105 · BUT MMI",
   "Festival Turbofilm 2026 · Université de Reims Champagne-Ardenne":"Turbofilm Festival 2026 · University of Reims Champagne-Ardenne",

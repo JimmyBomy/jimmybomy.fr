@@ -124,6 +124,17 @@ function page(L) {
       tags: [t("Site vitrine", "Showcase website"), t("Prise de rendez-vous", "Appointments"), t("Chèque cadeau", "Gift vouchers")],
     },
     {
+      id: "le55", name: "Le 55 Brasserie", host: "le55sedan.fr", url: "https://le55sedan.fr", img: "/assets/shots/le55.jpg", study: t("/realisations/le-55-brasserie/", "/en/realisations/le-55-brasserie/"), studyLabel: t("Lire l'étude de cas", "Read the case study"),
+      place: t("Brasserie à Sedan", "Brasserie in Sedan"),
+      alt: t("Page d'accueil du site du 55 : le titre « Brasserie face à la gare de Sedan » en lettres crème sur fond sombre, avec le bouton doré « Appeler pour réserver »", "Home page of the Le 55 website: the title «Brasserie opposite Sedan station» in cream letters on a dark background, with the gold «Call to book» button"),
+      text: t(
+        "Le 55 est une brasserie, bar et restaurant en face de la gare de Sedan. Un site noir et doré, sa carte modifiable par le restaurant, ses horaires, le menu du réveillon et un bouton pour appeler et réserver sur chaque page.",
+        "Le 55 is a brasserie, bar and restaurant opposite Sedan station. A black and gold website, a menu the restaurant can edit itself, opening hours, the New Year's Eve menu and a button to call and book on every page."
+      ),
+      proof: t("Un site rapide, simple et fait pour être appelé : le restaurant modifie sa carte seul, et le numéro de réservation change selon l'ouverture.", "A fast, simple website made to be called: the restaurant edits its menu itself, and the booking number changes with the opening hours."),
+      tags: [t("Site vitrine", "Showcase website"), t("Carte modifiable", "Editable menu"), t("Réservation par téléphone", "Booking by phone")],
+    },
+    {
       id: "amitie", name: "Amitié Artisan", host: "amitie-artisan.fr", url: "https://www.amitie-artisan.fr", img: "/assets/shots/amitie.jpg", study: t("/realisations/amitie-artisan/", "/en/realisations/amitie-artisan/"),
       place: t("Plateforme d'artisans locaux", "Platform for local makers"),
       alt: t("Page d'accueil d'Amitié Artisan : le titre « Rejoignez le réseau des artisans et des produits du terroir » à côté d'un paysage de campagne dessiné au trait", "Amitié Artisan home page: the title «Join the network of craftspeople and local produce» next to a line drawing of the countryside"),
@@ -596,9 +607,9 @@ ${foot}
 `;
 }
 
-// Études de cas DJ Tony et Fanny Spirit : /realisations/dj-tony/ et /realisations/fanny-spirit/ (+ /en/ même chemin).
+// Études de cas DJ Tony, Fanny Spirit et Le 55 Brasserie : /realisations/dj-tony/, /realisations/fanny-spirit/ et /realisations/le-55-brasserie/ (+ /en/ même chemin).
 // Une page écrite à la main par client, avec des faits lisibles sur leur site et vérifiés sur Google. Pas de modèle recopié.
-export const CLIENT_PAGES = { tonybedja: "dj-tony", fannyspirit: "fanny-spirit" };
+export const CLIENT_PAGES = { tonybedja: "dj-tony", fannyspirit: "fanny-spirit", le55: "le-55-brasserie" };
 export const clientUrl = (id, L) => (L === "en" ? "/en" : "") + "/realisations/" + CLIENT_PAGES[id] + "/";
 
 function clientPage(id, L) {
@@ -685,6 +696,50 @@ function clientPage(id, L) {
       ld: { "@type": "Person", name: "Fanny", url: "https://fannyspirit.fr" },
       crumb: "Fanny Spirit", date: "2026-12-05",
     },
+    le55: {
+      name: "Le 55 Brasserie", host: "le55sedan.fr", site: "https://le55sedan.fr",
+      hero: "/assets/shots/le55-1-moments.jpg", pic2: "/assets/shots/le55.jpg", phone: "/assets/shots/le55-telephone.jpg", color: "#0d0f12",
+      title: t("Le 55 Brasserie : le site d'une brasserie face à la gare de Sedan | Jimmy Bomy", "Le 55 Brasserie: the website of a brasserie opposite Sedan station | Jimmy Bomy"),
+      desc: t(
+        "Le site du 55, brasserie, bar et restaurant en face de la gare de Sedan, conçu par Jimmy Bomy : carte modifiable par le restaurant, horaires, menu du réveillon et bouton pour appeler et réserver. En ligne en moins de 2 semaines.",
+        "The website of Le 55, a brasserie, bar and restaurant opposite Sedan station, built by Jimmy Bomy: a menu the restaurant edits itself, opening hours, the New Year's Eve menu and a button to call and book. Live in under 2 weeks."
+      ),
+      h1: t("Le 55 Brasserie : un site fait pour être appelé, à Sedan", "Le 55 Brasserie: a website made to be called, in Sedan"),
+      lede: t(
+        "Le 55 est une brasserie, un bar et un restaurant installé en face de la gare de Sedan. Il lui fallait un site qui donne envie de pousser la porte et qui fasse décrocher le téléphone. Je l'ai conçu et développé sur mesure, en noir et doré, et il était en ligne en moins de deux semaines après notre premier appel.",
+        "Le 55 is a brasserie, bar and restaurant opposite Sedan station. It needed a website that makes people want to walk in and pick up the phone. I designed and built it from scratch, in black and gold, and it was live in under two weeks after our first call."
+      ),
+      heroAlt: t("Section « Une adresse, quatre moments » du site du 55 : quatre cartes avec une photo de petit-déjeuner, de déjeuner, de pause gourmande et de dîner, et leurs horaires", "The «One address, four moments» section of the Le 55 website: four cards with a photo of breakfast, lunch, an afternoon treat and dinner, and their hours"),
+      pic2Alt: t("Page d'accueil du site du 55 : le titre « Brasserie face à la gare de Sedan » en lettres crème sur fond sombre, avec le bouton doré « Appeler pour réserver »", "Home page of the Le 55 website: the title «Brasserie opposite Sedan station» in cream letters on a dark background, with the gold «Call to book» button"),
+      phoneAlt: t("Le site du 55 sur téléphone : le titre, le bouton « Appeler pour réserver », l'adresse et, en bas, les boutons Itinéraire et Appeler", "The Le 55 website on a phone: the title, the «Call to book» button, the address and, at the bottom, the Directions and Call buttons"),
+      body: t(`
+      <h2>Ce que le site doit faire</h2>
+      <p>Les gens qui cherchent le 55 veulent savoir trois choses : est-ce ouvert maintenant, qu'est-ce qu'on y mange, et comment réserver. Beaucoup sont sur leur téléphone. Le site répond à ces trois questions dès l'écran d'accueil.</p>
+      <h2>Ce que j'ai fait</h2>
+      <p>Le site est sur mesure, noir, crème et doré, avec une vidéo de la salle en fond sur ordinateur. Un bandeau indique tout de suite si le restaurant est ouvert ou fermé, et à quelle heure il ouvre. La carte complète a sa page, les horaires sont donnés jour par jour avec les fermetures exceptionnelles, et une page présente le dîner du réveillon du 31 décembre. Une galerie réunit les photos et les vidéos.</p>
+      <p>Le restaurant modifie sa carte, ses horaires et ses fermetures tout seul depuis un espace d'administration, sans me rappeler. Le statut ouvert ou fermé et le numéro de téléphone affiché changent selon l'heure. Le bouton « Appeler pour réserver » est sur toutes les pages, et sur téléphone il reste fixé en bas de l'écran à côté de « Itinéraire ».</p>
+      <h2>Un choix : le téléphone plutôt que la réservation en ligne</h2>
+      <p>Le site ne propose pas de réservation en ligne : à la demande du client, elle est remplacée par le téléphone. Le site est donc construit autour de l'appel, pas d'un formulaire de plus.</p>
+      <h2>Sous le capot</h2>
+      <p>Le site est écrit en PHP 8 et MySQL, sans framework, et hébergé chez HostMyServers avec Plesk. Le code est dans un dépôt GitHub privé et se déploie tout seul à chaque modification. Il est servi en HTTPS avec HSTS et une politique de sécurité des contenus (CSP), et ses fichiers sont versionnés pour que les changements s'affichent tout de suite. Les moteurs de recherche lisent des données structurées (restaurant, horaires, adresse) et un sitemap. Les titres sont en Marcellus et le texte en Jost.</p>`,
+      `
+      <h2>What the website has to do</h2>
+      <p>People looking for Le 55 want to know three things: is it open right now, what can you eat there, and how to book. Many are on their phone. The website answers those three questions on the first screen.</p>
+      <h2>What I did</h2>
+      <p>The website is built from scratch, in black, cream and gold, with a video of the dining room playing in the background on a computer. A banner says straight away whether the restaurant is open or closed, and when it opens. The full menu has its own page, opening hours are listed day by day with exceptional closures, and one page presents the New Year's Eve dinner on 31 December. A gallery gathers the photos and videos.</p>
+      <p>The restaurant edits its menu, hours and closures by itself from an admin area, without calling me. The open or closed status and the phone number shown change with the time. The «Call to book» button is on every page, and on a phone it stays fixed at the bottom of the screen next to «Directions».</p>
+      <h2>A choice: the phone rather than online booking</h2>
+      <p>The website has no online booking: at the client's request, it is replaced by the phone. So the website is built around the call, not around one more form.</p>
+      <h2>Under the hood</h2>
+      <p>The website is written in PHP 8 and MySQL, without a framework, and hosted at HostMyServers with Plesk. The code lives in a private GitHub repository and deploys by itself on every change. It is served over HTTPS with HSTS and a content security policy (CSP), and its files are versioned so that changes show up straight away. Search engines read structured data (restaurant, hours, address) and a sitemap. Headings are set in Marcellus and body text in Jost.</p>`),
+      result: t("Le site du 55 est en ligne sur le55sedan.fr depuis décembre 2026, moins de deux semaines après l'appel. Un site rapide, simple et fait pour être appelé : le client modifie sa carte seul, et le numéro de réservation change selon l'ouverture.", "The Le 55 website has been live at le55sedan.fr since December 2026, less than two weeks after the call. A fast, simple website made to be called: the client edits its menu alone, and the booking number changes with the opening hours."),
+      note: t("Le site vient d'ouvrir : je regarderai sa place sur Google dans quelques semaines, et je l'ajouterai ici seulement si je peux la vérifier.", "The website has just opened: I will look at its place on Google in a few weeks, and I will add it here only if I can check it."),
+      links: `<a class="more" href="https://le55sedan.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} le55sedan.fr</a> <a class="more" href="https://le55sedan.fr/carte" target="_blank" rel="noopener">${t("Voir la carte", "See the menu")}</a>`,
+      cta: t("Vous tenez un restaurant, un bar ou un commerce où l'on réserve par téléphone ?", "Do you run a restaurant, a bar or a shop where people book by phone?"),
+      ctaSub: t("Appelez-moi 15 minutes, c'est gratuit et sans engagement. Je regarde ce que vous avez aujourd'hui et je vous dis ce que je ferais à votre place.", "Give me 15 minutes on the phone, free and with no commitment. I'll look at what you have today and tell you what I'd do in your place."),
+      ld: { "@type": "Restaurant", name: "Le 55 Brasserie", url: "https://le55sedan.fr" },
+      crumb: "Le 55 Brasserie", date: "2026-12-06",
+    },
   }[id];
 
   const ld = {
@@ -756,8 +811,8 @@ ${head}
       <h2>${t("Le résultat", "The result")}</h2>
       <div class="study-split">
         <div>
-          <p class="proof">${C.result} ${checked}</p>
-          <p>${t("C'est un constat fait sur Google à une date précise, pas une promesse : les résultats bougent, et je les revérifie de temps en temps.", "This is what Google showed on a given date, not a promise: results move, and I check them again from time to time.")}</p>
+          <p class="proof">${C.result}${C.note ? "" : " " + checked}</p>
+          <p>${C.note || t("C'est un constat fait sur Google à une date précise, pas une promesse : les résultats bougent, et je les revérifie de temps en temps.", "This is what Google showed on a given date, not a promise: results move, and I check them again from time to time.")}</p>
           <p class="study-link">${C.links}</p>
         </div>
         <figure class="device" style="--ecran:${C.color}">${shot(C.phone, C.phoneAlt, 600, 1298)}</figure>
@@ -921,6 +976,14 @@ ${head}
       )}</p>
       ${pic("/assets/shots/fannyspirit.jpg", "fannyspirit.fr", t("Page d'accueil du site Fanny Spirit : un fond étoilé violet et le titre des soins Reiki et LaHoChi", "Home page of the Fanny Spirit website: a starry purple background and the title of the Reiki and LaHoChi treatments"))}
       <p class="study-link"><a class="more" href="${clientUrl("fannyspirit", L)}">${t("Lire l'étude de cas", "Read the case study")}</a> <a class="more" href="https://fannyspirit.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} fannyspirit.fr</a></p>
+
+      <h3>${t("Le 55 Brasserie, face à la gare de Sedan", "Le 55 Brasserie, opposite Sedan station")}</h3>
+      <p>${t(
+        "Le 55 est une brasserie, un bar et un restaurant en face de la gare de Sedan. Son site noir et doré affiche s'il est ouvert, laisse le restaurant modifier sa carte seul et met un bouton pour appeler et réserver sur chaque page.",
+        "Le 55 is a brasserie, bar and restaurant opposite Sedan station. Its black and gold website shows whether it is open, lets the restaurant edit its menu itself and puts a button to call and book on every page."
+      )}</p>
+      ${pic("/assets/shots/le55.jpg", "le55sedan.fr", t("Page d'accueil du site du 55 : le titre « Brasserie face à la gare de Sedan » en lettres crème sur fond sombre, avec le bouton doré « Appeler pour réserver »", "Home page of the Le 55 website: the title «Brasserie opposite Sedan station» in cream letters on a dark background, with the gold «Call to book» button"))}
+      <p class="study-link"><a class="more" href="${clientUrl("le55", L)}">${t("Lire l'étude de cas", "Read the case study")}</a> <a class="more" href="https://le55sedan.fr" target="_blank" rel="noopener">${t("Voir le site", "Visit")} le55sedan.fr</a></p>
 
       <h3>Amitié Artisan</h3>
       <p>${t(
@@ -1543,7 +1606,7 @@ function listePage(kind, L) {
   const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   const pre = en ? "/en" : "";
   const isReal = kind === "realisations";
-  const ids = isReal ? ["amitie", "tonybedja", "fannyspirit"] : ["mandibules", "samiria", "oupartmonplein", "caboche", "sillenbach", "boulangerie"];
+  const ids = isReal ? ["amitie", "tonybedja", "fannyspirit", "le55"] : ["mandibules", "samiria", "oupartmonplein", "caboche", "sillenbach", "boulangerie"];
   const href = (id) => {
     if (id === "amitie") return pre + "/realisations/amitie-artisan/";
     if (CLIENT_PAGES[id]) return clientUrl(id, L);

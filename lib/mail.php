@@ -5,7 +5,7 @@ declare(strict_types=1);
 // dans /etc/portfolio/mail.php (écrit par l'Action « Configurer l'e-mail »).
 // Sans ce fichier, on tente la fonction mail() du serveur.
 
-const LEAD_TO = 'jimmybomy@icloud.com';
+const LEAD_TO = 'contact@jimmybomy.fr';
 
 function mail_cfg(): ?array {
     $f = '/etc/portfolio/mail.php';

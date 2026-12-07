@@ -16,7 +16,7 @@ const MAP = "https://www.google.com/maps/place/?q=place_id:ChIJr6xJRuKkKKMRSklfT
 export const SEDAN = { fr: "/creation-site-internet-sedan/", en: "/en/creation-site-internet-sedan/" };
 // Adresse de la page Narukla, l'agence dont Jimmy est associé (voir naruklaPage).
 export const NARUKLA = { fr: "/narukla/", en: "/en/narukla/" };
-const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "jimmybomy@icloud.com";
+const TEL = "+33788021676", PHONE = "07 88 02 16 76", EMAIL = "contact@jimmybomy.fr";
 
 const ic = {
   phone: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.6 1.6 0 0 1-1.7 1.6A16.6 16.6 0 0 1 3.4 5.2 1.6 1.6 0 0 1 5 3.5z"/></svg>',

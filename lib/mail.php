@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
-// Prévient Jimmy par e-mail à chaque message du site (formulaire Contact, Devis express).
+// Prévient Jimmy par e-mail (destination contact@jimmybomy.fr, redirigée par Cloudflare) à chaque message du site (formulaire Contact, Devis express).
 // Envoi par le serveur SMTP d'iCloud avec un mot de passe pour app, rangé HORS docroot
 // dans /etc/portfolio/mail.php (écrit par l'Action « Configurer l'e-mail »).
 // Sans ce fichier, on tente la fonction mail() du serveur.
 
-const LEAD_TO = 'jimmybomy@icloud.com';
+const LEAD_TO = 'contact@jimmybomy.fr';
 
 function mail_cfg(): ?array {
     $f = '/etc/portfolio/mail.php';

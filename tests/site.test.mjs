@@ -241,7 +241,7 @@ test("chaque message du site est aussi envoyé par e-mail", () => {
   const api = read("api/devis.php");
   assert.match(api, /require __DIR__ \. '\/\.\.\/lib\/mail\.php';/);
   assert.match(api, /send_to_jimmy\(/);
-  assert.match(read("lib/mail.php"), /const LEAD_TO = 'jimmybomy@icloud\.com';/);
+  assert.match(read("lib/mail.php"), /const LEAD_TO = 'contact@jimmybomy\.fr';/);
 });
 
 test("l'étude de cas Amitié Artisan est à jour et dans le sitemap", async () => {

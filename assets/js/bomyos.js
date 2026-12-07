@@ -1,6 +1,6 @@
 /* langue : "en" sur /en/ (/assets/js/i18n-en.js), sinon français */
 const LOC=window.BOMY_LANG==="en"?"en-GB":"fr-FR",T=s=>window.bomyTr?window.bomyTr(s):s;
-const EMAIL="jimmybomy@icloud.com",PHONE="07 88 02 16 76",TEL="0788021676";
+const EMAIL="contact@jimmybomy.fr",PHONE="07 88 02 16 76",TEL="0788021676";
 /* ==== VITRINE, les flagships (édite ici) ==== */
 const PROJECTS={
   amitie:{name:"Amitié Artisan",cat:"Client · reprise et relance d'une plateforme locale",img:"/assets/shots/amitie.jpg",grad:"linear-gradient(135deg,#1e2a44,#2b3b5e 55%,#c96f5a)",role:"Reprise du projet, remise en ligne, sécurité et nouvelle identité visuelle",year:"2026",client:"Amitié Artisan · client, en ligne",tags:["Client","Reprise de projet","Web, iOS et Android","Sécurité","Multilingue","En ligne"],link:"https://www.amitie-artisan.fr",host:"www.amitie-artisan.fr",

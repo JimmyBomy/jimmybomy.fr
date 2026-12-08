@@ -47,6 +47,7 @@ map \$jb_zone \$jb_hsts { default "max-age=15552000"; "" ""; }
 map \$jb_zone \$jb_xfo { default "SAMEORIGIN"; "" ""; }
 map \$jb_zone \$jb_nosniff { default "nosniff"; "" ""; archive ""; }
 map \$jb_zone \$jb_ref { default "strict-origin-when-cross-origin"; "" ""; }
+map "\$jb_site:\$uri" \$jb_robots { default ""; "~^1:/projets/(rois|lumina|backrooms)/" "noindex"; }
 map \$jb_zone \$jb_pp { default "camera=(), microphone=(), geolocation=(), payment=(), usb=()"; "" ""; }
 CONFEOF
 cat > "$SNIP" <<SNIPEOF
@@ -56,6 +57,7 @@ add_header X-Frame-Options \$jb_xfo always;
 add_header X-Content-Type-Options \$jb_nosniff always;
 add_header Referrer-Policy \$jb_ref always;
 add_header Permissions-Policy \$jb_pp always;
+add_header X-Robots-Tag \$jb_robots always;
 add_header $RO \$jb_csp always;
 SNIPEOF
 

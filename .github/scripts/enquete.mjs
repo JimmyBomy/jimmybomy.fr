@@ -33,6 +33,7 @@ if (motif === 'SCAN') {
       ].join(' | '));
     }
   }
+  await new Promise((r) => process.stdout.write("", r));
   process.exit(0);
 }
 

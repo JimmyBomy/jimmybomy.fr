@@ -5,6 +5,37 @@
 import { readFileSync } from 'node:fs';
 const [motif, ...files] = process.argv.slice(2);
 const re = new RegExp(motif, 'i');
+if (motif === 'SCAN') {
+  // Résumé de tous les joueurs (lecture seule) : régularité des actions, nuit, connexions, appareils, alertes autoclic.
+  const dm = (t) => new Date(t).toISOString().replace('T', ' ').slice(5, 16);
+  for (const file of files) {
+    let data;
+    try { data = JSON.parse(readFileSync(file, 'utf8')); } catch { console.log(`### ${file} : illisible`); continue; }
+    const players = Object.values(data.players ?? {});
+    console.log(`\n### ${file} : ${players.length} joueurs`);
+    for (const p of players) {
+      const jr = (p.journal ?? []).slice().sort((a, b) => a.t - b.t);
+      const reg = (list, lo, hi) => { let n = 0; for (let i = 1; i < list.length; i++) { const m = (list[i] - list[i - 1]) / 60000; if (m >= lo && m <= hi) n++; } return n; };
+      const rach = jr.filter((e) => /^Rachat de (Kiosque|Groupe Vautrin|Holding)/.test(e.txt)).map((e) => e.t);
+      const rachK = jr.filter((e) => e.txt.startsWith('Rachat de Kiosque')).map((e) => e.t);
+      const raid = jr.filter((e) => /^Raid express sur/.test(e.txt)).map((e) => e.t);
+      const nuit = jr.filter((e) => { const h = new Date(e.t).getUTCHours(); return h >= 21 || h < 5; }).length;
+      const ips = (p.ips ?? []).map(([, t]) => t).sort((a, b) => a - b);
+      const gaps = []; for (let i = 1; i < ips.length; i++) gaps.push(Math.round((ips[i] - ips[i - 1]) / 60000));
+      const sh = (list, key) => (list ?? []).filter(([h]) => players.some((q) => q !== p && (q[key] ?? []).some(([h2]) => h2 === h))).length;
+      const filleuls = players.filter((q) => q.parrain === p.id).length;
+      console.log([
+        p.pseudo, 'créé ' + dm(p.createdAt), 'vu ' + dm(p.seenAt), `mach ${p.lv?.mach} atk ${p.lv?.atk}/${p.lv?.def}`, `cash ${Math.round(p.cash ?? 0)} coffre ${Math.round(p.coffre ?? 0)}`,
+        `sem ${Math.round(p.weekGain ?? 0)}`, `V/D ${p.won ?? 0}/${p.lost ?? 0}`, `journal ${jr.length}`, `nuit ${nuit}`,
+        `rachats ${rach.length} (écart 59-62min : ${reg(rachK, 59, 62)}/${Math.max(0, rachK.length - 1)})`, `raids ${raid.length} (écart 29-32min : ${reg(raid, 29, 32)})`,
+        `appareils ${(p.devices ?? []).length} (partagés ${sh(p.devices, 'devices')})`, `connexions ${(p.ips ?? []).length} (partagées ${sh(p.ips, 'ips')}, écarts min ${gaps.slice(-8).join(',') || '-'})`,
+        `autoclic ${p.autoclic ? p.autoclic.n : 0}`, `parrain ${p.parrain ? 'oui' : 'non'} filleuls ${filleuls}`, p.banned ? 'EXCLU' : '',
+      ].join(' | '));
+    }
+  }
+  process.exit(0);
+}
+
 const short = (k) => (k ? String(k).slice(0, 6) : '-');
 const d = (t) => (t ? new Date(t).toISOString().replace('T', ' ').slice(0, 19) + 'Z' : '-');
 for (const file of files) {

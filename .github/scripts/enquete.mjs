@@ -13,12 +13,12 @@ if (motif === 'SCAN') {
     try { data = JSON.parse(readFileSync(file, 'utf8')); } catch { console.log(`### ${file} : illisible`); continue; }
     const players = Object.values(data.players ?? {});
     console.log(`\n### ${file} : ${players.length} joueurs`);
-    for (const p of players) {
+    for (const p of players) { try {
       const jr = (p.journal ?? []).slice().sort((a, b) => a.t - b.t);
       const reg = (list, lo, hi) => { let n = 0; for (let i = 1; i < list.length; i++) { const m = (list[i] - list[i - 1]) / 60000; if (m >= lo && m <= hi) n++; } return n; };
-      const rach = jr.filter((e) => /^Rachat de (Kiosque|Groupe Vautrin|Holding)/.test(e.txt)).map((e) => e.t);
-      const rachK = jr.filter((e) => e.txt.startsWith('Rachat de Kiosque')).map((e) => e.t);
-      const raid = jr.filter((e) => /^Raid express sur/.test(e.txt)).map((e) => e.t);
+      const rach = jr.filter((e) => /^Rachat de (Kiosque|Groupe Vautrin|Holding)/.test(String(e.txt))).map((e) => e.t);
+      const rachK = jr.filter((e) => String(e.txt).startsWith('Rachat de Kiosque')).map((e) => e.t);
+      const raid = jr.filter((e) => /^Raid express sur/.test(String(e.txt))).map((e) => e.t);
       const nuit = jr.filter((e) => { const h = new Date(e.t).getUTCHours(); return h >= 21 || h < 5; }).length;
       const ips = (p.ips ?? []).map(([, t]) => t).sort((a, b) => a - b);
       const gaps = []; for (let i = 1; i < ips.length; i++) gaps.push(Math.round((ips[i] - ips[i - 1]) / 60000));
@@ -31,7 +31,7 @@ if (motif === 'SCAN') {
         `appareils ${(p.devices ?? []).length} (partagés ${sh(p.devices, 'devices')})`, `connexions ${(p.ips ?? []).length} (partagées ${sh(p.ips, 'ips')}, écarts min ${gaps.slice(-8).join(',') || '-'})`,
         `autoclic ${p.autoclic ? p.autoclic.n : 0}`, `parrain ${p.parrain ? 'oui' : 'non'} filleuls ${filleuls}`, p.banned ? 'EXCLU' : '',
       ].join(' | '));
-    }
+    } catch (e) { console.log(`${p.pseudo} : erreur ${e.message}`); } }
   }
   await new Promise((r) => process.stdout.write("", r));
   process.exit(0);
